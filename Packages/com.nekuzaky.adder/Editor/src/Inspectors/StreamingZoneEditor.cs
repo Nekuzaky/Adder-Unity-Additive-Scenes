@@ -1,12 +1,13 @@
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
     /// <summary>
-    /// Streaming Zone inspector: a box handle in the Scene view, a button that fits the box to the set's
-    /// renderers, and warnings for a zone that can never load.
+    /// Streaming Zone inspector: a box handle in the Scene view, the distance to the closest source in Play Mode,
+    /// a button that fits the box to the set's renderers, and warnings for a zone that can never load.
     /// </summary>
     [CustomEditor(typeof(StreamingZone))]
     [CanEditMultipleObjects]
@@ -21,21 +22,19 @@ namespace Nekuzaky.Adder.Editor
 
         #region Unity API
 
-        public override void OnInspectorGUI()
+        public override VisualElement CreateInspectorGUI()
         {
-            DrawDefaultInspector();
             var zone = (StreamingZone)target;
+            var root = InspectorKit.Begin(this, "StreamingZone", "Streaming Zone", "Loads its Scene Set while a Streaming Source is near the box, unloads it farther away. Drag the box handles in the Scene view.", AdderLinks.Streaming);
+            root.Add(InspectorKit.Status(() => Status(zone)));
+            root.Add(InspectorKit.Problems(() => Key(zone), container => BuildProblems(zone, container)));
 
-            if (zone.m_sceneSet == null) EditorGUILayout.HelpBox("Assign a Scene Set: this zone has nothing to load.", MessageType.Warning);
-            if (Application.isPlaying && StreamingSystem.SourceCount == 0)
-                EditorGUILayout.HelpBox("No Streaming Source is enabled, so zones keep their state. Add a Streaming Source to the player or the camera.", MessageType.Warning);
-            if (Application.isPlaying) EditorGUILayout.LabelField("In range", zone.IsInRange ? "Yes (set held)" : "No");
-
-            using (new EditorGUI.DisabledScope(zone.m_sceneSet == null || !SceneSetTools.IsOpen(zone.m_sceneSet) || Application.isPlaying))
-            {
-                if (GUILayout.Button(new GUIContent("Fit To Open Set", "Resize the box to the renderers of the set's scenes, which must be open in the editor.")))
-                    FitToSet(zone);
-            }
+            var fit = Ui.TextButton(Glyphs.Zone, "Fit To Open Set", () => FitToSet(zone));
+            fit.tooltip = "Resize the box to the renderers of the set's scenes, which must be open in the editor.";
+            fit.style.marginTop = 6f;
+            fit.schedule.Execute(() => fit.SetEnabled(!Application.isPlaying && zone.m_sceneSet != null && SceneSetTools.IsOpen(zone.m_sceneSet))).Every(500);
+            root.Add(fit);
+            return root;
         }
 
         private void OnSceneGUI()
@@ -59,6 +58,24 @@ namespace Nekuzaky.Adder.Editor
 
 
         #region Tools and Utilities
+
+        private static (string, string, string) Status(StreamingZone zone)
+        {
+            if (!Application.isPlaying || zone.m_sceneSet == null) return (null, null, null);
+            var distance = StreamingSystem.DistanceToClosestSource(zone);
+            var where = float.IsInfinity(distance) ? "no source" : $"closest source {distance:0.0} m away";
+            return zone.IsInRange ? (Glyphs.Loaded, $"In range, {where}", "live") : (Glyphs.Unloaded, $"Out of range, {where}", "idle");
+        }
+
+        private static string Key(StreamingZone zone) => $"{zone.m_sceneSet != null}{Application.isPlaying && StreamingSystem.SourceCount == 0}{zone.m_size.x * zone.m_size.y * zone.m_size.z <= 0f}";
+
+        private static void BuildProblems(StreamingZone zone, VisualElement container)
+        {
+            if (zone.m_sceneSet == null) container.Add(Ui.Problem("Assign a Scene Set: this zone has nothing to load."));
+            if (zone.m_size.x * zone.m_size.y * zone.m_size.z <= 0f) container.Add(Ui.Problem("The box is flat: give it a size on every axis."));
+            if (Application.isPlaying && StreamingSystem.SourceCount == 0)
+                container.Add(Ui.Problem("No Streaming Source is enabled, so zones keep their state. Add a Streaming Source to the player or the camera."));
+        }
 
         private static void FitToSet(StreamingZone zone)
         {

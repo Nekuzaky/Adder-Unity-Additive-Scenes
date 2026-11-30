@@ -14,7 +14,7 @@
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=2fa9b8"></a>
   <img alt="Idle update: 4 µs for 100 scenes" src="https://img.shields.io/badge/idle%20update-4%20%C2%B5s%20%2F%20100%20scenes-3ddc84">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
-  <img alt="Tests: 43 EditMode, 6 PlayMode" src="https://img.shields.io/badge/tests-43%20EditMode%20%2B%206%20PlayMode-38bdf8">
+  <img alt="Tests: 67 EditMode, 9 PlayMode" src="https://img.shields.io/badge/tests-67%20EditMode%20%2B%209%20PlayMode-38bdf8">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b92a2"></a>
 </p>
@@ -59,11 +59,15 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
   zones per frame: no physics, no allocation, flat cost however big the world.
 - **Persistent sets.** Mark your core scene (player, managers, UI) persistent: `SwitchTo(level)` replaces everything
   else.
-- **Loading screens without code.** The Loading Progress component shows a screen, fills a bar and hides it with a
-  minimum duration. `m_loadingPriority` speeds loading up only while Adder is busy.
-- **Editor tools.** The Adder window opens any set in the editor or loads it in Play Mode and shows every tracked
-  scene live. The Scene Set inspector explains problems in plain words and fixes missing build scenes in one click.
-  Play Mode loads scenes that are not in the build yet; builds warn about them.
+- **A loading screen in one component.** The Loading Screen draws a title, a progress bar and tips with UI Toolkit,
+  fades in and out, never flashes, and only shows for the requests you ask it to, so streaming never brings it up.
+  Prefer your own UI? Loading Progress gives you the events. `m_loadingPriority` speeds loading up only while busy.
+- **Adder Studio.** One window for everything: every Scene Set with its checks and one-click fixes, a Live tab with
+  every tracked scene, load times and the recent events, a Streaming tab with every zone and its distance to the
+  player, and an Audit of what would break a build.
+- **Inspectors that explain.** Every component has its own icon, a card saying what it does, a live status in Play
+  Mode and fixes for what is wrong. Scene fields add missing scenes to the build in one click. Play Mode loads scenes
+  that are not in the build yet; builds warn about them.
 - **Fast and allocation free.** About 4 µs per frame idle with 100 tracked scenes, and no managed allocation per frame,
   idle or loading, checked by tests.
 - **Plug in Addressables.** Loading goes through a small `ISceneBackend` interface you can replace.
@@ -79,25 +83,31 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.1.0` at the end of the URL to pin a version.
+Add `#v0.2.0` at the end of the URL to pin a version.
 
 ## Quick start
 
 1. Open the scenes of a level together, then **Tools > Adder > Create Scene Set From Open Scenes**.
 2. Add a **Scene Set Loader** to your boot scene and drop the set in. Press Play.
-3. Before building, **Tools > Adder > Add Scene Sets To Build**.
+3. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) to watch it load, and its Audit tab before building.
 
 Import the **Adder Demo** sample (Package Manager > Adder > Samples) and open `SC_Boot`: a persistent core holds the
-road, and five chunks stream in and out as the player walks. The overlay lists every scene Adder tracks.
+road and comes up behind the Loading Screen, then five chunks stream in and out as the player walks.
+
+<p align="center">
+  <img src="docs/images/loading-screen.png" alt="The Adder Loading Screen: a title, a progress bar at 67% and a tip" width="80%">
+</p>
 
 ## Components
 
-| Component | What it does |
-|---|---|
-| Scene Set Loader | Loads a set on start, on enable, when the player enters a trigger, or from a button. Additive or replace. |
-| Streaming Zone | Loads a set while a Streaming Source is near a box, unloads it farther away. |
-| Streaming Source | Marks what the world streams around: the player or the camera. |
-| Loading Progress | Shows a loading screen, fills a bar, hides it when everything is settled. |
+| | Component | What it does |
+|---|---|---|
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneSet.png" width="24"> | Scene Set (asset) | Scenes loaded and unloaded together, with an active scene and a persistent flag |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneSetLoader.png" width="24"> | Scene Set Loader | Loads a set on start, on enable, when the player enters a trigger, or from a button. Additive or replace |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/StreamingZone.png" width="24"> | Streaming Zone | Loads a set while a Streaming Source is near a box, unloads it farther away |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/StreamingSource.png" width="24"> | Streaming Source | Marks what the world streams around: the player or the camera |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingScreen.png" width="24"> | Loading Screen | A ready-made loading screen: title, progress bar, tips, fades |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingProgress.png" width="24"> | Loading Progress | Events to drive your own loading screen: started, progress, finished |
 
 ## Scripting
 
@@ -142,4 +152,5 @@ Also by Nekuzaky: [Resonance](https://github.com/Nekuzaky/Resonance), game audio
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). Icons from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT), see
+[Third Party Notices](Packages/com.nekuzaky.adder/Third%20Party%20Notices.md).

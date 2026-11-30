@@ -1,6 +1,6 @@
 {
   "name": "com.nekuzaky.adder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Adder",
   "description": "Additive scene management for Unity. Group scenes into Scene Sets, load, unload and switch them with reference counting so shared scenes never reload, stream the world around the player with distance zones, and keep memory low: unloads run before loads with one asset cleanup in between. Allocation free once running, no code required.",
   "unity": "6000.3",
@@ -25,7 +25,9 @@
     "url": "https://github.com/Nekuzaky"
   },
   "dependencies": {
-    "com.unity.modules.physics": "1.0.0"
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.vectorgraphics": "1.0.0"
   },
   "samples": [
     {

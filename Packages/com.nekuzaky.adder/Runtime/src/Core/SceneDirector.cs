@@ -15,6 +15,7 @@ namespace Nekuzaky.Adder
         #region Public
 
         public readonly AdderSettings m_settings;
+        public readonly AdderStats m_stats = new();
 
         public ISceneBackend Backend => _backend;
 
@@ -43,6 +44,7 @@ namespace Nekuzaky.Adder
         private readonly Dictionary<object, int> _holders = new();
         private readonly List<object> _holderScratch = new();
         private ISceneHandle _cleanup;
+        private double _cleanupStartedAt;
         private bool _unloadedSinceCleanup;
         private ThreadPriority _idlePriority;
 
@@ -260,12 +262,14 @@ namespace Nekuzaky.Adder
                 if (entry.m_state == SceneState.Loading)
                 {
                     entry.m_state = SceneState.Loaded;
+                    m_stats.RecordLoad(entry.m_path, entry.m_startedAt, CountInFlight(SceneState.Loaded));
                     SceneLoaded?.Invoke(entry.m_path);
                 }
                 else if (entry.m_state == SceneState.Unloading)
                 {
                     entry.m_state = SceneState.Unloaded;
                     _unloadedSinceCleanup = true;
+                    m_stats.RecordUnload(entry.m_path, entry.m_startedAt);
                     SceneUnloaded?.Invoke(entry.m_path);
                 }
             }
@@ -293,6 +297,7 @@ namespace Nekuzaky.Adder
                     continue;
                 }
                 entry.m_state = SceneState.Unloading;
+                entry.m_startedAt = AdderStats.Now;
                 unloading++;
             }
         }
@@ -314,10 +319,12 @@ namespace Nekuzaky.Adder
                 if (entry.m_handle == null)
                 {
                     entry.m_failed = true;
+                    m_stats.RecordFailure(entry.m_path);
                     Debug.LogError($"[Adder] Could not load {entry.m_path}. Check that the scene exists and is in the build's scene list (Tools > Adder > Add Scene Sets To Build).");
                     continue;
                 }
                 entry.m_state = SceneState.Loading;
+                entry.m_startedAt = AdderStats.Now;
                 loading++;
             }
         }
@@ -338,14 +345,18 @@ namespace Nekuzaky.Adder
         {
             if (_cleanup != null)
             {
-                if (_cleanup.IsDone) _cleanup = null;
+                if (!_cleanup.IsDone) return;
+                _cleanup = null;
+                m_stats.RecordCleanup(_cleanupStartedAt);
                 return;
             }
             // Between the unloads and the loads of a switch: the old level's assets go before the new ones come.
             if (!_unloadedSinceCleanup || CountInFlight(SceneState.Unloading) > 0 || CountInFlight(SceneState.Loading) > 0) return;
 
             _unloadedSinceCleanup = false;
-            if (m_settings.m_unloadUnusedAssets) _cleanup = _backend.UnloadUnusedAssets();
+            if (!m_settings.m_unloadUnusedAssets) return;
+            _cleanupStartedAt = AdderStats.Now;
+            _cleanup = _backend.UnloadUnusedAssets();
         }
 
         private void CompleteOperations()
@@ -363,6 +374,7 @@ namespace Nekuzaky.Adder
             {
                 var operation = _finished[i];
                 if (operation.ActiveScene != null && _backend.IsLoaded(operation.ActiveScene)) _backend.SetActive(operation.ActiveScene);
+                m_stats.RecordRequest(operation.StartedAt);
                 operation.Complete();
             }
             _finished.Clear();

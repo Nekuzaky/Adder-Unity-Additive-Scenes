@@ -23,10 +23,12 @@ def check(path):
     problems = []
     text = open(path, encoding="utf-8").read()
     lines = text.splitlines()
-    regions = [m.group(1).strip() for m in re.finditer(r"#region (.+)", text)]
-    known = [r for r in regions if r in ORDER]
-    if known != sorted(known, key=ORDER.index):
-        problems.append(f"regions out of order: {regions}")
+    # Region order is checked per type: a file may hold several small types.
+    for block in re.split(r"\n\s*(?:\[[^\]]*\]\s*)*(?:public|internal|private)?\s*(?:sealed\s+|static\s+|readonly\s+)*(?:class|struct|interface)\s+\w+", text):
+        regions = [m.group(1).strip() for m in re.finditer(r"#region (.+)", block)]
+        known = [r for r in regions if r in ORDER]
+        if known != sorted(known, key=ORDER.index):
+            problems.append(f"regions out of order: {regions}")
     for i, line in enumerate(lines):
         if line.strip().startswith("#region") and i + 1 < len(lines) and lines[i + 1].strip():
             problems.append(f"{i + 2}: blank line expected after #region")

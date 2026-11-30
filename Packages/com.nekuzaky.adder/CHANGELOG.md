@@ -3,6 +3,31 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-11-30
+
+### Added
+
+- Adder Studio (Tools > Adder > Adder Studio, `Ctrl+Alt+S`), in UI Toolkit, replacing the Adder window:
+  - **Scene Sets**: every set with search, persistent and problem markers, open or loaded chips; the selected set with
+    its scenes, active scene menu, checks with one-click fixes, shared scenes, and Open / Load buttons.
+  - **Live**: tracked, loaded and moving scenes, loads and unloads, average load time, last request and last asset
+    cleanup durations, the progress of the requests in flight, every tracked scene and the last 64 events.
+  - **Streaming**: every zone with its set, state, distance to the closest source and distances, and every source.
+  - **Audit**: broken sets, scenes missing from the build, zones without a set, shared scenes, with fixes and a count.
+  - Double-clicking a Scene Set opens it in the Studio.
+- Loading Screen component: a ready-made screen drawn with UI Toolkit (title, progress bar, percentage, tips), with
+  fades and a minimum duration. It only shows for requests given to `LoadingScreen.Track` or loaded by a Scene Set
+  Loader with the new Show Loading Screen option, so streaming never brings it up. The bar always reaches 100%
+  before the screen hides. Ships with its own Panel Settings, assigned when the component is added.
+- `Adder.Stats`: counters, durations and an allocation-free log of the last 64 events. `AdderOperation.Duration`.
+- Icons for every component and the Scene Set asset, and UI Toolkit inspectors with a card, a live status in Play
+  Mode and fixes (Scene Set Loader: Add Trigger). Scene fields show the scene's state in Play Mode.
+- The demo comes up behind the Loading Screen.
+
+### Changed
+
+- The package depends on the built-in UI Elements and Vector Graphics modules.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

@@ -40,6 +40,9 @@ namespace Nekuzaky.Adder
         [Tooltip("Unload the set when this component is disabled or destroyed (Additive mode).")]
         public bool m_unloadOnDisable;
 
+        [Tooltip("Show the Loading Screen (a Loading Screen component must be enabled) until the set is loaded.")]
+        public bool m_showLoadingScreen;
+
         [Space(10), Header("Events")]
         public UnityEvent m_onLoaded = new();
 
@@ -90,6 +93,7 @@ namespace Nekuzaky.Adder
             if (m_sceneSet == null || _holdsSet) return;
             _holdsSet = true;
             Operation = m_mode == Mode.Replace ? Adder.SwitchTo(m_sceneSet) : Adder.Load(m_sceneSet);
+            if (m_showLoadingScreen) LoadingScreen.Track(Operation);
             Operation.Completed += OnCompleted;
         }
 

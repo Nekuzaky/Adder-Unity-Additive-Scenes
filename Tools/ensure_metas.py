@@ -28,6 +28,16 @@ def meta_for(path):
         return head + "AssemblyDefinitionImporter:\n  externalObjects: {}\n" + TAIL
     if name == "package.json":
         return head + "PackageManifestImporter:\n  externalObjects: {}\n" + TAIL
+    if ext in (".svg", ".png"):
+        # Icons: SVGs import as UI Toolkit vector images, PNGs as editor GUI textures.
+        template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meta-templates", ext[1:] + ".meta")
+        return open(template, encoding="utf-8").read().replace("{guid}", guid)
+    if ext in (".uss", ".tss"):
+        # Style sheets use scripted importers: copy a meta Unity wrote, or let Unity write the first one.
+        template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meta-templates", ext[1:] + ".meta")
+        if not os.path.exists(template):
+            return None
+        return open(template, encoding="utf-8").read().replace("{guid}", guid)
     if ext in (".md", ".txt", ".json", ".xml", ".bytes"):
         return head + "TextScriptImporter:\n  externalObjects: {}\n" + TAIL
     return head + "DefaultImporter:\n  externalObjects: {}\n" + TAIL
@@ -47,8 +57,12 @@ def main():
             path = os.path.join(root, name)
             if os.path.exists(path + ".meta"):
                 continue
+            content = meta_for(path)
+            if content is None:
+                print("skipped, open the package in Unity to create it:", os.path.relpath(path, PACKAGE))
+                continue
             with open(path + ".meta", "w", newline="\n", encoding="utf-8") as meta:
-                meta.write(meta_for(path))
+                meta.write(content)
             created += 1
             print("created", os.path.relpath(path + ".meta", PACKAGE))
     # Orphans: a .meta whose file is gone.

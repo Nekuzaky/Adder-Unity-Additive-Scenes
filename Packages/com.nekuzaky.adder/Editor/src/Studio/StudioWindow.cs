@@ -1,0 +1,197 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.Callbacks;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Nekuzaky.Adder.Editor
+{
+    internal interface IStudioView
+    {
+        VisualElement Root { get; }
+
+        void Refresh();
+
+        void ProjectChanged();
+    }
+
+    /// <summary>
+    /// Adder Studio: every Scene Set of the project, what is loaded right now, the streaming zones and an audit,
+    /// in one window. Tools > Adder > Adder Studio (Ctrl+Alt+S).
+    /// </summary>
+    internal sealed class StudioWindow : EditorWindow
+    {
+        #region Public
+
+        public const string Title = "Adder Studio";
+        public const string RepositoryUrl = "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes";
+        public const string DocumentationUrl = RepositoryUrl + "/blob/main/Packages/com.nekuzaky.adder/Documentation~/index.md";
+        public const string CoffeeUrl = "https://buymeacoffee.com/nekuzaky";
+
+        public const int SetsTab = 0;
+        public const int LiveTab = 1;
+        public const int StreamingTab = 2;
+        public const int AuditTab = 3;
+
+        #endregion
+
+
+        #region Private and Protected
+
+        [SerializeField] private int _tab;
+
+        private readonly List<IStudioView> _views = new();
+        private readonly List<Button> _tabs = new();
+        private SetsView _sets;
+        private AuditView _audit;
+        private Label _modePill;
+        private Label _auditBadge;
+
+        #endregion
+
+
+        #region Unity API
+
+        private void OnEnable() => titleContent = new GUIContent(Title, Glyphs.AssetIcon("Adder"), "Additive scene manager");
+
+        private void CreateGUI()
+        {
+            var root = rootVisualElement;
+            Glyphs.Style(root);
+            root.AddToClassList("ad-root");
+
+            _sets = new SetsView();
+            _audit = new AuditView();
+            _views.Clear();
+            _views.Add(_sets);
+            _views.Add(new LiveView());
+            _views.Add(new StreamingView());
+            _views.Add(_audit);
+
+            root.Add(BuildHeader());
+            var body = Ui.Box("ad-body");
+            foreach (var view in _views)
+            {
+                view.Root.style.flexGrow = 1f;
+                body.Add(view.Root);
+            }
+            root.Add(body);
+            ShowTab(_tab);
+            root.schedule.Execute(Tick).Every(100);
+        }
+
+        private void OnProjectChange()
+        {
+            foreach (var view in _views) view.ProjectChanged();
+            UpdateAuditBadge();
+        }
+
+        #endregion
+
+
+        #region Main API
+
+        [MenuItem("Tools/Adder/Adder Studio %&s", priority = 0)]
+        [MenuItem("Window/Adder Studio", priority = 2100)]
+        public static void OpenFromMenu() => Open();
+
+        [MenuItem("Tools/Adder/Documentation", priority = 40)]
+        public static void OpenDocumentation() => Application.OpenURL(DocumentationUrl);
+
+        public static StudioWindow Open()
+        {
+            var window = GetWindow<StudioWindow>();
+            window.minSize = new Vector2(720f, 400f);
+            window.Show();
+            return window;
+        }
+
+        /// <summary>Opens the Sets tab on a set.</summary>
+        public static void Open(SceneSet set)
+        {
+            var window = Open();
+            window.ShowTab(SetsTab);
+            window._sets?.Select(set);
+        }
+
+        [OnOpenAsset]
+        public static bool OnOpenAsset(EntityId entityId, int line)
+        {
+            if (EditorUtility.EntityIdToObject(entityId) is not SceneSet set) return false;
+            Open(set);
+            return true;
+        }
+
+        public void ShowTab(int index)
+        {
+            if (_views.Count == 0) return;
+            _tab = Mathf.Clamp(index, 0, _views.Count - 1);
+            for (var i = 0; i < _views.Count; i++)
+            {
+                Ui.Show(_views[i].Root, i == _tab);
+                _tabs[i].EnableInClassList("ad-tab--active", i == _tab);
+            }
+            _views[_tab].Refresh();
+        }
+
+        #endregion
+
+
+        #region Tools and Utilities
+
+        private VisualElement BuildHeader()
+        {
+            var header = Ui.Box("ad-header");
+            header.Add(Glyphs.Icon(Glyphs.Logo, "ad-icon--title"));
+            header.Add(Ui.Styled("Adder", "ad-title"));
+            AddTab(header, Glyphs.Sets, "Scene Sets", SetsTab);
+            AddTab(header, Glyphs.Live, "Live", LiveTab);
+            AddTab(header, Glyphs.Streaming, "Streaming", StreamingTab);
+            var audit = AddTab(header, Glyphs.Warning, "Audit", AuditTab);
+            _auditBadge = Ui.Styled(string.Empty, "ad-tab-badge");
+            audit.Add(_auditBadge);
+            UpdateAuditBadge();
+
+            header.Add(Ui.Spacer());
+            _modePill = Ui.Styled("Edit Mode", "ad-pill");
+            header.Add(_modePill);
+            header.Add(Ui.IconButton(Glyphs.Docs, "Documentation", OpenDocumentation, "ad-button--flat"));
+            header.Add(Ui.IconButton(Glyphs.GitHub, "GitHub repository", () => Application.OpenURL(RepositoryUrl), "ad-button--flat"));
+            header.Add(Ui.IconButton(Glyphs.Coffee, "Support the project", () => Application.OpenURL(CoffeeUrl), "ad-button--flat"));
+            return header;
+        }
+
+        private Button AddTab(VisualElement header, string glyph, string text, int index)
+        {
+            var tab = new Button(() => ShowTab(index));
+            tab.AddToClassList("ad-tab");
+            tab.Add(Glyphs.Icon(glyph));
+            tab.Add(new Label(text));
+            header.Add(tab);
+            _tabs.Add(tab);
+            return tab;
+        }
+
+        private void UpdateAuditBadge()
+        {
+            if (_auditBadge == null || _audit == null) return;
+            var count = _audit.ProblemCount;
+            _auditBadge.text = count.ToString();
+            Ui.Show(_auditBadge, count > 0);
+        }
+
+        private void Tick()
+        {
+            if (_views.Count == 0) return;
+            Glyphs.Style(rootVisualElement);
+            var playing = Application.isPlaying;
+            var busy = playing && Adder.IsBusy;
+            _modePill.text = !playing ? "Edit Mode" : busy ? $"Loading {Adder.Progress:P0}" : "Play Mode";
+            _modePill.EnableInClassList("ad-pill--live", playing && !busy);
+            _modePill.EnableInClassList("ad-pill--busy", busy);
+            _views[_tab].Refresh();
+        }
+
+        #endregion
+    }
+}

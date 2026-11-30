@@ -7,7 +7,7 @@ assets released) before the new one loads.
 - [Getting started](getting-started.md): install, your first Scene Set, Play Mode.
 - [Scene Sets](scene-sets.md): splitting a level into scenes, the active scene, persistent sets.
 - [Streaming](streaming.md): Streaming Zones and Sources, distances and hysteresis, open worlds.
-- [Components](components.md): Scene Set Loader, Streaming Zone, Streaming Source, Loading Progress.
+- [Components](components.md): Scene Set Loader, Streaming Zone, Streaming Source, Loading Screen, Loading Progress.
 - [Scripting](scripting.md): the `Adder` API, operations, events, custom backends (Addressables).
-- [Editor tools](editor.md): the Adder window, the Scene Set inspector, build checks.
+- [Editor tools](editor.md): Adder Studio (Scene Sets, Live, Streaming, Audit), the inspectors, build checks.
 - [Performance and memory](performance.md): what Adder does to keep loads smooth and memory low.

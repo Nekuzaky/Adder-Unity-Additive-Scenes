@@ -15,6 +15,20 @@ namespace Nekuzaky.Adder
 
         public static int SourceCount => _sources.Count;
 
+        public static IReadOnlyList<StreamingZone> Zones => _zones;
+
+        public static IReadOnlyList<StreamingSource> Sources => _sources;
+
+        /// <summary>Distance from the box to the closest source, infinity without sources.</summary>
+        public static float DistanceToClosestSource(StreamingZone zone)
+        {
+            if (_sources.Count == 0) return float.PositiveInfinity;
+            var bounds = zone.WorldBounds;
+            var closest = float.MaxValue;
+            for (var i = 0; i < _sources.Count; i++) closest = Mathf.Min(closest, bounds.SqrDistance(_sources[i].Position));
+            return Mathf.Sqrt(closest);
+        }
+
         #endregion
 
 

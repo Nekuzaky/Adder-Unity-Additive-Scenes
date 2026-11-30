@@ -22,6 +22,7 @@ namespace Nekuzaky.Adder
         public ISceneHandle m_handle;
         public bool m_failed;
         public bool m_detached;
+        public double m_startedAt;
 
         public bool IsWanted => m_references > 0;
 

@@ -40,6 +40,12 @@ Adder.Switch(menu, level).Completed += operation =>
 
 // Loading bar
 slider.value = operation.Progress;
+
+// How long it took, in seconds
+Debug.Log($"Level ready in {operation.Duration:0.00} s");
+
+// The built-in loading screen, only for this request
+LoadingScreen.Track(Adder.SwitchTo(level));
 ```
 
 ## State and events
@@ -51,10 +57,16 @@ bool Adder.IsLoaded(SceneSet set);
 SceneState Adder.GetState(string path);
 void Adder.GetScenes(List<(string path, SceneState state, int references)> result);
 
+AdderStats Adder.Stats;                // loads, unloads, failures, durations, recent events
+
 event Action<string> Adder.SceneLoaded;
 event Action<string> Adder.SceneUnloaded;
 event Action<bool> Adder.BusyChanged;
 ```
+
+`Adder.Stats` is what the Live tab of Adder Studio shows: counters (`Loads`, `Unloads`, `Failures`, `Cleanups`,
+`PeakLoaded`), durations in milliseconds (`AverageLoadMilliseconds`, `LastRequestMilliseconds`,
+`LastCleanupMilliseconds`) and `CopyLog(list)` for the last 64 events, newest first. Recording allocates nothing.
 
 ## Settings
 

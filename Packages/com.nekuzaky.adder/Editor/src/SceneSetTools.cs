@@ -130,6 +130,23 @@ namespace Nekuzaky.Adder.Editor
             return added;
         }
 
+        /// <summary>For every scene path, the sets that list it.</summary>
+        public static Dictionary<string, List<SceneSet>> UsageMap(IEnumerable<SceneSet> sets)
+        {
+            var map = new Dictionary<string, List<SceneSet>>();
+            foreach (var set in sets)
+            {
+                if (set == null) continue;
+                foreach (var reference in set.m_scenes)
+                {
+                    if (reference == null || !reference.IsValid) continue;
+                    if (!map.TryGetValue(reference.Path, out var users)) map[reference.Path] = users = new List<SceneSet>();
+                    if (!users.Contains(set)) users.Add(set);
+                }
+            }
+            return map;
+        }
+
         /// <summary>Rewrites the stored paths of every set from the scene GUIDs. Returns the number of sets changed.</summary>
         public static int RefreshPaths()
         {

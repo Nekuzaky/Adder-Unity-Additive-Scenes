@@ -14,6 +14,9 @@ namespace Nekuzaky.Adder
         /// <summary>True once every scene of the request is loaded or unloaded, or the request was overridden by a later one.</summary>
         public bool IsDone { get; private set; }
 
+        /// <summary>Seconds from the request to its completion (or until now while it runs).</summary>
+        public float Duration => (float)((IsDone ? _completedAt : AdderStats.Now) - StartedAt);
+
         /// <summary>True if a scene could not be loaded (missing, or not in the build).</summary>
         public bool HasFailed { get; private set; }
 
@@ -42,6 +45,7 @@ namespace Nekuzaky.Adder
         private readonly bool[] _loads;
         private readonly string _activeScene;
         private Action<AdderOperation> _completed;
+        private double _completedAt;
 
         internal static readonly AdderOperation AlreadyDone = Done();
 
@@ -55,9 +59,12 @@ namespace Nekuzaky.Adder
             _entries = entries;
             _loads = loads;
             _activeScene = activeScene;
+            StartedAt = AdderStats.Now;
         }
 
         internal string ActiveScene => _activeScene;
+
+        internal double StartedAt { get; }
 
         /// <summary>True when every scene reached its goal, or no longer wants it because a later request changed it.</summary>
         internal bool IsSatisfied()
@@ -74,6 +81,7 @@ namespace Nekuzaky.Adder
             if (IsDone) return;
             for (var i = 0; i < _entries.Length; i++) HasFailed |= _entries[i].m_failed && _loads[i];
             IsDone = true;
+            _completedAt = AdderStats.Now;
             var handler = _completed;
             _completed = null;
             handler?.Invoke(this);
@@ -106,6 +114,7 @@ namespace Nekuzaky.Adder
         {
             var operation = new AdderOperation(Array.Empty<SceneEntry>(), Array.Empty<bool>(), null);
             operation.IsDone = true;
+            operation._completedAt = operation.StartedAt;
             return operation;
         }
 

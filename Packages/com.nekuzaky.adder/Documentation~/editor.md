@@ -1,33 +1,71 @@
 # Editor tools
 
-## Adder window
+## Adder Studio
 
-**Tools > Adder > Adder Window** (`Ctrl+Alt+S`) or **Window > Adder** lists every Scene Set of the project.
+**Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) or **Window > Adder Studio**. Double-clicking a Scene Set opens it
+there too. The header shows whether the editor is in Edit Mode, in Play Mode, or loading (with the progress), and
+links to the documentation and the repository.
 
-- In Edit Mode: **Open** a set (closes the other scenes), **Add** it next to the open scenes, **Close** it.
-- In Play Mode: **Load**, **Switch** (to this set, keeping persistent ones) and **Unload**, and below, every scene
-  Adder tracks with its state and how many sets hold it.
+### Scene Sets
 
-A warning icon marks sets with a problem; open the set's inspector to see it.
+Every Scene Set of the project on the left, with a search field. A pin marks persistent sets, a warning sign marks
+sets with a problem, and a chip shows which sets are open (Edit Mode) or loaded (Play Mode). At the bottom: create a
+set from the open scenes, and add the scenes of every set to the build.
 
-## Scene Set inspector
+On the right, the selected set:
 
-Lists the problems of the set in plain words: empty slots, deleted scenes, a scene listed twice, scenes missing from
-the build. Missing scenes are added in one click. The buttons open and close the set in Edit Mode, and load, switch
-and unload it in Play Mode.
+- **Open**, **Open Additive** and **Close** in Edit Mode; **Load**, **Switch To** and **Unload** in Play Mode.
+- Its scenes, with a **Build** button next to a scene missing from the build and, in Play Mode, the scene's state.
+- The active scene as a menu, and the persistent flag.
+- **Checks**: empty slots, deleted scenes, scenes listed twice, scenes missing from the build, with one-click fixes.
+- **Shared scenes**: the scenes this set shares with other sets, which stay loaded when switching between them.
+
+### Live
+
+In Play Mode: how many scenes Adder tracks, how many are loaded and moving, the number of loads and unloads, the
+average load time, the duration of the last request and of the last `Resources.UnloadUnusedAssets`, and the progress
+of the requests in flight. Below, every tracked scene with its state and how many sets hold it, and the last 64
+events (loads, unloads, failures, cleanups) with how long each took.
+
+### Streaming
+
+Every Streaming Zone with its set, whether it is in range, the distance to the closest source and its load and unload
+distances, and every Streaming Source with its position. In Edit Mode it lists the zones of the open scenes. It also
+shows how many frames a full check of all zones takes with the current budget.
+
+### Audit
+
+Everything that would break a player build or waste time, in plain words, with fixes: sets with problems, scenes
+missing from the build (**Add All To Build**), zones without a set and open scenes with zones but no source, and the
+scenes shared between sets. The tab shows how many problems there are.
+
+## Inspectors
+
+Every Adder component has its own icon and an inspector that starts with a card saying what it does, then its fields
+and, in Play Mode, a live status line:
+
+- **Scene Set Loader**: whether its set is loaded or loading. Warns about a missing set, or a trigger timing without a
+  trigger collider (**Add Trigger** fixes it).
+- **Streaming Zone**: in range or not, and the distance to the closest source. Drag the box handles in the Scene view;
+  **Fit To Open Set** sizes the box to the set's renderers.
+- **Streaming Source**: how many zones are in range.
+- **Loading Progress**: whether Adder is busy, with the progress.
+
+The **Scene Set** inspector is the same panel as the Sets tab of the Studio, with the Open / Load buttons.
 
 ## Scene fields
 
 Scene references show as scene asset fields. A **Build** button appears next to a scene that is not in the build's
-scene list: players could not load it.
+scene list: players could not load it. In Play Mode, a chip shows the scene's state.
 
 ## Menu
 
 | Menu | What it does |
 |---|---|
-| Tools > Adder > Adder Window | Opens the window. |
+| Tools > Adder > Adder Studio | Opens the Studio. |
 | Tools > Adder > Add Scene Sets To Build | Adds every scene of every set to the build's scene list. |
 | Tools > Adder > Create Scene Set From Open Scenes | Saves the open scenes as a new set, with the active scene selected. |
+| Tools > Adder > Documentation | Opens this documentation. |
 
 ## Builds
 

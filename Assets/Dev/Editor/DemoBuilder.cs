@@ -130,6 +130,18 @@ namespace Nekuzaky.Adder.Dev
 
             var loader = new GameObject("Core Loader").AddComponent<SceneSetLoader>();
             loader.m_sceneSet = core;
+            loader.m_showLoadingScreen = true;
+
+            var screen = new GameObject("Loading Screen").AddComponent<LoadingScreen>();
+            screen.m_panelSettings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>("Packages/com.nekuzaky.adder/Runtime/UI/AdderPanelSettings.asset");
+            screen.m_title = "Adder Demo";
+            screen.m_tips = new[]
+            {
+                "Chunks along the road stream in as you get close and unload behind you.",
+                "The road and the light live in a persistent Core set that never unloads.",
+                "Open Tools > Adder > Adder Studio in Play Mode to watch every scene.",
+            };
+            screen.m_minimumDuration = 1f;
 
             var zones = new GameObject("Streaming Zones").transform;
             for (var i = 0; i < chunks.Length; i++)

@@ -26,6 +26,9 @@ namespace Nekuzaky.Adder
         /// <summary>Average progress of the requests in flight, 1 when idle. Drive a loading bar with it.</summary>
         public static float Progress => _director?.Progress ?? 1f;
 
+        /// <summary>Counters and the recent event log. Null until the first request.</summary>
+        public static AdderStats Stats => _director?.m_stats;
+
         /// <summary>Raised with the scene's path when Adder finished loading it.</summary>
         public static event Action<string> SceneLoaded;
 
