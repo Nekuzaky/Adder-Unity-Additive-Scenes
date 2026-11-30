@@ -89,7 +89,7 @@ namespace Nekuzaky.Adder.Editor
             if (!Application.isPlaying) return (null, null, null);
             var inRange = 0;
             foreach (var zone in StreamingSystem.Zones) inRange += zone.IsInRange ? 1 : 0;
-            return (Glyphs.Streaming, $"{inRange} of {StreamingSystem.ZoneCount} zones in range, {StreamingSystem.SourceCount} source(s)", inRange > 0 ? "live" : "idle");
+            return (Glyphs.Streaming, $"{inRange} of {StreamingSystem.ZoneCount} zones in range, {Ui.Count(StreamingSystem.SourceCount, "source")}", inRange > 0 ? "live" : "idle");
         }
 
         #endregion

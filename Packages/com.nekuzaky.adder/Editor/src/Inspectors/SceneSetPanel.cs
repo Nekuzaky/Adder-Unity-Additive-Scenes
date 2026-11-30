@@ -41,26 +41,20 @@ namespace Nekuzaky.Adder.Editor
             _set = (SceneSet)serialized.targetObject;
             Root = new VisualElement();
 
+            // Fields are built without PropertyField: it would draw the fields' [Header] above the panel's own titles.
             Root.Add(Ui.GroupTitle(Glyphs.Scene, "Scenes"));
-            var scenes = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_scenes)), string.Empty);
-            scenes.Bind(serialized);
-            Root.Add(scenes);
+            Root.Add(List(nameof(SceneSet.m_scenes)));
 
             Root.Add(Ui.GroupTitle(Glyphs.Active, "Behaviour"));
             _activeRow = new VisualElement();
             Root.Add(_activeRow);
-            var persistent = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_persistent)));
-            persistent.Bind(serialized);
-            Root.Add(persistent);
-            var priority = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_priority)));
-            priority.Bind(serialized);
-            Root.Add(priority);
+            Root.Add(new Toggle("Persistent") { bindingPath = nameof(SceneSet.m_persistent), tooltip = "Kept by SwitchTo and UnloadAll." });
+            Root.Add(new EnumField("Priority") { bindingPath = nameof(SceneSet.m_priority) });
 
             Root.Add(Ui.GroupTitle(Glyphs.Shared, "Includes"));
             Root.Add(Ui.Help("Other sets loaded with this one, before its scenes: a shared terrain, the level's audio. Shared includes load once."));
-            var includes = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_includes)), string.Empty);
-            includes.Bind(serialized);
-            Root.Add(includes);
+            Root.Add(List(nameof(SceneSet.m_includes)));
+            Root.Bind(serialized);
 
             Root.Add(Ui.GroupTitle(Glyphs.Ok, "Checks"));
             _checks = new VisualElement();
@@ -104,6 +98,18 @@ namespace Nekuzaky.Adder.Editor
             var build = string.Join("|", EditorBuildSettings.scenes.Select(scene => scene.enabled ? scene.path : string.Empty));
             return $"{string.Join(",", parts)}#{_set.m_activeScene}#{build.GetHashCode()}#{Application.isPlaying}";
         }
+
+        private static ListView List(string path) => new()
+        {
+            bindingPath = path,
+            reorderable = true,
+            reorderMode = ListViewReorderMode.Animated,
+            showAddRemoveFooter = true,
+            showBorder = true,
+            showBoundCollectionSize = false,
+            showFoldoutHeader = false,
+            virtualizationMethod = CollectionVirtualizationMethod.DynamicHeight,
+        };
 
         private void BuildActiveScene()
         {

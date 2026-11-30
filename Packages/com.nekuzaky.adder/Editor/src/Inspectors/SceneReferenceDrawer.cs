@@ -29,8 +29,10 @@ namespace Nekuzaky.Adder.Editor
 
             var row = Ui.Box("ad-field-row");
             Glyphs.Style(row);
-            var field = new ObjectField(property.displayName) { objectType = typeof(SceneAsset), allowSceneObjects = false };
-            field.AddToClassList(BaseField<Object>.alignedFieldUssClassName);
+            // In a list, Unity names an element after its first string, the GUID: the field shows the scene alone.
+            var element = IsListElement(property);
+            var field = new ObjectField(element ? null : property.displayName) { objectType = typeof(SceneAsset), allowSceneObjects = false };
+            if (!element) field.AddToClassList(BaseField<Object>.alignedFieldUssClassName);
             field.value = Load(guid.stringValue, path.stringValue);
             field.RegisterValueChangedCallback(change =>
             {
@@ -87,6 +89,7 @@ namespace Nekuzaky.Adder.Editor
             var scene = string.IsNullOrEmpty(assetPath) ? null : AssetDatabase.LoadAssetAtPath<SceneAsset>(assetPath);
             var missing = scene != null && !SceneSetTools.IsInBuild(assetPath);
 
+            if (IsListElement(property)) label = new GUIContent($"Scene {Index(property)}", label.tooltip);
             using var scope = new EditorGUI.PropertyScope(position, label, property);
             var rect = missing ? new Rect(position.x, position.y, position.width - ButtonWidth - 2f, position.height) : position;
 
@@ -105,6 +108,15 @@ namespace Nekuzaky.Adder.Editor
 
 
         #region Tools and Utilities
+
+        private static bool IsListElement(SerializedProperty property) => property.propertyPath.EndsWith("]");
+
+        private static string Index(SerializedProperty property)
+        {
+            var path = property.propertyPath;
+            var start = path.LastIndexOf('[') + 1;
+            return path.Substring(start, path.Length - start - 1);
+        }
 
         private static string CurrentPath(SerializedProperty guid, SerializedProperty path) =>
             string.IsNullOrEmpty(guid.stringValue) ? path.stringValue : AssetDatabase.GUIDToAssetPath(guid.stringValue) is { Length: > 0 } resolved ? resolved : path.stringValue;

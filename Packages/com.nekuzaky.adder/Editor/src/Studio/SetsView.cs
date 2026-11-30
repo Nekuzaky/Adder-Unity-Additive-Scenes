@@ -137,7 +137,7 @@ namespace Nekuzaky.Adder.Editor
             var state = Ui.Chip(string.Empty, "good");
             row.Add(state);
             row.Add(Ui.Styled(set.Count.ToString(), "ad-row-tag"));
-            row.tooltip = $"{set.Count} scene(s){(set.m_persistent ? ", persistent" : string.Empty)}. Double-click to ping the asset.";
+            row.tooltip = $"{Ui.Count(set.Count, "scene")}{(set.m_persistent ? ", persistent" : string.Empty)}. Double-click to ping the asset.";
             row.RegisterCallback<ClickEvent>(click =>
             {
                 if (click.clickCount == 2) EditorGUIUtility.PingObject(set);
@@ -189,12 +189,12 @@ namespace Nekuzaky.Adder.Editor
         {
             var toolbar = Ui.Box("ad-toolbar");
             toolbar.Add(Glyphs.AssetImage("SceneSet", "ad-asset-icon--large"));
-            var titles = new VisualElement();
+            var titles = Ui.Box("ad-toolbar-titles");
             titles.Add(Ui.Styled(_selected.name, "ad-toolbar-title"));
             titles.Add(Ui.Styled(AssetDatabase.GetAssetPath(_selected), "ad-toolbar-subtitle"));
             toolbar.Add(titles);
             toolbar.Add(Ui.Spacer());
-            _actions = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+            _actions = new VisualElement { style = { flexDirection = FlexDirection.Row, flexShrink = 0f } };
             toolbar.Add(_actions);
             toolbar.Add(Ui.IconButton(Glyphs.Ping, "Select the asset", () => Selection.activeObject = _selected, "ad-button--flat"));
             RefreshActions();

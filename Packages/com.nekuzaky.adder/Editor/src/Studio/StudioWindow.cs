@@ -146,6 +146,12 @@ namespace Nekuzaky.Adder.Editor
             var header = Ui.Box("ad-header");
             header.Add(Glyphs.Icon(Glyphs.Logo, "ad-icon--title"));
             header.Add(Ui.Styled("Adder", "ad-title"));
+            // Narrow windows keep the tabs' icons and drop their names and the less used buttons.
+            header.RegisterCallback<GeometryChangedEvent>(change =>
+            {
+                header.EnableInClassList("ad-header--compact", change.newRect.width < 760f);
+                header.EnableInClassList("ad-header--tiny", change.newRect.width < 480f);
+            });
             AddTab(header, Glyphs.Sets, "Scene Sets", SetsTab);
             AddTab(header, Glyphs.Live, "Live", LiveTab);
             AddTab(header, Glyphs.Streaming, "Streaming", StreamingTab);
@@ -160,9 +166,9 @@ namespace Nekuzaky.Adder.Editor
             header.Add(_modePill);
             header.Add(Ui.IconButton(Glyphs.Fix, "Quick Setup: settings, boot set, loading screen, build", QuickSetupWindow.Open, "ad-button--flat"));
             header.Add(Ui.IconButton(Glyphs.Settings, "Project Settings > Adder", () => SettingsService.OpenProjectSettings("Project/Adder"), "ad-button--flat"));
-            header.Add(Ui.IconButton(Glyphs.Docs, "Documentation", OpenDocumentation, "ad-button--flat"));
-            header.Add(Ui.IconButton(Glyphs.GitHub, "GitHub repository", () => Application.OpenURL(RepositoryUrl), "ad-button--flat"));
-            header.Add(Ui.IconButton(Glyphs.Coffee, "Support the project", () => Application.OpenURL(CoffeeUrl), "ad-button--flat"));
+            header.Add(Ui.IconButton(Glyphs.Docs, "Documentation", OpenDocumentation, "ad-button--flat", "ad-header-extra"));
+            header.Add(Ui.IconButton(Glyphs.GitHub, "GitHub repository", () => Application.OpenURL(RepositoryUrl), "ad-button--flat", "ad-header-extra"));
+            header.Add(Ui.IconButton(Glyphs.Coffee, "Support the project", () => Application.OpenURL(CoffeeUrl), "ad-button--flat", "ad-header-extra"));
             return header;
         }
 
@@ -170,8 +176,9 @@ namespace Nekuzaky.Adder.Editor
         {
             var tab = new Button(() => ShowTab(index));
             tab.AddToClassList("ad-tab");
+            tab.tooltip = text;
             tab.Add(Glyphs.Icon(glyph));
-            tab.Add(new Label(text));
+            tab.Add(Ui.Styled(text, "ad-tab-label"));
             header.Add(tab);
             _tabs.Add(tab);
             return tab;

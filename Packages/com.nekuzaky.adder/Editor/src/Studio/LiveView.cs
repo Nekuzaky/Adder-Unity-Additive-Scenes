@@ -120,7 +120,8 @@ namespace Nekuzaky.Adder.Editor
             _lastCleanup.text = stats.Cleanups > 0 ? Ui.Milliseconds(stats.LastCleanupMilliseconds) : "-";
 
             var progress = Adder.IsBusy ? Adder.Progress : 1f;
-            _progressFill.style.width = Length.Percent(progress * 100f);
+            // Idle shows an empty bar: a full one reads as "something just finished".
+            _progressFill.style.width = Length.Percent(Adder.IsBusy ? progress * 100f : 0f);
             _progressValue.text = Adder.IsBusy ? $"{progress:P0}" : "Idle";
         }
 

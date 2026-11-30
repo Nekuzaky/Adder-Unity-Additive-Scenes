@@ -3,6 +3,22 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-11-30
+
+Found by looking at every window in a real editor.
+
+### Fixed
+
+- The demo was pink under URP and HDRP: its objects now use the render pipeline's default material.
+- Scene Set panel (inspector and Studio): the Scenes and Behaviour titles were drawn twice and the scene list started
+  folded; list elements were labelled with the scene's GUID.
+- A stylesheet warning on every domain reload (`:last-child` does not exist in USS).
+- Adder Studio in a narrow window: the tabs keep their icons and drop their names, the set's name ends with an
+  ellipsis instead of going under the Open buttons.
+- The Map drew every zone's rings into a grid: only the zones in range and the selected one show them.
+- The Streaming tab lists zones by name in Play Mode, and the Live progress bar is empty when idle.
+- Counts read "1 scene", "6 scenes" instead of "scene(s)".
+
 ## [0.3.0] - 2026-11-30
 
 ### Added

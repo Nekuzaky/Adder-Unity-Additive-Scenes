@@ -38,6 +38,9 @@ namespace Nekuzaky.Adder.Editor
             return title;
         }
 
+        /// <summary>"1 scene", "6 scenes".</summary>
+        public static string Count(int count, string noun) => $"{count} {noun}{(count == 1 ? string.Empty : "s")}";
+
         public static Label Help(string text) => Styled(text, "ad-help");
 
         public static Label Styled(string text, params string[] classes)

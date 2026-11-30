@@ -50,7 +50,7 @@ namespace Nekuzaky.Adder.Editor
         public MapView()
         {
             Root = Ui.Box("ad-live");
-            _legend = Ui.Help("Green: in range (loaded). Grey: out of range. Blue: set open in the editor. Rings: load (green) and unload (orange) distances. White dots: sources, with where they are heading.");
+            _legend = Ui.Help("Green: in range (loaded). Grey: out of range. Blue: set open in the editor. Rings, around the zones in range and the selected one: load (green) and unload (orange) distances. White dots: sources, with where they are heading.");
             Root.Add(_legend);
             _canvas = new VisualElement { style = { flexGrow = 1f, backgroundColor = new Color(0.1f, 0.105f, 0.12f), borderTopLeftRadius = 6f, borderTopRightRadius = 6f, borderBottomLeftRadius = 6f, borderBottomRightRadius = 6f, overflow = Overflow.Hidden } };
             _canvas.generateVisualContent += Draw;
@@ -126,8 +126,13 @@ namespace Nekuzaky.Adder.Editor
         {
             if (_zones.Count == 0) return;
             var painter = context.painter2D;
-            foreach (var (_, _, _, unload, _) in _zones) Outline(painter, ToCanvas(unload), _unloadRing);
-            foreach (var (_, _, load, _, _) in _zones) Outline(painter, ToCanvas(load), _loadRing);
+            // Every zone's rings at once overlap into a grid: only the zones that matter now show theirs.
+            foreach (var (zone, _, load, unload, active) in _zones)
+            {
+                if (!active && Selection.activeGameObject != zone.gameObject) continue;
+                Outline(painter, ToCanvas(unload), _unloadRing);
+                Outline(painter, ToCanvas(load), _loadRing);
+            }
             foreach (var (zone, box, _, _, active) in _zones)
             {
                 var color = active ? (Application.isPlaying ? _boxIn : _boxOpen) : _boxOut;

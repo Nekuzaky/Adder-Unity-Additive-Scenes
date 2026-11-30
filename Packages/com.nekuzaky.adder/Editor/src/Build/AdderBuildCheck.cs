@@ -24,7 +24,7 @@ namespace Nekuzaky.Adder.Editor
         {
             if (AdderSettingsProvider.RefreshCatalog()) Debug.Log("[Adder] Updated the Scene Set catalog of Project Settings > Adder before the build.");
             var refreshed = SceneSetTools.RefreshPaths();
-            if (refreshed > 0) Debug.Log($"[Adder] Updated the scene paths of {refreshed} Scene Set(s) before the build.");
+            if (refreshed > 0) Debug.Log($"[Adder] Updated the scene paths of {Ui.Count(refreshed, "Scene Set")} before the build.");
 
             foreach (var set in SceneSetTools.FindAll())
             {

@@ -31,6 +31,7 @@ namespace Nekuzaky.Adder.Editor
         private readonly Table _zoneTable;
         private readonly Table _sourceTable;
         private readonly List<StreamingZone> _editZones = new();
+        private readonly List<StreamingZone> _playZones = new();
         private double _nextEditRefresh;
 
         #endregion
@@ -92,7 +93,14 @@ namespace Nekuzaky.Adder.Editor
 
         private IReadOnlyList<StreamingZone> Zones()
         {
-            if (Application.isPlaying) return StreamingSystem.Zones;
+            if (Application.isPlaying)
+            {
+                // Zones register in loading order: sorted by name, rows stay in place.
+                _playZones.Clear();
+                _playZones.AddRange(StreamingSystem.Zones);
+                _playZones.Sort((a, b) => a == null || b == null ? 0 : string.CompareOrdinal(a.name, b.name));
+                return _playZones;
+            }
             if (EditorApplication.timeSinceStartup < _nextEditRefresh) return _editZones;
 
             _nextEditRefresh = EditorApplication.timeSinceStartup + EditRefreshInterval;

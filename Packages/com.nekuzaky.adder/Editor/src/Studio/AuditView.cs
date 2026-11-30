@@ -80,8 +80,8 @@ namespace Nekuzaky.Adder.Editor
             AuditSharing(sets);
 
             _summary.text = ProblemCount == 0
-                ? $"{sets.Count} Scene Set(s), nothing to fix."
-                : $"{sets.Count} Scene Set(s), {ProblemCount} problem(s) to fix.";
+                ? $"{Ui.Count(sets.Count, "Scene Set")}, nothing to fix."
+                : $"{Ui.Count(sets.Count, "Scene Set")}, {Ui.Count(ProblemCount, "problem")} to fix.";
         }
 
         private void AuditSets(List<SceneSet> sets)
@@ -111,7 +111,7 @@ namespace Nekuzaky.Adder.Editor
             }
             ProblemCount += missing.Count;
             var names = string.Join(", ", missing.Select(System.IO.Path.GetFileNameWithoutExtension));
-            _content.Add(Ui.Problem($"{missing.Count} scene(s) load in the editor but not in a player: {names}.", "Add All To Build", () =>
+            _content.Add(Ui.Problem($"{Ui.Count(missing.Count, "scene")} load in the editor but not in a player: {names}.", "Add All To Build", () =>
             {
                 SceneSetTools.AddToBuild(missing);
                 Scan();
@@ -133,7 +133,7 @@ namespace Nekuzaky.Adder.Editor
             if (zones.Length > 0 && Object.FindObjectsByType<StreamingSource>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length == 0)
                 _content.Add(Ui.Problem("The open scenes have Streaming Zones but no Streaming Source. Add one to the player, or check that another scene provides it.", tone: "info"));
             if (zones.Length == 0) _content.Add(Ui.Help("No Streaming Zone in the open scenes."));
-            else if (ProblemCount == before) _content.Add(Ui.Ok($"{zones.Length} zone(s), each with a Scene Set."));
+            else if (ProblemCount == before) _content.Add(Ui.Ok($"{Ui.Count(zones.Length, "zone")}, each with a Scene Set."));
         }
 
         private void AuditSharing(List<SceneSet> sets)

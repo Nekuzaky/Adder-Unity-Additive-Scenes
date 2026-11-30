@@ -173,7 +173,7 @@ namespace Nekuzaky.Adder.Editor
         {
             var paths = FindAll().SelectMany(MissingFromBuild).Distinct().ToList();
             var added = AddToBuild(paths);
-            Debug.Log(added == 0 ? "[Adder] Every scene of every Scene Set is already in the build." : $"[Adder] Added {added} scene(s) to the build: {string.Join(", ", paths)}");
+            Debug.Log(added == 0 ? "[Adder] Every scene of every Scene Set is already in the build." : $"[Adder] Added {Ui.Count(added, "scene")} to the build: {string.Join(", ", paths)}");
         }
 
         [MenuItem("Tools/Adder/Create Scene Set From Open Scenes", priority = 21)]

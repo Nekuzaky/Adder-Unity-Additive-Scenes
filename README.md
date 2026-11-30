@@ -106,6 +106,25 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
   (idle, loading, preloading or streaming), Profiler markers, all checked by tests.
 - **Small, typed API.** `await Adder.Load(forest)`, `Adder.Switch(forest, cave)`, `Adder.Preload(next)`.
 
+## Adder Studio
+
+**Tools > Adder > Adder Studio** (`Ctrl+Alt+S`), shown here with the demo.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/studio-sets.png" alt="Scene Sets tab: the demo's sets on the left, the selected set's scenes, behaviour, includes and checks on the right"><br><b>Scene Sets</b>: every set, its scenes and checks with one-click fixes.</td>
+    <td width="50%"><img src="docs/images/studio-live.png" alt="Live tab: counters, tracked scenes and the recent loads, unloads and cleanups with their durations"><br><b>Live</b>: what is loaded, load times, the last 64 events.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/studio-map.png" alt="Map tab: the five demo zones from above, the loaded ones in green, the player's dot and its heading, load and unload rings"><br><b>Map</b>: the world from above, zones, distances and players.</td>
+    <td><img src="docs/images/studio-streaming.png" alt="Streaming tab: five zones with their set, state, distance to the player and distances, and the player source"><br><b>Streaming</b>: every zone and its distance to the closest player.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/studio-audit.png" alt="Audit tab: sets are fine, six scenes are missing from the build with an Add All To Build button, zones are fine"><br><b>Audit</b>: what would break a build, with the fix.</td>
+    <td align="center"><img src="docs/images/inspector-loader.png" alt="Scene Set Loader inspector: a card explaining the component, then the set, timing, mode, loading screen and transition" width="80%"><br><b>Inspectors</b> that say what each component does.</td>
+  </tr>
+</table>
+
 ## Install
 
 Requires **Unity 6000.3** or newer. Works with every render pipeline.
@@ -116,7 +135,7 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.3.0` at the end of the URL to pin a version.
+Add `#v0.3.1` at the end of the URL to pin a version.
 
 ## Quick start
 

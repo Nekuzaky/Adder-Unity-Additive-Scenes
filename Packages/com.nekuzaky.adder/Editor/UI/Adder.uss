@@ -77,6 +77,13 @@
 .ad-tab Label { color: var(--ad-text-2); }
 .ad-tab--active { background-color: var(--ad-accent-soft); }
 .ad-tab--active Label { color: var(--ad-text); }
+.ad-header--compact .ad-tab { padding: 0 8px; }
+.ad-header--compact .ad-tab-label { display: none; }
+.ad-header--compact .ad-tab .ad-icon { margin-right: 0; }
+.ad-header--compact .ad-title { margin-right: 8px; }
+.ad-header--compact .ad-header-extra { display: none; }
+.ad-header--tiny .ad-title { display: none; }
+.ad-header--tiny .ad-pill { display: none; }
 .ad-tab--active .ad-icon { -unity-background-image-tint-color: rgb(56, 168, 112); }
 .ad-tab-badge { margin-left: 6px; padding: 0 5px; border-radius: 7px; font-size: 10px; background-color: rgba(222, 170, 72, 0.25); color: rgb(222, 170, 72); }
 
@@ -200,6 +207,9 @@
     background-color: var(--ad-panel);
 }
 
+/* The names give way to the buttons in narrow windows, ending with an ellipsis. */
+.ad-toolbar-titles { flex-shrink: 1; min-width: 40px; overflow: hidden; margin-right: 8px; }
+.ad-toolbar-titles Label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ad-toolbar-title { font-size: 14px; -unity-font-style: bold; }
 .ad-toolbar-subtitle { color: var(--ad-text-3); font-size: 11px; }
 
@@ -313,9 +323,8 @@
 .ad-level-fill { height: 8px; border-radius: 4px; background-color: rgb(56, 168, 112); }
 .ad-progress-value { min-width: 50px; -unity-text-align: middle-right; }
 
-.ad-columns { flex-direction: row; flex-grow: 1; }
-.ad-column { flex-grow: 1; flex-basis: 0px; margin-right: 12px; }
-.ad-column:last-child { margin-right: 0; }
+.ad-columns { flex-direction: row; flex-grow: 1; margin: 0 -6px; }
+.ad-column { flex-grow: 1; flex-basis: 0px; margin: 0 6px; }
 
 .ad-table { border-radius: 6px; border-width: 1px; border-color: var(--ad-border); background-color: var(--ad-panel); }
 
