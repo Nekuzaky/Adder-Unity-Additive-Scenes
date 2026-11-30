@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Runs the Strata tests in a throwaway Unity project, so it works while the repository is open in the editor.
+    Runs the Adder tests in a throwaway Unity project, so it works while the repository is open in the editor.
 
 .DESCRIPTION
-    Creates Temp/StrataTestProject with the package (file: reference, testable), the demo and the development
+    Creates Temp/AdderTestProject with the package (file: reference, testable), the demo and the development
     tools, then runs the EditMode and PlayMode suites in batch mode and prints a summary.
 
 .PARAMETER Unity
@@ -24,7 +24,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$project = Join-Path $root "Temp/StrataTestProject"
+$project = Join-Path $root "Temp/AdderTestProject"
 
 if (-not $Unity) {
     $version = (Get-Content (Join-Path $root "ProjectSettings/ProjectVersion.txt") | Select-String "m_EditorVersion:").ToString().Split(":")[1].Trim()
@@ -38,17 +38,17 @@ if (-not $Unity -or -not (Test-Path $Unity)) { throw "Unity.exe not found. Pass 
 
 New-Item -ItemType Directory -Force (Join-Path $project "Packages") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $project "Assets") | Out-Null
-$package = (Join-Path $root "Packages/com.nekuzaky.strata").Replace("\", "/")
+$package = (Join-Path $root "Packages/com.nekuzaky.adder").Replace("\", "/")
 @"
 {
   "dependencies": {
-    "com.nekuzaky.strata": "file:$package",
+    "com.nekuzaky.adder": "file:$package",
     "com.unity.test-framework": "1.6.0",
     "com.unity.modules.physics": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "testables": [ "com.nekuzaky.strata" ]
+  "testables": [ "com.nekuzaky.adder" ]
 }
 "@ | ForEach-Object { [System.IO.File]::WriteAllText((Join-Path $project "Packages/manifest.json"), $_) } # No BOM: Unity rejects it.
 
@@ -59,7 +59,7 @@ foreach ($folder in "Demo", "Dev") {
     Copy-Item (Join-Path $root "Assets/$folder.meta") (Join-Path $project "Assets/$folder.meta")
 }
 
-if ($Capture) { $env:STRATA_CAPTURE = (Join-Path $root "docs/images/demo.png") }
+if ($Capture) { $env:ADDER_CAPTURE = (Join-Path $root "docs/images/demo.png") }
 
 $platforms = if ($Platform -eq "All") { @("EditMode", "PlayMode") } else { @($Platform) }
 $failed = 0

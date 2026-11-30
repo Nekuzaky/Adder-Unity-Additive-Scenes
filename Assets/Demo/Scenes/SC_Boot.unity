@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingZone
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
   m_sceneSet: {fileID: 11400000, guid: 79d55f4fef473df4ea5ecd558db43593, type: 2}
   m_center: {x: 0, y: 0, z: 0}
   m_size: {x: 40, y: 12, z: 30}
@@ -217,7 +217,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingZone
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
   m_sceneSet: {fileID: 11400000, guid: 44febd89b9f075648838f851027ca646, type: 2}
   m_center: {x: 0, y: 0, z: 0}
   m_size: {x: 40, y: 12, z: 30}
@@ -257,7 +257,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfe624fdeb231694ab2d8c36a5f4c8ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoOverlay
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoOverlay
 --- !u!4 &811797634
 Transform:
   m_ObjectHideFlags: 0
@@ -399,7 +399,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingZone
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
   m_sceneSet: {fileID: 11400000, guid: 077bb87e92999b4458076c686f0e6ee8, type: 2}
   m_center: {x: 0, y: 0, z: 0}
   m_size: {x: 40, y: 12, z: 30}
@@ -454,7 +454,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingZone
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
   m_sceneSet: {fileID: 11400000, guid: ffc040d35965bc2419a83ae8be406865, type: 2}
   m_center: {x: 0, y: 0, z: 0}
   m_size: {x: 40, y: 12, z: 30}
@@ -545,7 +545,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingZone
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
   m_sceneSet: {fileID: 11400000, guid: 20cf5ad52fc8a744796c80d9337fc1a2, type: 2}
   m_center: {x: 0, y: 0, z: 0}
   m_size: {x: 40, y: 12, z: 30}
@@ -585,7 +585,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31602854fbc241a395328ca18c8a9a04, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.SceneSetLoader
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.SceneSetLoader
   m_sceneSet: {fileID: 11400000, guid: e69bc50ced4cb8247ad841cfe281cad0, type: 2}
   m_timing: 0
   m_triggerTag: Player
@@ -642,7 +642,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &2108756537
 MonoBehaviour:
@@ -655,7 +655,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17c05ffeb11b4cb3ae3fb71caa3f7b94, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata::Nekuzaky.Strata.StreamingSource
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingSource
 --- !u!114 &2108756538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -667,7 +667,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc64b3e863bd9eb47a22f3bd2f543989, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoWalker
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoWalker
   m_start: -10
   m_end: 170
   m_speed: 12

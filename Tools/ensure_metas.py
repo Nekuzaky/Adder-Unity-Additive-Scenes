@@ -1,4 +1,4 @@
-"""Creates the missing .meta files of the Strata package.
+"""Creates the missing .meta files of the Adder package.
 
 Git installs are read-only, so Unity ignores any package file without a .meta. Run this after adding files
 when the editor is closed (the editor creates metas itself when it is open):
@@ -9,7 +9,7 @@ import os
 import sys
 import uuid
 
-PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.strata")
+PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.adder")
 
 TAIL = "  userData: \n  assetBundleName: \n  assetBundleVariant: \n"
 

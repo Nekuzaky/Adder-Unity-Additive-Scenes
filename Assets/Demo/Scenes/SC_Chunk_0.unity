@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &95392262
 MeshRenderer:
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &529062331
 MeshRenderer:
@@ -417,7 +417,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.5225, g: 0.2475, b: 0.1925, a: 0.55}
 --- !u!23 &545009513
 MeshRenderer:
@@ -543,7 +543,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &643521795
 MeshRenderer:
@@ -669,7 +669,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &665112860
 MeshRenderer:
@@ -795,7 +795,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &1230859907
 MeshRenderer:
@@ -959,7 +959,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Strata.Demo::Nekuzaky.Strata.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 0.95, g: 0.45, b: 0.35, a: 1}
 --- !u!23 &2036366574
 MeshRenderer:

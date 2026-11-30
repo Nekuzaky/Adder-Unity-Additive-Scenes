@@ -1,15 +1,15 @@
 using System.IO;
-using Nekuzaky.Strata.Demo;
+using Nekuzaky.Adder.Demo;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace Nekuzaky.Strata.Dev
+namespace Nekuzaky.Adder.Dev
 {
     /// <summary>
     /// Builds the demo: a persistent Core set, five streamed chunks along a road, and a Boot scene where a
-    /// walker streams them in and out. Run it from Tools > Strata > Dev > Build Demo, or in batch mode with
-    /// -executeMethod Nekuzaky.Strata.Dev.DemoBuilder.Build.
+    /// walker streams them in and out. Run it from Tools > Adder > Dev > Build Demo, or in batch mode with
+    /// -executeMethod Nekuzaky.Adder.Dev.DemoBuilder.Build.
     /// </summary>
     public static class DemoBuilder
     {
@@ -29,7 +29,7 @@ namespace Nekuzaky.Strata.Dev
 
         #region Main API
 
-        [MenuItem("Tools/Strata/Dev/Build Demo")]
+        [MenuItem("Tools/Adder/Dev/Build Demo")]
         public static void Build()
         {
             Directory.CreateDirectory($"{Root}/Scenes");
@@ -50,7 +50,7 @@ namespace Nekuzaky.Strata.Dev
 
             SaveScene("SC_Boot", () => BuildBoot(coreSet, chunkSets));
             AssetDatabase.SaveAssets();
-            Debug.Log("[Strata] Demo built in " + Root);
+            Debug.Log("[Adder] Demo built in " + Root);
         }
 
         #endregion

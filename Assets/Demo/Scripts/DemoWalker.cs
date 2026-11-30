@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Nekuzaky.Strata.Demo
+namespace Nekuzaky.Adder.Demo
 {
     /// <summary>Walks the player back and forth along the road so the chunks stream in and out.</summary>
     public sealed class DemoWalker : MonoBehaviour

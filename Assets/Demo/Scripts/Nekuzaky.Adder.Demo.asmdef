@@ -1,0 +1,16 @@
+{
+    "name": "Nekuzaky.Adder.Demo",
+    "rootNamespace": "Nekuzaky.Adder.Demo",
+    "references": [
+        "Nekuzaky.Adder"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

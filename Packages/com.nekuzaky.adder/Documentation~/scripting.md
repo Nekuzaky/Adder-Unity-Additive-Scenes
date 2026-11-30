@@ -1,0 +1,96 @@
+# Scripting
+
+Everything is in the `Nekuzaky.Adder` namespace, through the static `Adder` class.
+
+## Requests
+
+```csharp
+AdderOperation Adder.Load(SceneSet set);
+AdderOperation Adder.Unload(SceneSet set);
+AdderOperation Adder.Switch(SceneSet from, SceneSet to);
+AdderOperation Adder.SwitchTo(SceneSet to);              // every non-persistent set goes, `to` comes
+AdderOperation Adder.UnloadAll(bool includePersistent = false);
+AdderOperation Adder.LoadScene(string path);              // one scene, reference counted with the sets
+AdderOperation Adder.UnloadScene(string path);
+```
+
+Requests never block and never load anything themselves: they change how many holders each scene has, and Adder
+moves the scenes on the next frames. So you can call them freely, in any order:
+
+- loading a set twice and unloading it once keeps it loaded;
+- loading then unloading a set in the same frame does nothing at all;
+- unloading a set that is still loading unloads it once the load is over.
+
+Unloading a set that was never loaded through Adder logs a warning and changes nothing, so it cannot take scenes
+away from another set.
+
+## Operations
+
+A `AdderOperation` is done when every scene it asked for reached its goal, or when a later request changed that goal.
+
+```csharp
+// Coroutine
+yield return Adder.Load(level);
+
+// Callback (runs right away if the operation is already done)
+Adder.Switch(menu, level).Completed += operation =>
+{
+    if (operation.HasFailed) Debug.LogError("A scene of the level could not be loaded.");
+};
+
+// Loading bar
+slider.value = operation.Progress;
+```
+
+## State and events
+
+```csharp
+bool Adder.IsBusy;                    // a scene moves, or unused assets are being released
+float Adder.Progress;                 // average of the requests in flight, 1 when idle
+bool Adder.IsLoaded(SceneSet set);
+SceneState Adder.GetState(string path);
+void Adder.GetScenes(List<(string path, SceneState state, int references)> result);
+
+event Action<string> Adder.SceneLoaded;
+event Action<string> Adder.SceneUnloaded;
+event Action<bool> Adder.BusyChanged;
+```
+
+## Settings
+
+```csharp
+Adder.Settings.m_maxConcurrentLoads = 2;                 // scene loads in flight at once
+Adder.Settings.m_unloadBeforeLoad = true;                // old level out before the new one comes in
+Adder.Settings.m_unloadUnusedAssets = true;              // one Resources.UnloadUnusedAssets per batch of unloads
+Adder.Settings.m_loadingPriority = ThreadPriority.High;  // while busy, restored afterwards
+Adder.Settings.m_zonesPerFrame = 16;                     // streaming budget
+```
+
+## Scene Sets from code
+
+```csharp
+var set = SceneSet.Create("Arena", "Assets/Arena/SC_Arena.unity", "Assets/Arena/SC_Arena_Lighting.unity");
+yield return Adder.Load(set);
+```
+
+## Custom backends: Addressables, asset bundles
+
+Adder loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode. To load scenes from
+Addressables, implement the interface and install it before the first request:
+
+```csharp
+public sealed class AddressablesBackend : ISceneBackend
+{
+    // Keep the SceneInstance of every loaded scene to unload it later.
+    public int LoadedSceneCount => SceneManager.loadedSceneCount;
+    public bool IsLoaded(string key) => ...;
+    public ISceneHandle Load(string key) => ...;      // Addressables.LoadSceneAsync(key, LoadSceneMode.Additive)
+    public ISceneHandle Unload(string key) => ...;    // Addressables.UnloadSceneAsync(instance)
+    public bool SetActive(string key) => ...;
+    public ISceneHandle UnloadUnusedAssets() => null; // Addressables releases its own assets
+}
+
+Adder.SetBackend(new AddressablesBackend());
+```
+
+With a custom backend, the path of a scene reference is just a key: use Addressables addresses in `SceneSet.Create`.

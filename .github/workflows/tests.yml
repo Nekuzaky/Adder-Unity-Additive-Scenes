@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "Packages/com.nekuzaky.strata/**"
+      - "Packages/com.nekuzaky.adder/**"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
-      - "Packages/com.nekuzaky.strata/**"
+      - "Packages/com.nekuzaky.adder/**"
   workflow_dispatch:
 
 concurrency:
@@ -29,11 +29,11 @@ jobs:
         shell: bash
         run: |
           # Git installs are read-only: Unity ignores any file or folder without a .meta.
-          cd Packages/com.nekuzaky.strata
+          cd Packages/com.nekuzaky.adder
           missing=0
           while IFS= read -r -d '' path; do
             case "$path" in *.meta) continue ;; esac
-            if [ ! -f "$path.meta" ]; then echo "::error file=Packages/com.nekuzaky.strata/${path#./}::missing .meta"; missing=1; fi
+            if [ ! -f "$path.meta" ]; then echo "::error file=Packages/com.nekuzaky.adder/${path#./}::missing .meta"; missing=1; fi
           done < <(find . -mindepth 1 \( -name '*~' -o -name '.*' \) -prune -o -print0)
           exit $missing
 
@@ -66,8 +66,8 @@ jobs:
       - uses: actions/cache@v4
         if: steps.license.outputs.available == 'true'
         with:
-          path: Packages/com.nekuzaky.strata/Library
-          key: Library-${{ matrix.unityVersion }}-${{ hashFiles('Packages/com.nekuzaky.strata/**/*.cs') }}
+          path: Packages/com.nekuzaky.adder/Library
+          key: Library-${{ matrix.unityVersion }}-${{ hashFiles('Packages/com.nekuzaky.adder/**/*.cs') }}
           restore-keys: Library-${{ matrix.unityVersion }}-
 
       - name: Run package tests
@@ -75,7 +75,7 @@ jobs:
         uses: game-ci/unity-test-runner@v4
         with:
           packageMode: true
-          projectPath: Packages/com.nekuzaky.strata
+          projectPath: Packages/com.nekuzaky.adder
           unityVersion: ${{ matrix.unityVersion }}
           testMode: all
           githubToken: ${{ secrets.GITHUB_TOKEN }}

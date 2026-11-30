@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Nekuzaky.Strata.Demo
+namespace Nekuzaky.Adder.Demo
 {
     /// <summary>Tints a renderer without creating a material, in every render pipeline.</summary>
     [RequireComponent(typeof(Renderer))]

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Nekuzaky.Strata.Demo
+namespace Nekuzaky.Adder.Demo
 {
-    /// <summary>Lists what Strata tracks in the corner of the Game view.</summary>
+    /// <summary>Lists what Adder tracks in the corner of the Game view.</summary>
     public sealed class DemoOverlay : MonoBehaviour
     {
         #region Private and Protected
@@ -19,9 +19,9 @@ namespace Nekuzaky.Strata.Demo
         private void OnGUI()
         {
             _style ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 14, richText = true, padding = new RectOffset(10, 10, 8, 8) };
-            Strata.GetScenes(_scenes);
+            Adder.GetScenes(_scenes);
 
-            var text = $"<b>Strata</b>  {(Strata.IsBusy ? $"busy {Strata.Progress:P0}" : "idle")}\n";
+            var text = $"<b>Adder</b>  {(Adder.IsBusy ? $"busy {Adder.Progress:P0}" : "idle")}\n";
             foreach (var (path, state, references) in _scenes)
                 text += $"{System.IO.Path.GetFileNameWithoutExtension(path),-16} {Colored(state)}  x{references}\n";
 

@@ -1,17 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Nekuzaky.Strata.Demo;
+using Nekuzaky.Adder.Demo;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-namespace Nekuzaky.Strata.Dev
+namespace Nekuzaky.Adder.Dev
 {
     /// <summary>
     /// Plays the demo end to end: the walker crosses the road and every chunk must stream in and out, never
-    /// more than three at once. Set STRATA_CAPTURE to a file path to save a screenshot on the way.
+    /// more than three at once. Set ADDER_CAPTURE to a file path to save a screenshot on the way.
     /// </summary>
     public sealed class DemoSmokeTest
     {
@@ -53,7 +53,7 @@ namespace Nekuzaky.Strata.Dev
             Assert.AreEqual(ChunkCount, loaded.Count, "Every chunk was loaded.");
             Assert.AreEqual(ChunkCount, unloaded.Count, "Every chunk was unloaded once the player left.");
             Assert.LessOrEqual(peak, 3, "At most three chunks are in memory at once.");
-            Assert.IsTrue(Strata.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
+            Assert.IsTrue(Adder.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
         }
 
         #endregion
@@ -64,7 +64,7 @@ namespace Nekuzaky.Strata.Dev
         /// <summary>Records chunks seen loaded, and those seen loaded before that are gone. Returns the chunks in memory.</summary>
         private static int Observe(List<(string path, SceneState state, int references)> scenes, HashSet<string> loaded, HashSet<string> unloaded)
         {
-            Strata.GetScenes(scenes);
+            Adder.GetScenes(scenes);
             var inMemory = 0;
             foreach (var chunk in loaded)
             {
@@ -81,7 +81,7 @@ namespace Nekuzaky.Strata.Dev
 
         private static bool Capture(DemoWalker walker)
         {
-            var path = System.Environment.GetEnvironmentVariable("STRATA_CAPTURE");
+            var path = System.Environment.GetEnvironmentVariable("ADDER_CAPTURE");
             if (string.IsNullOrEmpty(path)) return true;
 
             var camera = walker.GetComponentInChildren<Camera>();

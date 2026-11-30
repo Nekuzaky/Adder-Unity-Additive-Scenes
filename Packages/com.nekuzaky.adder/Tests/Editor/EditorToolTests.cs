@@ -1,0 +1,178 @@
+using System.Linq;
+using Nekuzaky.Adder.Editor;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace Nekuzaky.Adder.Tests
+{
+    public sealed class EditorToolTests
+    {
+        #region Private and Protected
+
+        private const string Folder = "Assets/AdderEditorToolTests";
+        private EditorBuildSettingsScene[] _buildScenes;
+
+        #endregion
+
+
+        #region Unity API
+
+        [SetUp]
+        public void CreateFolder()
+        {
+            _buildScenes = EditorBuildSettings.scenes;
+            if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "AdderEditorToolTests");
+        }
+
+        [TearDown]
+        public void DeleteFolder()
+        {
+            EditorBuildSettings.scenes = _buildScenes;
+            AssetDatabase.DeleteAsset(Folder);
+        }
+
+        #endregion
+
+
+        #region Main API
+
+        [Test]
+        public void SceneReference_FollowsTheSceneWhenItIsMoved()
+        {
+            var path = CreateScene("Before");
+            var reference = new SceneReference(path, AssetDatabase.AssetPathToGUID(path));
+
+            Assert.IsEmpty(AssetDatabase.MoveAsset(path, Folder + "/After.unity"));
+
+            Assert.AreEqual(Folder + "/After.unity", reference.Path);
+            Assert.AreEqual("After", reference.Name);
+            Assert.IsTrue(reference.Refresh());
+        }
+
+        [Test]
+        public void SceneReference_WithoutGuid_UsesItsPath()
+        {
+            var reference = new SceneReference("Assets/Somewhere/Level.unity");
+
+            Assert.AreEqual("Assets/Somewhere/Level.unity", reference.Path);
+            Assert.IsTrue(reference.IsValid);
+            Assert.IsFalse(new SceneReference().IsValid);
+        }
+
+        [Test]
+        public void Validate_ReportsEmptySlotsMissingScenesAndDuplicates()
+        {
+            var path = CreateScene("Level");
+            var set = ScriptableObject.CreateInstance<SceneSet>();
+            set.m_scenes = new[]
+            {
+                new SceneReference(path, AssetDatabase.AssetPathToGUID(path)),
+                new SceneReference(path, AssetDatabase.AssetPathToGUID(path)),
+                null,
+                new SceneReference("Assets/Nowhere.unity"),
+            };
+
+            var problems = SceneSetTools.Validate(set);
+            Object.DestroyImmediate(set);
+
+            Assert.AreEqual(3, problems.Count, string.Join("\n", problems));
+            Assert.IsTrue(problems.Any(problem => problem.Contains("twice")));
+            Assert.IsTrue(problems.Any(problem => problem.Contains("empty")));
+            Assert.IsTrue(problems.Any(problem => problem.Contains("no longer exists")));
+        }
+
+        [Test]
+        public void AddToBuild_AddsMissingScenesOnce()
+        {
+            var path = CreateScene("Level");
+            var set = SceneSet.Create("Set", path);
+
+            Assert.AreEqual(1, SceneSetTools.MissingFromBuild(set).Count);
+            Assert.AreEqual(1, SceneSetTools.AddToBuild(SceneSetTools.MissingFromBuild(set)));
+            Assert.AreEqual(0, SceneSetTools.AddToBuild(new[] { path }));
+            Assert.IsEmpty(SceneSetTools.MissingFromBuild(set));
+            Object.DestroyImmediate(set);
+        }
+
+        [Test]
+        public void RefreshPaths_RewritesMovedScenesInSetAssets()
+        {
+            var path = CreateScene("Old");
+            var set = ScriptableObject.CreateInstance<SceneSet>();
+            set.m_scenes = new[] { new SceneReference(path, AssetDatabase.AssetPathToGUID(path)) };
+            AssetDatabase.CreateAsset(set, Folder + "/SO_Set.asset");
+            AssetDatabase.MoveAsset(path, Folder + "/New.unity");
+
+            Assert.GreaterOrEqual(SceneSetTools.RefreshPaths(), 1);
+            var serialized = new SerializedObject(set).FindProperty("m_scenes").GetArrayElementAtIndex(0).FindPropertyRelative("_path").stringValue;
+
+            Assert.AreEqual(Folder + "/New.unity", serialized);
+        }
+
+        [Test]
+        public void FindAll_FindsSetAssets()
+        {
+            var set = ScriptableObject.CreateInstance<SceneSet>();
+            AssetDatabase.CreateAsset(set, Folder + "/SO_Findable.asset");
+
+            Assert.IsTrue(SceneSetTools.FindAll().Contains(set));
+        }
+
+        #endregion
+
+
+        #region Tools and Utilities
+
+        private static string CreateScene(string name)
+        {
+            var path = $"{Folder}/{name}.unity";
+            WriteScene(path, name + " Root");
+            return path;
+        }
+
+        /// <summary>Writes a scene file with one root object, without touching the scenes open in the editor.</summary>
+        internal static void WriteScene(string path, string rootName)
+        {
+            var lines = new[]
+            {
+                "%YAML 1.1",
+                "%TAG !u! tag:unity3d.com,2011:",
+                "--- !u!1 &100",
+                "GameObject:",
+                "  m_ObjectHideFlags: 0",
+                "  serializedVersion: 6",
+                "  m_Component:",
+                "  - component: {fileID: 200}",
+                "  m_Layer: 0",
+                "  m_Name: " + rootName,
+                "  m_TagString: Untagged",
+                "  m_Icon: {fileID: 0}",
+                "  m_NavMeshLayer: 0",
+                "  m_StaticEditorFlags: 0",
+                "  m_IsActive: 1",
+                "--- !u!4 &200",
+                "Transform:",
+                "  m_ObjectHideFlags: 0",
+                "  serializedVersion: 2",
+                "  m_GameObject: {fileID: 100}",
+                "  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}",
+                "  m_LocalPosition: {x: 0, y: 0, z: 0}",
+                "  m_LocalScale: {x: 1, y: 1, z: 1}",
+                "  m_ConstrainProportionsScale: 0",
+                "  m_Children: []",
+                "  m_Father: {fileID: 0}",
+                "  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}",
+                "--- !u!1660057539 &9223372036854775807",
+                "SceneRoots:",
+                "  m_ObjectHideFlags: 0",
+                "  m_Roots:",
+                "  - {fileID: 200}",
+            };
+            System.IO.File.WriteAllText(path, string.Join("\n", lines) + "\n");
+            UnityEditor.AssetDatabase.ImportAsset(path, UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+        }
+
+        #endregion
+    }
+}

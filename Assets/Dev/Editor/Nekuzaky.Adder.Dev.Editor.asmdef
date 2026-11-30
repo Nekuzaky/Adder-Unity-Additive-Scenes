@@ -1,0 +1,20 @@
+{
+    "name": "Nekuzaky.Adder.Dev.Editor",
+    "rootNamespace": "Nekuzaky.Adder.Dev",
+    "references": [
+        "Nekuzaky.Adder",
+        "Nekuzaky.Adder.Editor",
+        "Nekuzaky.Adder.Demo"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
