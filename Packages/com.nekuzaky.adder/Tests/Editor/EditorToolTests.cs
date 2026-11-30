@@ -158,6 +158,29 @@ namespace Nekuzaky.Adder.Tests
             Assert.IsTrue(SceneSetTools.FindAll().Contains(set));
         }
 
+        [Test]
+        public void BuildCheck_UsesTheScenesTheBuildWasGiven()
+        {
+            var path = CreateScene("Scripted");
+            var set = ScriptableObject.CreateInstance<SceneSet>();
+            set.m_scenes = new[] { new SceneReference(path, AssetDatabase.AssetPathToGUID(path)) };
+            AssetDatabase.CreateAsset(set, Folder + "/SO_Scripted.asset");
+            EditorBuildSettings.scenes = new EditorBuildSettingsScene[0];
+
+            try
+            {
+                Nekuzaky.Adder.Editor.AdderBuildCheck.CapturedScenes = new[] { path };
+                CollectionAssert.IsEmpty(SceneSetTools.MissingFrom(set, Nekuzaky.Adder.Editor.AdderBuildCheck.BuildScenes()), "A build script or a Build Profile gave the scene: no warning.");
+
+                Nekuzaky.Adder.Editor.AdderBuildCheck.CapturedScenes = null;
+                CollectionAssert.AreEqual(new[] { path }, SceneSetTools.MissingFrom(set, Nekuzaky.Adder.Editor.AdderBuildCheck.BuildScenes()), "Without a given list, the Build Settings decide.");
+            }
+            finally
+            {
+                Nekuzaky.Adder.Editor.AdderBuildCheck.CapturedScenes = null;
+            }
+        }
+
         #endregion
 
 

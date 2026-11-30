@@ -19,6 +19,9 @@ namespace Nekuzaky.Adder.Tests
         public int m_cleanups;
         public int m_peakLoaded;
 
+        /// <summary>Loads asked for a scene already loaded: Adder should never do it.</summary>
+        public int m_doubleLoads;
+
         /// <summary>Scenes loaded by something other than Adder (the boot scene).</summary>
         public int m_external = 1;
 
@@ -34,6 +37,7 @@ namespace Nekuzaky.Adder.Tests
         public ISceneHandle Load(string path)
         {
             if (m_missing.Contains(path)) return null;
+            if (m_loaded.Contains(path)) m_doubleLoads++;
             m_log.Add("load " + path);
             return Start(() =>
             {
@@ -83,6 +87,18 @@ namespace Nekuzaky.Adder.Tests
             foreach (var handle in pending)
             {
                 handle.Complete();
+                if (!handle.IsDone) m_pending.Add(handle);
+            }
+        }
+
+        /// <summary>Finishes each handle in flight with the given chance, in a random order: async loads finish out of order.</summary>
+        public void CompleteSome(Random random, double chance)
+        {
+            var pending = m_pending.ToArray();
+            m_pending.Clear();
+            foreach (var handle in pending)
+            {
+                if (random.NextDouble() < chance) handle.Complete();
                 if (!handle.IsDone) m_pending.Add(handle);
             }
         }

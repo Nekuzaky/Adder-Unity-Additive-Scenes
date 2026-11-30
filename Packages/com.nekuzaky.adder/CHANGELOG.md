@@ -3,6 +3,24 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-11-30
+
+### Fixed
+
+- The build check warned that every scene was missing from the build when the build was given its scenes by a build
+  script or a Build Profile: it now reads the scenes of the build being made.
+
+### Verified
+
+- A stress test: 200 zones sharing terrain scenes, half with proxies, three players walking and teleporting, loads
+  finishing out of order, with and without a zone budget, five seeds. Every frame checks the holds, the budget, double
+  loads and that no zone ever shows neither its set nor its proxy. Planted bugs in the proxy swap and the budget make
+  it fail.
+- The same with real scenes in Play Mode, Adder's state compared with SceneManager every frame.
+- The demo built as a Windows player (development and release) and run for 40 seconds: no error, every chunk and
+  proxy streamed, the debug overlay present in development builds only (`Tools/Smoke.ps1`).
+- 109 EditMode and 17 PlayMode tests.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added

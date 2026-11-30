@@ -113,6 +113,17 @@ namespace Nekuzaky.Adder.Editor
             return missing;
         }
 
+        /// <summary>The scenes of the set that exist but are not in <paramref name="scenes"/> (the scenes of a build).</summary>
+        public static List<string> MissingFrom(SceneSet set, ICollection<string> scenes)
+        {
+            var missing = new List<string>();
+            foreach (var reference in set.m_scenes)
+            {
+                if (Exists(reference) && !scenes.Contains(reference.Path) && !missing.Contains(reference.Path)) missing.Add(reference.Path);
+            }
+            return missing;
+        }
+
         /// <summary>Adds scenes to the build's scene list (enables them if they are listed but disabled).</summary>
         public static int AddToBuild(IEnumerable<string> paths)
         {

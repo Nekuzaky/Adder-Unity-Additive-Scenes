@@ -16,7 +16,7 @@
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=2fa9b8"></a>
   <img alt="Idle update: 4 µs for 100 scenes" src="https://img.shields.io/badge/idle%20update-4%20%C2%B5s%20%2F%20100%20scenes-3ddc84">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
-  <img alt="Tests: 103 EditMode, 16 PlayMode" src="https://img.shields.io/badge/tests-103%20EditMode%20%2B%2016%20PlayMode-38bdf8">
+  <img alt="Tests: 109 EditMode, 17 PlayMode" src="https://img.shields.io/badge/tests-109%20EditMode%20%2B%2017%20PlayMode-38bdf8">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b92a2"></a>
 </p>
@@ -143,7 +143,7 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.0` at the end of the URL to pin a version.
+Add `#v0.4.1` at the end of the URL to pin a version.
 
 ## Quick start
 

@@ -12,6 +12,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 | Script | What it does |
 |---|---|
 | `Tools/Test.ps1` | Runs the EditMode and PlayMode tests (package and demo smoke test) in a throwaway project under `Temp/`, so it works while the repository is open in the editor. `-Capture` saves the README screenshot. |
+| `Tools/Smoke.ps1` | Builds the demo as a Windows player and runs it 40 s without a window, checking Adder against SceneManager every frame; fails on any error. `-Release` for a release build (the debug overlay must be gone). |
 | `Tools/Capture-Media.ps1` | Records the screenshots of Adder Studio and the inspectors from the real editor into `docs/images` (about a minute, do not touch the windows). |
 | `Tools/make_trailer.py` | Edits the trailer from footage the `TrailerCapture` test films (`$env:ADDER_TRAILER_DIR = <folder>; ./Tools/Test.ps1 -Platform PlayMode -Filter TrailerCapture`, then `python Tools/make_trailer.py <folder>`). Needs `pip install pillow numpy imageio-ffmpeg resvg-py`. |
 | `Tools/make_icons.py` | Renders the component icons (`pip install resvg-py pillow`). |
