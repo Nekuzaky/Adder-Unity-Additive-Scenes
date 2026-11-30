@@ -149,8 +149,10 @@ namespace Nekuzaky.Adder.Editor
                 var row = _log.Row(i);
                 row.Set(0, $"-{now - entry.m_time:0.0} s", "ad-cell--dim");
                 row.Set(1, entry.m_kind.ToString(), entry.m_kind == AdderEventKind.Failed ? "ad-cell--bad" : entry.m_kind == AdderEventKind.Loaded ? "ad-cell--good" : "ad-cell--dim");
-                row.Set(2, entry.m_path != null ? System.IO.Path.GetFileNameWithoutExtension(entry.m_path) : "Resources.UnloadUnusedAssets", null, entry.m_path);
-                row.Set(3, entry.m_kind == AdderEventKind.Failed ? "-" : Ui.Milliseconds(entry.m_milliseconds), "ad-cell--dim");
+                var subject = entry.m_path != null ? System.IO.Path.GetFileNameWithoutExtension(entry.m_path) : entry.m_kind == AdderEventKind.LightProbes ? "LightProbes.TetrahedralizeAsync" : "Resources.UnloadUnusedAssets";
+                row.Set(2, subject, null, entry.m_path);
+                var timed = entry.m_kind != AdderEventKind.Failed && entry.m_kind != AdderEventKind.LightProbes;
+                row.Set(3, timed ? Ui.Milliseconds(entry.m_milliseconds) : "-", "ad-cell--dim");
             }
         }
 

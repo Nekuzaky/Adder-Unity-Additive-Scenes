@@ -16,4 +16,7 @@ MonoBehaviour:
   - _guid: 6ceed3a83ec8fab4c94c49fcc2b3cc96
     _path: Assets/Demo/Scenes/SC_Core.unity
   m_activeScene: 0
+  m_includes: []
   m_persistent: 1
+  m_priority: 1
+  _id: fc9f54ef78d140ad8f8b5cbe96ff9e91

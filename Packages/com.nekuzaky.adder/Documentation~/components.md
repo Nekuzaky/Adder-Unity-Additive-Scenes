@@ -46,6 +46,24 @@ LoadingScreen.Track(Adder.SwitchTo(level));
 
 <img src="../../../docs/images/loading-screen.png" alt="The loading screen: a title, a green progress bar at 67% and a tip" width="100%">
 
+## Adder Debug Overlay
+
+What Adder is doing, over the game, for development builds and consoles where Adder Studio is not there: busy or idle,
+every scene and its state, the streaming zones in range or on their proxy, the counters and the memory in use. Put it
+on an object at the root of your boot scene.
+
+| Field | What it does |
+|---|---|
+| Panel Settings | The UI Toolkit panel it draws on. Adder's own panel is assigned when you add the component. |
+| Visible, Corner | Shown at start, and in which corner. |
+| Toggle Key | Shows and hides it (F3 by default; Input System or the old Input Manager). |
+| Max Scenes, Refresh Interval | How many scenes are listed, and how often the text is rebuilt. |
+| Development Builds Only | Removes the overlay from release builds (on by default). |
+
+```csharp
+FindAnyObjectByType<AdderDebugOverlay>().Visible = true;
+```
+
 ## Scene Events
 
 Unity Events for the scene the component is in:

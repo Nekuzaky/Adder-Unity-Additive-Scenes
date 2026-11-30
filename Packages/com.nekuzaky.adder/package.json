@@ -1,6 +1,6 @@
 {
   "name": "com.nekuzaky.adder",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "displayName": "Adder",
   "description": "The additive scene manager for Unity. Group scenes into Scene Sets with includes, load, unload and switch them with reference counting so shared scenes never reload, preload the next level and activate it instantly, hide changes behind transitions and a loading screen, stream open worlds with prediction, reference objects across scenes, save what is loaded, and watch it all in Adder Studio. Allocation free per frame, no code required.",
   "unity": "6000.3",
@@ -11,7 +11,9 @@
     "additive",
     "addressables",
     "cross-scene",
+    "hlod",
     "level-streaming",
+    "light-probes",
     "loading",
     "loading-screen",
     "multi-scene",

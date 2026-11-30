@@ -26,6 +26,7 @@ namespace Nekuzaky.Adder.Editor
         private static readonly Color _boxIn = new(0.22f, 0.66f, 0.44f, 0.55f);
         private static readonly Color _boxOut = new(0.45f, 0.47f, 0.52f, 0.35f);
         private static readonly Color _boxOpen = new(0.36f, 0.65f, 0.84f, 0.45f);
+        private static readonly Color _boxProxy = new(0.6f, 0.45f, 0.9f, 0.45f);
         private static readonly Color _loadRing = new(0.38f, 0.75f, 0.52f, 0.5f);
         private static readonly Color _unloadRing = new(0.87f, 0.55f, 0.25f, 0.35f);
         private static readonly Color _source = new(0.95f, 0.95f, 0.97f, 1f);
@@ -35,7 +36,7 @@ namespace Nekuzaky.Adder.Editor
         private readonly VisualElement _labels;
         private readonly VisualElement _empty;
         private readonly Label _legend;
-        private readonly List<(StreamingZone zone, Rect box, Rect load, Rect unload, bool active)> _zones = new();
+        private readonly List<(StreamingZone zone, Rect box, Rect load, Rect unload, bool active, bool proxy)> _zones = new();
         private readonly List<(Vector2 position, Vector2 ahead, bool camera)> _sources = new();
         private readonly List<Label> _labelPool = new();
         private Rect _world;
@@ -50,7 +51,7 @@ namespace Nekuzaky.Adder.Editor
         public MapView()
         {
             Root = Ui.Box("ad-live");
-            _legend = Ui.Help("Green: in range (loaded). Grey: out of range. Blue: set open in the editor. Rings, around the zones in range and the selected one: load (green) and unload (orange) distances. White dots: sources, with where they are heading.");
+            _legend = Ui.Help("Green: in range (loaded). Purple: showing its far proxy. Grey: out of range. Blue: set open in the editor. Rings, around the zones in range and the selected one: load (green) and unload (orange) distances. White dots: sources, with where they are heading.");
             Root.Add(_legend);
             _canvas = new VisualElement { style = { flexGrow = 1f, backgroundColor = new Color(0.1f, 0.105f, 0.12f), borderTopLeftRadius = 6f, borderTopRightRadius = 6f, borderBottomLeftRadius = 6f, borderBottomRightRadius = 6f, overflow = Overflow.Hidden } };
             _canvas.generateVisualContent += Draw;
@@ -93,7 +94,7 @@ namespace Nekuzaky.Adder.Editor
                 var load = Flat(bounds, zone.m_loadDistance);
                 var unload = Flat(bounds, zone.m_unloadDistance);
                 var active = Application.isPlaying ? zone.IsInRange : zone.m_sceneSet != null && SceneSetTools.IsOpen(zone.m_sceneSet);
-                _zones.Add((zone, box, load, unload, active));
+                _zones.Add((zone, box, load, unload, active, Application.isPlaying && !active && zone.HoldsProxy));
                 _world = first ? unload : Encapsulate(_world, unload);
                 first = false;
             }
@@ -127,15 +128,15 @@ namespace Nekuzaky.Adder.Editor
             if (_zones.Count == 0) return;
             var painter = context.painter2D;
             // Every zone's rings at once overlap into a grid: only the zones that matter now show theirs.
-            foreach (var (zone, _, load, unload, active) in _zones)
+            foreach (var (zone, _, load, unload, active, _) in _zones)
             {
                 if (!active && Selection.activeGameObject != zone.gameObject) continue;
                 Outline(painter, ToCanvas(unload), _unloadRing);
                 Outline(painter, ToCanvas(load), _loadRing);
             }
-            foreach (var (zone, box, _, _, active) in _zones)
+            foreach (var (zone, box, _, _, active, proxy) in _zones)
             {
-                var color = active ? (Application.isPlaying ? _boxIn : _boxOpen) : _boxOut;
+                var color = active ? (Application.isPlaying ? _boxIn : _boxOpen) : proxy ? _boxProxy : _boxOut;
                 Fill(painter, ToCanvas(box), color);
                 if (Selection.activeGameObject == zone.gameObject) Outline(painter, ToCanvas(box), Color.white);
             }
@@ -171,7 +172,7 @@ namespace Nekuzaky.Adder.Editor
                 var visible = i < _zones.Count;
                 Ui.Show(_labelPool[i], visible);
                 if (!visible) continue;
-                var (zone, box, _, _, _) = _zones[i];
+                var (zone, box, _, _, _, _) = _zones[i];
                 var rect = ToCanvas(box);
                 _labelPool[i].text = zone.m_sceneSet != null ? zone.m_sceneSet.name : zone.name;
                 _labelPool[i].style.left = rect.xMin + 3f;

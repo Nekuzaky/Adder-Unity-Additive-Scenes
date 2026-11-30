@@ -172,6 +172,17 @@ namespace Nekuzaky.Adder
 
         public bool IsPreloaded(SceneSet set) => set != null && HolderCount(new PreloadKey(set)) > 0;
 
+        /// <summary>True if the set is held and every scene its load took (includes too) is loaded.</summary>
+        public bool IsReady(SceneSet set)
+        {
+            if (set == null || !_holders.TryGetValue(set, out var record) || record.m_count <= 0) return false;
+            foreach (var path in record.m_scenes)
+            {
+                if (!_entries.TryGetValue(path, out var entry) || entry.m_state != SceneState.Loaded) return false;
+            }
+            return true;
+        }
+
         /// <summary>Every set loaded through Adder (not the preloads), for saves and tools.</summary>
         public void GetLoadedSets(List<SceneSet> result)
         {

@@ -98,6 +98,12 @@ namespace Nekuzaky.Adder.Editor
             row.Add(Ui.TextButton(Glyphs.Ping, "Select Asset", () => Selection.activeObject = settings));
             row.Add(Ui.TextButton(Glyphs.Fix, "Quick Setup...", QuickSetupWindow.Open));
             content.Add(row);
+
+            content.Add(Ui.GroupTitle(Glyphs.Settings, "Editor (this computer)"));
+            var labels = new Toggle("Show Sets In Hierarchy") { value = HierarchyLabels.Enabled, tooltip = "Write the Scene Sets containing each scene on its row of the Hierarchy." };
+            labels.AddToClassList(Toggle.alignedFieldUssClassName);
+            labels.RegisterValueChangedCallback(change => HierarchyLabels.Enabled = change.newValue);
+            content.Add(labels);
         }
 
         #endregion

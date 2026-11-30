@@ -3,6 +3,31 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-11-30
+
+### Added
+
+- **Far proxies (HLOD)** on Streaming Zones: a Proxy Set and a Proxy Distance. The proxy shows while a source is
+  within that distance and the zone is out of range; walking in or out, each side stays until the other is fully
+  loaded, so no frame shows neither. `StreamingZone.HoldsSet` and `HoldsProxy`. Shown in purple on the Map and in the
+  Scene view, "Proxy" in the Streaming tab.
+- **Zone budget**: `Adder.Settings.m_maxStreamedZones` bounds the zones holding their set at once; the closest win.
+- **Light probe merging**: the probes of additive scenes are merged (`LightProbes.TetrahedralizeAsync`) once per batch
+  of loads and unloads, on by default (`m_mergeLightProbes`). Logged in the Live tab and counted in
+  `AdderStats.LightProbeMerges`.
+- **Adder Debug Overlay** component: scenes, zones, proxies, counters and memory over the game, toggled with a key
+  (Input System or the Input Manager), removed from release builds by default.
+- **Hierarchy labels**: each scene row shows the Scene Sets containing it, and its state in Play Mode. Project
+  Settings > Adder > Show Sets In Hierarchy.
+- `Adder.IsReady(set)`: true once every scene of the set and its includes is loaded.
+- The demo shows every chunk from afar through a proxy and uses the Debug Overlay (F3).
+
+### Changed
+
+- Streaming Zone events: On Unloaded fires when the zone actually releases its set (after its proxy is in, if it has
+  one).
+- The demo's own overlay script is replaced by the Adder Debug Overlay.
+
 ## [0.3.1] - 2026-11-30
 
 Found by looking at every window in a real editor.

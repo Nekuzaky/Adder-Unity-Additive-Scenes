@@ -23,6 +23,7 @@ ICONS = {
     "SceneEvents": ("lightning-fill", (206, 168, 44)),
     "SceneObjectId": ("link-45deg", (52, 160, 170)),
     "AdderTransition": ("circle-half", (110, 120, 140)),
+    "AdderDebugOverlay": ("bug-fill", (200, 84, 84)),
 }
 SIZE, GLYPH = 256, 136
 

@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &168664787
+--- !u!1 &250574620
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,158 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 168664788}
-  - component: {fileID: 168664789}
+  - component: {fileID: 250574622}
+  - component: {fileID: 250574621}
+  m_Layer: 0
+  m_Name: Loading Screen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &250574621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250574620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30df6881ee242ce93350c9a69e66fdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.LoadingScreen
+  m_panelSettings: {fileID: 11400000, guid: 65bf931909ac8a04bb2c83a5098bf8ef, type: 2}
+  m_title: Adder Demo
+  m_tips:
+  - Chunks along the road stream in as you get close and unload behind you.
+  - The road and the light live in a persistent Core set that never unloads.
+  - Open Tools > Adder > Adder Studio in Play Mode to watch every scene.
+  m_background: {r: 0.07, g: 0.08, b: 0.1, a: 1}
+  m_accent: {r: 0.22, g: 0.66, b: 0.44, a: 1}
+  m_trigger: 0
+  m_minimumDuration: 1
+  m_fadeDuration: 0.25
+  m_dontDestroyOnLoad: 1
+--- !u!4 &250574622
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250574620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &385230663
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 385230664}
+  m_Layer: 0
+  m_Name: Streaming Zones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &385230664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385230663}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 544186223}
+  - {fileID: 1138401352}
+  - {fileID: 1689354122}
+  - {fileID: 1467955758}
+  - {fileID: 1016850852}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &544186222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 544186223}
+  - component: {fileID: 544186224}
+  m_Layer: 0
+  m_Name: Zone 0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &544186223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544186222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 385230664}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &544186224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544186222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 44febd89b9f075648838f851027ca646, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 40, y: 12, z: 30}
+  m_loadDistance: 12
+  m_unloadDistance: 24
+  m_minimumLoadedTime: 3
+  m_proxySet: {fileID: 11400000, guid: e0c8d8e8fdbd9e24b9b45e8c1206f128, type: 2}
+  m_proxyDistance: 70
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &734733816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 734733817}
+  - component: {fileID: 734733818}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -136,28 +286,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &168664788
+--- !u!4 &734733817
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 168664787}
+  m_GameObject: {fileID: 734733816}
   serializedVersion: 2
   m_LocalRotation: {x: 0.32556814, y: 0, z: 0, w: 0.94551855}
   m_LocalPosition: {x: 0, y: 28, z: -34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1863261579}
+  m_Father: {fileID: 2005094544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!20 &168664789
+--- !u!20 &734733818
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 168664787}
+  m_GameObject: {fileID: 734733816}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -202,7 +352,7 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!1 &233640287
+--- !u!1 &1016850851
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -210,63 +360,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 233640288}
-  - component: {fileID: 233640289}
-  m_Layer: 0
-  m_Name: Zone 0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &233640288
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233640287}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 769359648}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &233640289
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233640287}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
-  m_sceneSet: {fileID: 11400000, guid: 44febd89b9f075648838f851027ca646, type: 2}
-  m_center: {x: 0, y: 0, z: 0}
-  m_size: {x: 40, y: 12, z: 30}
-  m_loadDistance: 12
-  m_unloadDistance: 24
-  m_onLoaded:
-    m_PersistentCalls:
-      m_Calls: []
-  m_onUnloaded:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!1 &695339605
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 695339606}
-  - component: {fileID: 695339607}
+  - component: {fileID: 1016850852}
+  - component: {fileID: 1016850853}
   m_Layer: 0
   m_Name: Zone 4
   m_TagString: Untagged
@@ -274,28 +369,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &695339606
+--- !u!4 &1016850852
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695339605}
+  m_GameObject: {fileID: 1016850851}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 160, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 769359648}
+  m_Father: {fileID: 385230664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &695339607
+--- !u!114 &1016850853
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695339605}
+  m_GameObject: {fileID: 1016850851}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
@@ -306,13 +401,16 @@ MonoBehaviour:
   m_size: {x: 40, y: 12, z: 30}
   m_loadDistance: 12
   m_unloadDistance: 24
+  m_minimumLoadedTime: 3
+  m_proxySet: {fileID: 11400000, guid: d8cc0537defa4074bb054b40fd584c4e, type: 2}
+  m_proxyDistance: 70
   m_onLoaded:
     m_PersistentCalls:
       m_Calls: []
   m_onUnloaded:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &769359647
+--- !u!1 &1076783721
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -320,137 +418,42 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 769359648}
+  - component: {fileID: 1076783723}
+  - component: {fileID: 1076783722}
   m_Layer: 0
-  m_Name: Streaming Zones
+  m_Name: Debug Overlay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &769359648
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 769359647}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 233640288}
-  - {fileID: 888444215}
-  - {fileID: 1117862395}
-  - {fileID: 829495371}
-  - {fileID: 695339606}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &829495370
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 829495371}
-  - component: {fileID: 829495372}
-  m_Layer: 0
-  m_Name: Zone 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &829495371
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829495370}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 120, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 769359648}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &829495372
+--- !u!114 &1076783722
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 829495370}
+  m_GameObject: {fileID: 1076783721}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Script: {fileID: 11500000, guid: 4283d8f8c14a4337ac038c1d6db8b7c8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
-  m_sceneSet: {fileID: 11400000, guid: 20cf5ad52fc8a744796c80d9337fc1a2, type: 2}
-  m_center: {x: 0, y: 0, z: 0}
-  m_size: {x: 40, y: 12, z: 30}
-  m_loadDistance: 12
-  m_unloadDistance: 24
-  m_onLoaded:
-    m_PersistentCalls:
-      m_Calls: []
-  m_onUnloaded:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!1 &887614432
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 887614434}
-  - component: {fileID: 887614433}
-  m_Layer: 0
-  m_Name: Loading Screen
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &887614433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887614432}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a30df6881ee242ce93350c9a69e66fdc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.LoadingScreen
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.AdderDebugOverlay
   m_panelSettings: {fileID: 11400000, guid: 65bf931909ac8a04bb2c83a5098bf8ef, type: 2}
-  m_title: Adder Demo
-  m_tips:
-  - Chunks along the road stream in as you get close and unload behind you.
-  - The road and the light live in a persistent Core set that never unloads.
-  - Open Tools > Adder > Adder Studio in Play Mode to watch every scene.
-  m_background: {r: 0.07, g: 0.08, b: 0.1, a: 1}
-  m_accent: {r: 0.22, g: 0.66, b: 0.44, a: 1}
-  m_trigger: 0
-  m_minimumDuration: 1
-  m_fadeDuration: 0.25
+  m_visible: 1
+  m_corner: 0
+  m_toggleKey: 3
+  m_maxScenes: 12
+  m_refreshInterval: 0.25
+  m_developmentBuildsOnly: 1
   m_dontDestroyOnLoad: 1
---- !u!4 &887614434
+--- !u!4 &1076783723
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 887614432}
+  m_GameObject: {fileID: 1076783721}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -459,7 +462,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &888444214
+--- !u!1 &1138401351
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -467,8 +470,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 888444215}
-  - component: {fileID: 888444216}
+  - component: {fileID: 1138401352}
+  - component: {fileID: 1138401353}
   m_Layer: 0
   m_Name: Zone 1
   m_TagString: Untagged
@@ -476,28 +479,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &888444215
+--- !u!4 &1138401352
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 888444214}
+  m_GameObject: {fileID: 1138401351}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 40, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 769359648}
+  m_Father: {fileID: 385230664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &888444216
+--- !u!114 &1138401353
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 888444214}
+  m_GameObject: {fileID: 1138401351}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
@@ -508,13 +511,16 @@ MonoBehaviour:
   m_size: {x: 40, y: 12, z: 30}
   m_loadDistance: 12
   m_unloadDistance: 24
+  m_minimumLoadedTime: 3
+  m_proxySet: {fileID: 11400000, guid: 2575da15cbaa5f449b410eb156dd1099, type: 2}
+  m_proxyDistance: 70
   m_onLoaded:
     m_PersistentCalls:
       m_Calls: []
   m_onUnloaded:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1117862394
+--- !u!1 &1467955757
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -522,8 +528,120 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1117862395}
-  - component: {fileID: 1117862396}
+  - component: {fileID: 1467955758}
+  - component: {fileID: 1467955759}
+  m_Layer: 0
+  m_Name: Zone 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1467955758
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467955757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 120, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 385230664}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1467955759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467955757}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 20cf5ad52fc8a744796c80d9337fc1a2, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 40, y: 12, z: 30}
+  m_loadDistance: 12
+  m_unloadDistance: 24
+  m_minimumLoadedTime: 3
+  m_proxySet: {fileID: 11400000, guid: a32409419730fec4ebf6590de47ecd87, type: 2}
+  m_proxyDistance: 70
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1632443519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1632443521}
+  - component: {fileID: 1632443520}
+  m_Layer: 0
+  m_Name: Core Loader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1632443520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632443519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31602854fbc241a395328ca18c8a9a04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.SceneSetLoader
+  m_sceneSet: {fileID: 11400000, guid: e69bc50ced4cb8247ad841cfe281cad0, type: 2}
+  m_timing: 0
+  m_triggerTag: Player
+  m_mode: 0
+  m_unloadOnDisable: 0
+  m_showLoadingScreen: 1
+  m_transition: {fileID: 0}
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &1632443521
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632443519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1689354121
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1689354122}
+  - component: {fileID: 1689354123}
   m_Layer: 0
   m_Name: Zone 2
   m_TagString: Untagged
@@ -531,28 +649,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1117862395
+--- !u!4 &1689354122
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117862394}
+  m_GameObject: {fileID: 1689354121}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 80, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 769359648}
+  m_Father: {fileID: 385230664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1117862396
+--- !u!114 &1689354123
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117862394}
+  m_GameObject: {fileID: 1689354121}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
@@ -563,13 +681,16 @@ MonoBehaviour:
   m_size: {x: 40, y: 12, z: 30}
   m_loadDistance: 12
   m_unloadDistance: 24
+  m_minimumLoadedTime: 3
+  m_proxySet: {fileID: 11400000, guid: ba8ad9c22d8133044bcdb9a044371534, type: 2}
+  m_proxyDistance: 70
   m_onLoaded:
     m_PersistentCalls:
       m_Calls: []
   m_onUnloaded:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &1761825818
+--- !u!1 &2005094537
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -577,57 +698,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1761825820}
-  - component: {fileID: 1761825819}
-  m_Layer: 0
-  m_Name: Overlay
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1761825819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1761825818}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfe624fdeb231694ab2d8c36a5f4c8ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoOverlay
---- !u!4 &1761825820
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1761825818}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1863261572
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1863261579}
-  - component: {fileID: 1863261578}
-  - component: {fileID: 1863261577}
-  - component: {fileID: 1863261576}
-  - component: {fileID: 1863261575}
-  - component: {fileID: 1863261574}
-  - component: {fileID: 1863261573}
+  - component: {fileID: 2005094544}
+  - component: {fileID: 2005094543}
+  - component: {fileID: 2005094542}
+  - component: {fileID: 2005094541}
+  - component: {fileID: 2005094540}
+  - component: {fileID: 2005094539}
+  - component: {fileID: 2005094538}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -635,38 +712,40 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1863261573
+--- !u!114 &2005094538
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
   m_color: {r: 1, g: 1, b: 1, a: 1}
---- !u!114 &1863261574
+--- !u!114 &2005094539
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17c05ffeb11b4cb3ae3fb71caa3f7b94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.StreamingSource
---- !u!114 &1863261575
+  m_lookahead: 1
+  m_maximumSpeed: 200
+--- !u!114 &2005094540
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc64b3e863bd9eb47a22f3bd2f543989, type: 3}
@@ -675,13 +754,13 @@ MonoBehaviour:
   m_start: -10
   m_end: 170
   m_speed: 12
---- !u!23 &1863261576
+--- !u!23 &2005094541
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -724,13 +803,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1863261577
+--- !u!136 &2005094542
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -747,89 +826,36 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!33 &1863261578
+--- !u!33 &2005094543
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1863261579
+--- !u!4 &2005094544
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863261572}
+  m_GameObject: {fileID: 2005094537}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 168664788}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2143451759
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2143451761}
-  - component: {fileID: 2143451760}
-  m_Layer: 0
-  m_Name: Core Loader
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2143451760
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2143451759}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31602854fbc241a395328ca18c8a9a04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.SceneSetLoader
-  m_sceneSet: {fileID: 11400000, guid: e69bc50ced4cb8247ad841cfe281cad0, type: 2}
-  m_timing: 0
-  m_triggerTag: Player
-  m_mode: 0
-  m_unloadOnDisable: 0
-  m_showLoadingScreen: 1
-  m_onLoaded:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!4 &2143451761
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2143451759}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
+  - {fileID: 734733817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1863261579}
-  - {fileID: 2143451761}
-  - {fileID: 887614434}
-  - {fileID: 769359648}
-  - {fileID: 1761825820}
+  - {fileID: 2005094544}
+  - {fileID: 1632443521}
+  - {fileID: 250574622}
+  - {fileID: 385230664}
+  - {fileID: 1076783723}

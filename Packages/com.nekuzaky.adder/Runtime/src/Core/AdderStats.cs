@@ -10,6 +10,7 @@ namespace Nekuzaky.Adder
         Unloaded,
         Failed,
         Cleanup,
+        LightProbes,
     }
 
     /// <summary>One entry of the event log: a scene loaded or unloaded, a failure, an asset cleanup.</summary>
@@ -21,7 +22,7 @@ namespace Nekuzaky.Adder
         public readonly double m_time;
         public readonly AdderEventKind m_kind;
 
-        /// <summary>The scene's path, null for a cleanup.</summary>
+        /// <summary>The scene's path, null for a cleanup or a light probe merge.</summary>
         public readonly string m_path;
 
         /// <summary>How long it took, in milliseconds.</summary>
@@ -57,6 +58,9 @@ namespace Nekuzaky.Adder
         public int Unloads { get; private set; }
         public int Failures { get; private set; }
         public int Cleanups { get; private set; }
+
+        /// <summary>Light probe merges started (<see cref="AdderSettings.m_mergeLightProbes"/>).</summary>
+        public int LightProbeMerges { get; private set; }
 
         /// <summary>Most scenes held loaded through Adder at the same time.</summary>
         public int PeakLoaded { get; private set; }
@@ -124,6 +128,12 @@ namespace Nekuzaky.Adder
             Cleanups++;
             LastCleanupMilliseconds = Milliseconds(startedAt);
             Log(AdderEventKind.Cleanup, null, LastCleanupMilliseconds);
+        }
+
+        internal void RecordLightProbes()
+        {
+            LightProbeMerges++;
+            Log(AdderEventKind.LightProbes, null, 0f);
         }
 
         internal void RecordRequest(double startedAt) => LastRequestMilliseconds = Milliseconds(startedAt);

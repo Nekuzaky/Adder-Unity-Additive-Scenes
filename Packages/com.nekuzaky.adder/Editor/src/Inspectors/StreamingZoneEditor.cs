@@ -64,7 +64,9 @@ namespace Nekuzaky.Adder.Editor
             if (!Application.isPlaying || zone.m_sceneSet == null) return (null, null, null);
             var distance = StreamingSystem.DistanceToClosestSource(zone);
             var where = float.IsInfinity(distance) ? "no source" : $"closest source {distance:0.0} m away";
-            return zone.IsInRange ? (Glyphs.Loaded, $"In range, {where}", "live") : (Glyphs.Unloaded, $"Out of range, {where}", "idle");
+            if (zone.IsInRange) return (Glyphs.Loaded, $"In range, {where}", "live");
+            if (zone.HoldsProxy) return (Glyphs.Proxy, $"Showing its proxy, {where}", "live");
+            return (Glyphs.Unloaded, $"Out of range, {where}", "idle");
         }
 
         private static string Key(StreamingZone zone) => $"{zone.m_sceneSet != null}{Application.isPlaying && StreamingSystem.SourceCount == 0}{zone.m_size.x * zone.m_size.y * zone.m_size.z <= 0f}";

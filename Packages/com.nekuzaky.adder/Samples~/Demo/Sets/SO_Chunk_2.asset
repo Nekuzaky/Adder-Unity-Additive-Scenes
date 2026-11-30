@@ -16,4 +16,7 @@ MonoBehaviour:
   - _guid: 5db6c7f7390ff5742b474df749bb0515
     _path: Assets/Demo/Scenes/SC_Chunk_2.unity
   m_activeScene: -1
+  m_includes: []
   m_persistent: 0
+  m_priority: 1
+  _id: 07b3136627774015bf686f5cef1ec1d4

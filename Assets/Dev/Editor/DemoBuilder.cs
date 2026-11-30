@@ -39,6 +39,7 @@ namespace Nekuzaky.Adder.Dev
             var core = SaveScene("SC_Core", BuildCore);
             var coreSet = SaveSet("SO_Core", persistent: true, core);
             var chunkSets = new SceneSet[ChunkCount];
+            var farSets = new SceneSet[ChunkCount];
             for (var i = 0; i < ChunkCount; i++)
             {
                 var index = i;
@@ -46,9 +47,15 @@ namespace Nekuzaky.Adder.Dev
                 chunkSets[i] = SaveSet($"SO_Chunk_{i}", persistent: false, chunk);
                 chunkSets[i].m_activeScene = -1;
                 EditorUtility.SetDirty(chunkSets[i]);
+
+                var far = SaveScene($"SC_Chunk_{i}_Far", () => BuildFarChunk(index));
+                farSets[i] = SaveSet($"SO_Chunk_{i}_Far", persistent: false, far);
+                farSets[i].m_activeScene = -1;
+                farSets[i].m_priority = LoadPriority.Low;
+                EditorUtility.SetDirty(farSets[i]);
             }
 
-            SaveScene("SC_Boot", () => BuildBoot(coreSet, chunkSets));
+            SaveScene("SC_Boot", () => BuildBoot(coreSet, chunkSets, farSets));
             AssetDatabase.SaveAssets();
             Debug.Log("[Adder] Demo built in " + Root);
         }
@@ -111,7 +118,20 @@ namespace Nekuzaky.Adder.Dev
             }
         }
 
-        private static void BuildBoot(SceneSet core, SceneSet[] chunks)
+        /// <summary>The proxy of a chunk: its ground and one flat block per side of the street, seen from afar.</summary>
+        private static void BuildFarChunk(int index)
+        {
+            var origin = new Vector3(index * ChunkLength, 0f, 0f);
+            var color = _palette[index % _palette.Length];
+            var parent = new GameObject($"Chunk {index} (far)").transform;
+            parent.position = origin;
+
+            Block("Ground", origin + new Vector3(0f, -0.55f, 0f), new Vector3(ChunkLength - 1f, 1f, 30f), color * 0.55f, parent);
+            Block("Houses North", origin + new Vector3(0f, 2.5f, 9f), new Vector3(34f, 5f, 4f), color * 0.85f, parent);
+            Block("Houses South", origin + new Vector3(0f, 2.5f, -9f), new Vector3(34f, 5f, 4f), color * 0.85f, parent);
+        }
+
+        private static void BuildBoot(SceneSet core, SceneSet[] chunks, SceneSet[] farChunks)
         {
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
@@ -153,9 +173,12 @@ namespace Nekuzaky.Adder.Dev
                 zone.m_size = new Vector3(ChunkLength, 12f, 30f);
                 zone.m_loadDistance = 12f;
                 zone.m_unloadDistance = 24f;
+                zone.m_proxySet = farChunks[i];
+                zone.m_proxyDistance = 70f;
             }
 
-            new GameObject("Overlay").AddComponent<DemoOverlay>();
+            var overlay = new GameObject("Debug Overlay").AddComponent<AdderDebugOverlay>();
+            overlay.m_panelSettings = screen.m_panelSettings;
         }
 
         private static void Block(string name, Vector3 position, Vector3 size, Color color, Transform parent = null)

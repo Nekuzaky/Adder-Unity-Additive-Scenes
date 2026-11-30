@@ -67,7 +67,8 @@ LoadingScreen.Track(Adder.SwitchTo(level));
 ```csharp
 bool Adder.IsBusy;                    // a scene moves, or unused assets are being released
 float Adder.Progress;                 // average of the requests in flight, 1 when idle
-bool Adder.IsLoaded(SceneSet set);
+bool Adder.IsLoaded(SceneSet set);                     // requested (its scenes may still be loading)
+bool Adder.IsReady(SceneSet set);                      // every scene of the set and its includes is in
 bool Adder.IsPreloaded(SceneSet set);
 bool Adder.IsTransitioning;
 void Adder.GetLoadedSets(List<SceneSet> result);
@@ -87,7 +88,8 @@ event Action<bool> Adder.BusyChanged;
 
 `Adder.Stats` is what the Live tab of Adder Studio shows: counters (`Loads`, `Unloads`, `Failures`, `Cleanups`,
 `PeakLoaded`), durations in milliseconds (`AverageLoadMilliseconds`, `LastRequestMilliseconds`,
-`LastCleanupMilliseconds`) and `CopyLog(list)` for the last 64 events, newest first. Recording allocates nothing.
+`LastCleanupMilliseconds`), `LightProbeMerges` and `CopyLog(list)` for the last 64 events, newest first. Recording
+allocates nothing.
 
 ## Settings
 
@@ -96,7 +98,9 @@ Adder.Settings.m_maxConcurrentLoads = 2;                 // scene loads in fligh
 Adder.Settings.m_unloadBeforeLoad = true;                // old level out before the new one comes in
 Adder.Settings.m_unloadUnusedAssets = true;              // one Resources.UnloadUnusedAssets per batch of unloads
 Adder.Settings.m_loadingPriority = ThreadPriority.High;  // while busy, restored afterwards
-Adder.Settings.m_zonesPerFrame = 16;                     // streaming budget
+Adder.Settings.m_zonesPerFrame = 16;                     // streaming checks per frame
+Adder.Settings.m_maxStreamedZones = 0;                   // zones holding their set at once, 0: no limit
+Adder.Settings.m_mergeLightProbes = true;                // merge the probes of additive scenes after each batch
 ```
 
 ## Scene Sets from code

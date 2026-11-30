@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 4283d8f8c14a4337ac038c1d6db8b7c8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_panelSettings: {fileID: 11400000, guid: 65bf931909ac8a04bb2c83a5098bf8ef, type: 2}
+  executionOrder: 0
+  icon: {fileID: 2800000, guid: 35ec5c5e6927415b857798f610c12964, type: 3}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

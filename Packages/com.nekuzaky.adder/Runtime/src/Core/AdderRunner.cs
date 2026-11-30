@@ -14,8 +14,10 @@ namespace Nekuzaky.Adder
         private void Update()
         {
             TransitionPlayer.Tick(Time.unscaledDeltaTime, gameObject);
-            StreamingSystem.Tick(Adder.Settings.m_zonesPerFrame, Time.deltaTime);
+            var settings = Adder.Settings;
+            StreamingSystem.Tick(settings.m_zonesPerFrame, Time.deltaTime, settings.m_maxStreamedZones);
             Adder.Tick();
+            LightProbeMerger.Tick(settings.m_mergeLightProbes, Adder.IsBusy, Adder.Stats);
         }
 
         #endregion

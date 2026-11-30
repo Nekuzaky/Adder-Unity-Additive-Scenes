@@ -136,6 +136,9 @@ namespace Nekuzaky.Adder
         /// <summary>True if the set was loaded through Adder and not unloaded since (its scenes may still be loading).</summary>
         public static bool IsLoaded(SceneSet set) => set != null && _director != null && _director.HolderCount(set) > 0;
 
+        /// <summary>True if the set is loaded through Adder and every one of its scenes (includes too) is in.</summary>
+        public static bool IsReady(SceneSet set) => _director != null && _director.IsReady(set);
+
         /// <summary>True if the set is preloaded (or being preloaded) and not activated yet.</summary>
         public static bool IsPreloaded(SceneSet set) => _director != null && _director.IsPreloaded(set);
 

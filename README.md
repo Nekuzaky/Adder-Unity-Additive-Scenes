@@ -16,7 +16,7 @@
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=2fa9b8"></a>
   <img alt="Idle update: 4 µs for 100 scenes" src="https://img.shields.io/badge/idle%20update-4%20%C2%B5s%20%2F%20100%20scenes-3ddc84">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
-  <img alt="Tests: 94 EditMode, 14 PlayMode" src="https://img.shields.io/badge/tests-94%20EditMode%20%2B%2014%20PlayMode-38bdf8">
+  <img alt="Tests: 103 EditMode, 16 PlayMode" src="https://img.shields.io/badge/tests-103%20EditMode%20%2B%2016%20PlayMode-38bdf8">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b92a2"></a>
 </p>
@@ -81,6 +81,9 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
 - **Prediction.** Zones load along the path the player will take in the next second at its current speed, so a car
   never outruns the streaming. Teleports are ignored.
 - **No thrashing.** A zone stays loaded a minimum time, so a player walking along a border does not reload it.
+- **Far proxies (HLOD).** Give a zone a light stand-in set: it shows from afar and swaps with the full set up close,
+  each side staying until the other is fully in, so the horizon is never empty and no frame shows a hole.
+- **Zone budget.** Cap how many zones hold their set at once: the closest win, memory stays bounded.
 - **Editor streaming.** In Edit Mode, sets open and close around the Scene view camera as you fly through the world.
 - **Zone generator.** Select sets, one click: a zone per set, sized to its content.
 
@@ -88,6 +91,8 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
 
 - **Cross-scene references.** `CrossSceneReference<Door>`: drag an object from another open scene into the field.
   Adder gives it a stable id; the reference resolves while its scene is loaded, and `WhenAvailable` waits for it.
+- **Light probes that work.** The probes of additive scenes are merged after each batch of loads, so moving objects
+  are lit by every loaded scene, not only the first one. Unity leaves that to you; Adder does it.
 - **Scene Events.** Unity Events when a set containing the scene finished loading, and right before it unloads.
 - **Saves.** `Adder.CaptureState()` and `RestoreState()` write and rebuild what is loaded; only what differs moves.
 - **Addressables.** A ready backend for Addressable scenes, compiled when Addressables is installed. Or plug your own
@@ -99,6 +104,9 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
   times and the recent events; a Streaming tab with every zone and its distance to the player; a **Map** of the world
   from above with the zones, their distances and the players; an Audit of what would break a build.
 - **Scene view overlay.** Open or add any set, close the open ones, show every zone, toggle editor streaming.
+- **Hierarchy labels.** Every scene row says which Scene Sets contain it, and its state in Play Mode.
+- **Debug overlay in game.** Scenes, zones, proxies, counters and memory over the game, for development builds and
+  consoles, toggled with F3.
 - **Quick Setup.** Settings, boot set, Loading Screen, default fade and build list in one click.
 - **Inspectors that explain.** Every component has its own icon, a card saying what it does, a live status in Play
   Mode and fixes for what is wrong. Play Mode loads scenes that are not in the build yet; builds warn about them.
@@ -135,7 +143,7 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.3.1` at the end of the URL to pin a version.
+Add `#v0.4.0` at the end of the URL to pin a version.
 
 ## Quick start
 
@@ -145,7 +153,8 @@ Add `#v0.3.1` at the end of the URL to pin a version.
 4. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) to watch it load, and its Audit tab before building.
 
 Import the **Adder Demo** sample (Package Manager > Adder > Samples) and open `SC_Boot`: a persistent core holds the
-road and comes up behind the Loading Screen, then five chunks stream in and out as the player walks.
+road and comes up behind the Loading Screen, then five chunks stream in and out as the player walks, each shown from
+afar by a light proxy. Press F3 for the debug overlay.
 
 <p align="center">
   <img src="docs/images/loading-screen.png" alt="The Adder Loading Screen: a title, a progress bar at 67% and a tip" width="80%">
@@ -159,6 +168,7 @@ road and comes up behind the Loading Screen, then five chunks stream in and out 
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneSetLoader.png" width="24"> | Scene Set Loader | Loads a set on start, on enable, when the player enters a trigger, or from a button. Additive or replace |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/StreamingZone.png" width="24"> | Streaming Zone | Loads a set while a Streaming Source is near a box, unloads it farther away |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/StreamingSource.png" width="24"> | Streaming Source | Marks what the world streams around: the player or the camera |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/AdderDebugOverlay.png" width="24"> | Adder Debug Overlay | Scenes, zones, counters and memory over the game, in development builds |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingScreen.png" width="24"> | Loading Screen | A ready-made loading screen: title, progress bar, tips, fades |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingProgress.png" width="24"> | Loading Progress | Events to drive your own loading screen: started, progress, finished |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneEvents.png" width="24"> | Scene Events | Unity Events when the scene's set finished loading and before the scene unloads |

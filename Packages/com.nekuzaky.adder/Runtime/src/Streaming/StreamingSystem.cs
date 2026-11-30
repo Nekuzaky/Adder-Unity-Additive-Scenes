@@ -79,8 +79,9 @@ namespace Nekuzaky.Adder
         /// <summary>
         /// Checks up to <paramref name="budget"/> zones against every source. <paramref name="deltaTime"/> updates
         /// the sources' velocities, used to load ahead of fast sources (0 leaves them as they are).
+        /// <paramref name="maxZones"/> bounds the zones holding their set at once (0: no limit).
         /// </summary>
-        public static void Tick(int budget, float deltaTime = 0f)
+        public static void Tick(int budget, float deltaTime = 0f, int maxZones = 0)
         {
             // Without a source nothing is known about the player: keep every zone as it is.
             if (_zones.Count == 0 || _sources.Count == 0) return;
@@ -93,9 +94,31 @@ namespace Nekuzaky.Adder
                 {
                     if (_cursor >= _zones.Count) _cursor = 0;
                     var zone = _zones[_cursor++];
-                    zone.Evaluate(ClosestSqrDistance(zone.WorldBounds));
+                    zone.Evaluate(ClosestSqrDistance(zone.WorldBounds), maxZones);
                 }
             }
+        }
+
+        /// <summary>
+        /// The zone budget: true if <paramref name="zone"/> may take its set. Past <paramref name="maxZones"/>
+        /// zones in range, the farthest one gives its set up if it is farther than the newcomer, else the newcomer waits.
+        /// </summary>
+        public static bool Admit(StreamingZone zone, float sqrDistance, int maxZones)
+        {
+            if (maxZones <= 0) return true;
+            var inRange = 0;
+            StreamingZone farthest = null;
+            for (var i = 0; i < _zones.Count; i++)
+            {
+                var other = _zones[i];
+                if (other == zone || !other.IsInRange) continue;
+                inRange++;
+                if (farthest == null || other.LastSqrDistance > farthest.LastSqrDistance) farthest = other;
+            }
+            if (inRange < maxZones) return true;
+            if (farthest == null || farthest.LastSqrDistance <= sqrDistance) return false;
+            farthest.Evict();
+            return true;
         }
 
         /// <summary>The hysteresis rule: load inside the load distance, unload beyond the unload distance.</summary>

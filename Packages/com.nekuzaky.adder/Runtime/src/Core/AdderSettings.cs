@@ -29,6 +29,13 @@ namespace Nekuzaky.Adder
         [Tooltip("Streaming Zones checked per frame. Zones are checked in turn, so the cost stays flat however many there are.")]
         [Min(1)] public int m_zonesPerFrame = 16;
 
+        [Tooltip("Most Streaming Zones holding their set at once (0: no limit). Past it, the zones closest to a source win: memory stays bounded however the player moves.")]
+        [Min(0)] public int m_maxStreamedZones;
+
+        [Space(10), Header("Lighting")]
+        [Tooltip("Merge the light probes of the loaded scenes once a batch of loads and unloads is over (LightProbes.TetrahedralizeAsync). Without it, moving objects are lit by the probes of the first scene only.")]
+        public bool m_mergeLightProbes = true;
+
         #endregion
     }
 }

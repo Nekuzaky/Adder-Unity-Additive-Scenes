@@ -55,6 +55,11 @@ The **Adder** overlay of the Scene view (Overlays menu, on by default):
 - **Editor streaming**: open and close sets around the Scene view camera (see [Streaming](streaming.md));
 - a button to Adder Studio.
 
+## Hierarchy
+
+Every scene row of the Hierarchy shows, on its right, the Scene Sets that contain the scene, and its state in Play
+Mode. Turn it off in Project Settings > Adder (Show Sets In Hierarchy).
+
 ## Workflows
 
 | Where | What it does |

@@ -36,6 +36,7 @@ namespace Nekuzaky.Adder.Dev
 #endif
             var loaded = new HashSet<string>();
             var unloaded = new HashSet<string>();
+            var proxies = new HashSet<string>();
             var scenes = new List<(string path, SceneState state, int references)>();
             var peak = 0;
 
@@ -48,7 +49,7 @@ namespace Nekuzaky.Adder.Dev
 
             for (var time = 0f; time < 9f; time += Time.deltaTime)
             {
-                var current = Observe(scenes, loaded, unloaded);
+                var current = Observe(scenes, loaded, unloaded, proxies);
                 peak = Mathf.Max(peak, current);
                 if (!captured && time > 1.4f && current >= 2) captured = Capture(walker);
                 yield return null;
@@ -57,6 +58,7 @@ namespace Nekuzaky.Adder.Dev
             Assert.AreEqual(ChunkCount, loaded.Count, "Every chunk was loaded.");
             Assert.AreEqual(ChunkCount, unloaded.Count, "Every chunk was unloaded once the player left.");
             Assert.LessOrEqual(peak, 3, "At most three chunks are in memory at once.");
+            Assert.Greater(proxies.Count, 0, "Chunks were shown from afar through their proxy.");
             Assert.IsTrue(Adder.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
         }
 
@@ -73,8 +75,11 @@ namespace Nekuzaky.Adder.Dev
 
         #region Tools and Utilities
 
-        /// <summary>Records chunks seen loaded, and those seen loaded before that are gone. Returns the chunks in memory.</summary>
-        private static int Observe(List<(string path, SceneState state, int references)> scenes, HashSet<string> loaded, HashSet<string> unloaded)
+        /// <summary>
+        /// Records full chunks seen loaded, those seen loaded before that are gone, and the proxies seen loaded.
+        /// Returns the full chunks in memory.
+        /// </summary>
+        private static int Observe(List<(string path, SceneState state, int references)> scenes, HashSet<string> loaded, HashSet<string> unloaded, HashSet<string> proxies)
         {
             Adder.GetScenes(scenes);
             var inMemory = 0;
@@ -85,6 +90,11 @@ namespace Nekuzaky.Adder.Dev
             foreach (var (path, state, _) in scenes)
             {
                 if (!path.Contains("Chunk") || state == SceneState.Unloaded) continue;
+                if (path.EndsWith("_Far.unity"))
+                {
+                    if (state == SceneState.Loaded) proxies.Add(path);
+                    continue;
+                }
                 inMemory++;
                 if (state == SceneState.Loaded) loaded.Add(path);
             }

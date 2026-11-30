@@ -51,6 +51,8 @@ namespace Nekuzaky.Adder.Editor
         public const string Reference = "link-45deg";
         public const string Transition = "circle-half";
         public const string Events = "lightning-fill";
+        public const string Proxy = "box";
+        public const string Debug = "bug-fill";
 
         /// <summary>The Adder stylesheet.</summary>
         public static StyleSheet StyleSheet => AssetDatabase.LoadAssetAtPath<StyleSheet>($"{Root}/Adder.uss");

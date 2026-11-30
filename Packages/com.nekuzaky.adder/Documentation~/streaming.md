@@ -32,8 +32,26 @@ they are open in the editor.
 - **Priority**: the zone a source stands in requests its set with high priority, so it loads before the zones around.
   Other zones use their set's priority.
 
-For levels of detail, use two zones on the same area: a large one loading a light set (impostors, far terrain) and a
-small one loading the full set. Shared scenes load once.
+## Far proxies (HLOD)
+
+Give a zone a **Proxy Set**: a light stand-in of the area (its ground, merged buildings, impostors). The proxy loads
+while a source is within **Proxy Distance** of the box and the zone itself is out of range, so the horizon is never
+empty; the full set replaces it up close.
+
+The swap never leaves a hole. Walking in, the proxy stays until every scene of the full set is loaded; walking out,
+the full set stays until the proxy is loaded. The proxy unloads past Proxy Distance plus the gap between the zone's load
+and unload distances, the same hysteresis as the zone. In Play Mode the Map shows zones on their proxy in purple and
+the Streaming tab says **Proxy**; the Scene view draws the proxy distance in purple.
+
+Proxies are ordinary Scene Sets: give them a low priority so the full sets around the player load first, and share a
+scene between several proxies (a far terrain) if you like.
+
+## Zone budget
+
+`Adder.Settings.m_maxStreamedZones` (Project Settings > Adder > Scheduling, 0 by default: no limit) bounds how many
+zones hold their set at once. Past it, the zones closest to a source win: a closer zone takes the place of the
+farthest one, which gives its set up at once (its proxy comes in if it has one), and a zone farther than every zone in
+range waits. Memory stays bounded however the player moves, even with very long load distances or several players.
 
 ## Editor streaming
 

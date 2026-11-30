@@ -5,12 +5,24 @@ asset goes to `Assets/Settings/Resources/AdderProjectSettings.asset`, in a Resou
 
 | Setting | What it does |
 |---|---|
-| Scheduling | The defaults of `Adder.Settings` when the game starts: loads in flight, unload before load, asset cleanup, loading priority, zones per frame. |
+| Scheduling | The defaults of `Adder.Settings` when the game starts: loads in flight, unload before load, asset cleanup, loading priority, zones per frame, zone budget, light probe merging. |
 | Boot Set | The persistent set with the player, cameras, managers and UI. |
 | Load Boot Set On Start | Loads the boot set right after the first scene, in players and in Play Mode. |
 | Panel Settings | The UI Toolkit panel transitions draw their fade on, and Loading Screens use when they have none. Adder's own is assigned when the settings are created. |
 | Default Transition | Used when a request asks for a transition without giving one (`Adder.SwitchTo(set, transition: null)`). |
 | Catalog | Every Scene Set of the project, kept up to date by the editor and before every build, so saves and `Adder.Find` can resolve sets in a player. |
+
+## Light probes
+
+Unity only uses the light probes of the first scene until the probes of additive scenes are merged with
+`LightProbes.TetrahedralizeAsync`. **Merge Light Probes** (on by default) does it for you: when scenes with probes come
+or go, Adder merges them once the batch of loads and unloads is over, so a level of ten scenes is merged once, not ten
+times. The Live tab of Adder Studio logs every merge.
+
+## Editor (this computer)
+
+**Show Sets In Hierarchy** writes the Scene Sets containing each scene on its row of the Hierarchy, and its state in
+Play Mode. It is a preference of this computer, not of the project.
 
 ## Press Play from any scene
 

@@ -127,7 +127,8 @@ namespace Nekuzaky.Adder.Editor
                 if (Application.isPlaying)
                 {
                     var distance = StreamingSystem.DistanceToClosestSource(zone);
-                    row.Set(2, zone.IsInRange ? "In range" : "Out", zone.IsInRange ? "ad-cell--good" : "ad-cell--dim");
+                    var state = zone.IsInRange ? "In range" : zone.HoldsProxy ? "Proxy" : zone.HoldsSet ? "Leaving" : "Out";
+                    row.Set(2, state, zone.IsInRange ? "ad-cell--good" : zone.HoldsProxy ? "ad-cell--info" : "ad-cell--dim");
                     row.Set(3, float.IsInfinity(distance) ? "-" : $"{distance:0.0} m", "ad-cell--dim");
                 }
                 else

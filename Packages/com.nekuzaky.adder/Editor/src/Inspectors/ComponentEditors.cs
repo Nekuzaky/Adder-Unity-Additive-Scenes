@@ -151,6 +151,34 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
+    /// <summary>Debug Overlay: visible or not, and the panel it draws on.</summary>
+    [CustomEditor(typeof(AdderDebugOverlay))]
+    internal sealed class AdderDebugOverlayEditor : UnityEditor.Editor
+    {
+        #region Unity API
+
+        public override VisualElement CreateInspectorGUI()
+        {
+            var overlay = (AdderDebugOverlay)target;
+            var root = InspectorKit.Begin(this, "AdderDebugOverlay", "Adder Debug Overlay", "What Adder is doing, over the game: scenes and their states, streaming zones, counters and memory. For development builds and consoles.", AdderLinks.Components);
+            root.Add(InspectorKit.Status(() => !Application.isPlaying ? (null, null, null) : overlay.Visible ? (Glyphs.Debug, $"Visible, {overlay.m_toggleKey} hides it", "live") : (Glyphs.Debug, $"Hidden, {overlay.m_toggleKey} shows it", "idle")));
+            root.Add(InspectorKit.Problems(() => $"{overlay.m_panelSettings != null}{overlay.transform.parent == null}", container =>
+            {
+                if (overlay.m_panelSettings == null && AdderProjectSettings.Instance?.m_panelSettings == null)
+                    container.Add(Ui.Problem("No Panel Settings: the overlay has nothing to draw on.", "Use Adder's", () =>
+                    {
+                        Undo.RecordObject(overlay, "Assign Panel Settings");
+                        overlay.m_panelSettings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>("Packages/com.nekuzaky.adder/Runtime/UI/AdderPanelSettings.asset");
+                    }));
+                if (overlay.m_dontDestroyOnLoad && overlay.transform.parent != null)
+                    container.Add(Ui.Problem("Dont Destroy On Load only works on a root object: move the overlay to the root of its scene.", tone: "info"));
+            }));
+            return root;
+        }
+
+        #endregion
+    }
+
     /// <summary>Scene Events: which sets contain this scene.</summary>
     [CustomEditor(typeof(SceneEvents))]
     internal sealed class SceneEventsEditor : UnityEditor.Editor
