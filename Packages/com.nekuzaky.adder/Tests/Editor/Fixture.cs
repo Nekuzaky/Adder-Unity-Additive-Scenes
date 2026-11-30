@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>A director on a <see cref="FakeBackend"/>, installed as Adder's, plus helpers.</summary>
     public abstract class Fixture
     {
         #region Private and Protected
@@ -52,7 +51,6 @@ namespace Nekuzaky.Adder.Tests
             return set;
         }
 
-        /// <summary>Destroys <paramref name="asset"/> after the test.</summary>
         protected T Keep<T>(T asset) where T : Object
         {
             _created.Add(asset);
@@ -65,10 +63,8 @@ namespace Nekuzaky.Adder.Tests
             return gameObject;
         }
 
-        /// <summary>Ticks once without finishing anything.</summary>
         protected void Step() => Director.Tick();
 
-        /// <summary>Ticks and finishes every load and unload until nothing moves any more.</summary>
         protected void Settle()
         {
             for (var i = 0; i < 100; i++)

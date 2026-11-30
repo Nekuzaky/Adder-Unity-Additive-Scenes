@@ -10,10 +10,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Sets a project up for Adder in one click: settings, a persistent boot set loaded at start, a Loading
-    /// Screen in the boot scene, a default fade transition, and the build's scene list.
-    /// </summary>
     internal sealed class QuickSetupWindow : EditorWindow
     {
         #region Private and Protected
@@ -151,7 +147,6 @@ namespace Nekuzaky.Adder.Editor
             foreach (var set in SceneSetTools.FindAll()) paths.AddRange(SceneSetTools.MissingFromBuild(set));
             SceneSetTools.AddToBuild(paths.Distinct());
 
-            // The first scene of the build is what a player opens: make it the boot scene.
             if (paths.Count > 0)
             {
                 var scenes = EditorBuildSettings.scenes.ToList();

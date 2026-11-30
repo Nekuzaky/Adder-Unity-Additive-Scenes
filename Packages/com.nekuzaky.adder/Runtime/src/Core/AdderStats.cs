@@ -6,10 +6,19 @@ namespace Nekuzaky.Adder
     /// <summary>What happened to a scene, for the event log.</summary>
     public enum AdderEventKind
     {
+        /// <summary>A scene finished loading.</summary>
         Loaded,
+
+        /// <summary>A scene finished unloading.</summary>
         Unloaded,
+
+        /// <summary>A scene could not be loaded.</summary>
         Failed,
+
+        /// <summary>Unused assets were released.</summary>
         Cleanup,
+
+        /// <summary>The light probes of the loaded scenes were merged.</summary>
         LightProbes,
     }
 
@@ -20,6 +29,7 @@ namespace Nekuzaky.Adder
 
         /// <summary>When it finished, in <c>Time.realtimeSinceStartupAsDouble</c> seconds.</summary>
         public readonly double m_time;
+        /// <summary>What happened.</summary>
         public readonly AdderEventKind m_kind;
 
         /// <summary>The scene's path, null for a cleanup or a light probe merge.</summary>
@@ -33,6 +43,7 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <summary>An entry of the log.</summary>
         public AdderEvent(double time, AdderEventKind kind, string path, float milliseconds)
         {
             m_time = time;
@@ -52,11 +63,16 @@ namespace Nekuzaky.Adder
     {
         #region Public
 
+        /// <summary>The number of events the log keeps.</summary>
         public const int LogCapacity = 64;
 
+        /// <summary>Scenes loaded since the start.</summary>
         public int Loads { get; private set; }
+        /// <summary>Scenes unloaded since the start.</summary>
         public int Unloads { get; private set; }
+        /// <summary>Scenes that could not be loaded.</summary>
         public int Failures { get; private set; }
+        /// <summary>Times unused assets were released.</summary>
         public int Cleanups { get; private set; }
 
         /// <summary>Light probe merges started (<see cref="AdderSettings.m_mergeLightProbes"/>).</summary>

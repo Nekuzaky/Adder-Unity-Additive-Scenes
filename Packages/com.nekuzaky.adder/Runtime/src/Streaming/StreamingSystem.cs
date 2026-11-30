@@ -3,10 +3,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>
-    /// Decides which <see cref="StreamingZone"/>s are in range of a <see cref="StreamingSource"/>. Zones are
-    /// checked in turn, a fixed number per frame, with plain box distances: no physics, no allocation.
-    /// </summary>
     internal static class StreamingSystem
     {
         #region Public
@@ -19,7 +15,6 @@ namespace Nekuzaky.Adder
 
         public static IReadOnlyList<StreamingSource> Sources => _sources;
 
-        /// <summary>Distance from the box to the closest source, infinity without sources.</summary>
         public static float DistanceToClosestSource(StreamingZone zone)
         {
             if (_sources.Count == 0) return float.PositiveInfinity;
@@ -37,7 +32,6 @@ namespace Nekuzaky.Adder
         private static readonly List<StreamingZone> _zones = new();
         private static readonly List<StreamingSource> _sources = new();
 
-        // Zones in range, for the budget: an admission looks at these, not at the whole world.
         private static readonly List<StreamingZone> _inRange = new();
         private static Vector3[] _positions = new Vector3[4];
         private static Vector3[] _predicted = new Vector3[4];
@@ -77,7 +71,6 @@ namespace Nekuzaky.Adder
             _inRange.Remove(zone);
         }
 
-        /// <summary>Keeps the list of zones in range in step with <see cref="StreamingZone.IsInRange"/>.</summary>
         public static void SetInRange(StreamingZone zone, bool inRange)
         {
             if (inRange)
@@ -94,14 +87,8 @@ namespace Nekuzaky.Adder
 
         public static void Unregister(StreamingSource source) => _sources.Remove(source);
 
-        /// <summary>
-        /// Checks up to <paramref name="budget"/> zones against every source. <paramref name="deltaTime"/> updates
-        /// the sources' velocities, used to load ahead of fast sources (0 leaves them as they are).
-        /// <paramref name="maxZones"/> bounds the zones holding their set at once (0: no limit).
-        /// </summary>
         public static void Tick(int budget, float deltaTime = 0f, int maxZones = 0)
         {
-            // Without a source nothing is known about the player: keep every zone as it is.
             if (_zones.Count == 0 || _sources.Count == 0) return;
 
             using (_tickMarker.Auto())
@@ -117,10 +104,6 @@ namespace Nekuzaky.Adder
             }
         }
 
-        /// <summary>
-        /// The zone budget: true if <paramref name="zone"/> may take its set. Past <paramref name="maxZones"/>
-        /// zones in range, the farthest one gives its set up if it is farther than the newcomer, else the newcomer waits.
-        /// </summary>
         public static bool Admit(StreamingZone zone, float sqrDistance, int maxZones)
         {
             if (maxZones <= 0) return true;
@@ -139,7 +122,6 @@ namespace Nekuzaky.Adder
             return true;
         }
 
-        /// <summary>The hysteresis rule: load inside the load distance, unload beyond the unload distance.</summary>
         public static bool ShouldBeLoaded(bool loaded, float sqrDistance, float loadDistance, float unloadDistance)
         {
             var limit = loaded ? Mathf.Max(loadDistance, unloadDistance) : loadDistance;
@@ -167,7 +149,6 @@ namespace Nekuzaky.Adder
             }
         }
 
-        /// <summary>Closest distance from the box to the path of a source, from where it is to where it will be after its lookahead.</summary>
         private static float ClosestSqrDistance(Bounds bounds)
         {
             var closest = float.MaxValue;

@@ -46,8 +46,10 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <summary>An empty reference, for serialization.</summary>
         public CrossSceneReference() { }
 
+        /// <summary>A reference to the object with the Scene Object Id <paramref name="id"/>, in the scene at <paramref name="scenePath"/>.</summary>
         public CrossSceneReference(string id, string scenePath = null)
         {
             _id = id;
@@ -98,12 +100,16 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <summary>An empty reference, for serialization.</summary>
         public CrossSceneReference() { }
 
+        /// <summary>A reference to the object with the Scene Object Id <paramref name="id"/>, in the scene at <paramref name="scenePath"/>.</summary>
         public CrossSceneReference(string id, string scenePath = null) : base(id, scenePath) { }
 
+        /// <summary>Gets the object if its scene is loaded. Returns false otherwise.</summary>
         public bool TryGet(out T value) => TryGet<T>(out value);
 
+        /// <summary>Calls <paramref name="callback"/> with the object now if it is there, or as soon as its scene loads.</summary>
         public void WhenAvailable(Action<T> callback) => WhenAvailable<T>(callback);
 
         #endregion

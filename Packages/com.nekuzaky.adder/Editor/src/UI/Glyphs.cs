@@ -5,9 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The icons of the editor UI (Bootstrap Icons, imported as vector images) and of the components.
-    /// </summary>
     internal static class Glyphs
     {
         #region Public
@@ -54,7 +51,6 @@ namespace Nekuzaky.Adder.Editor
         public const string Proxy = "box";
         public const string Debug = "bug-fill";
 
-        /// <summary>The Adder stylesheet.</summary>
         public static StyleSheet StyleSheet => AssetDatabase.LoadAssetAtPath<StyleSheet>($"{Root}/Adder.uss");
 
         #endregion
@@ -98,7 +94,6 @@ namespace Nekuzaky.Adder.Editor
             icon.style.backgroundImage = image != null ? new StyleBackground(image) : StyleKeyword.Null;
         }
 
-        /// <summary>A component icon (Scene Set, Streaming Zone...), from <c>Editor/Icons</c>.</summary>
         public static Texture2D AssetIcon(string name) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{IconRoot}/{name}.png");
 
         public static Image AssetImage(string name, string className)
@@ -108,7 +103,6 @@ namespace Nekuzaky.Adder.Editor
             return image;
         }
 
-        /// <summary>Adds the stylesheet once.</summary>
         public static void Style(VisualElement root)
         {
             var sheet = StyleSheet;

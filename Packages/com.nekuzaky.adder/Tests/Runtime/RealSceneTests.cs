@@ -9,10 +9,6 @@ using UnityEditor;
 
 namespace Nekuzaky.Adder.PlayTests
 {
-    /// <summary>
-    /// Loads real scenes through SceneManager in Play Mode. The scenes are created before the run and are not
-    /// in the build list: the editor loader must handle them.
-    /// </summary>
     [PrebuildSetup(typeof(RealSceneSetup))]
     [PostBuildCleanup(typeof(RealSceneSetup))]
     public sealed class RealSceneTests
@@ -81,7 +77,7 @@ namespace Nekuzaky.Adder.PlayTests
 
             Assert.IsFalse(SceneManager.GetSceneByPath(RealSceneSetup.Gameplay).isLoaded);
             Assert.IsFalse(Adder.IsLoaded(level));
-            yield return WaitFor(() => !Adder.IsBusy); // Unused assets are released after the request completes.
+            yield return WaitFor(() => !Adder.IsBusy);
         }
 
         [UnityTest]
@@ -144,7 +140,6 @@ namespace Nekuzaky.Adder.PlayTests
         #endregion
     }
 
-    /// <summary>Creates three small scenes before the Play Mode run and deletes them after.</summary>
     public sealed class RealSceneSetup : IPrebuildSetup, IPostBuildCleanup
     {
         #region Public
@@ -154,7 +149,6 @@ namespace Nekuzaky.Adder.PlayTests
         public const string Lighting = Folder + "/Lighting.unity";
         public const string Gameplay = Folder + "/Gameplay.unity";
 
-        /// <summary>The Scene Object Id of "Geometry Root", for cross-scene reference tests.</summary>
         public const string GeometryRootId = "geometry-root-id";
 
         #endregion
@@ -169,7 +163,6 @@ namespace Nekuzaky.Adder.PlayTests
             WriteScene(Geometry, "Geometry Root", GeometryRootId);
             CreateScene(Lighting, "Lighting Root");
             CreateScene(Gameplay, "Gameplay Root");
-            // In the build list, so SceneManager loads them (the editor-only loader cannot preload).
             var scenes = new System.Collections.Generic.List<UnityEditor.EditorBuildSettingsScene>(UnityEditor.EditorBuildSettings.scenes);
             foreach (var path in new[] { Geometry, Lighting, Gameplay })
             {
@@ -195,7 +188,6 @@ namespace Nekuzaky.Adder.PlayTests
 #if UNITY_EDITOR
         private static void CreateScene(string path, string rootName) => WriteScene(path, rootName);
 
-        /// <summary>Writes a scene file with one root object, without touching the scenes open in the editor.</summary>
         internal static void WriteScene(string path, string rootName, string objectId = null)
         {
             var lines = new System.Collections.Generic.List<string>

@@ -5,10 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Streaming Zone inspector: a box handle in the Scene view, the distance to the closest source in Play Mode,
-    /// a button that fits the box to the set's renderers, and warnings for a zone that can never load.
-    /// </summary>
     [CustomEditor(typeof(StreamingZone))]
     [CanEditMultipleObjects]
     internal sealed class StreamingZoneEditor : UnityEditor.Editor

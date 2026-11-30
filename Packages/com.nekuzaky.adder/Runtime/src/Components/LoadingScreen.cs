@@ -27,20 +27,25 @@ namespace Nekuzaky.Adder
         public PanelSettings m_panelSettings;
 
         [Space(10), Header("Look")]
+        [Tooltip("The text above the bar.")]
         public string m_title = "Loading";
 
         [Tooltip("One of these is shown under the bar, picked at random every time the screen appears.")]
         [TextArea(1, 3)] public string[] m_tips = { };
 
+        [Tooltip("The colour of the screen.")]
         public Color m_background = new(0.07f, 0.08f, 0.1f, 1f);
+        [Tooltip("The colour of the progress bar.")]
         public Color m_accent = new(0.22f, 0.66f, 0.44f, 1f);
 
         [Space(10), Header("Behaviour")]
+        [Tooltip("Which requests show the screen.")]
         public Trigger m_trigger = Trigger.TrackedRequests;
 
         [Tooltip("Keep the screen at least this long, in unscaled seconds, so a fast load does not flash it.")]
         [Min(0f)] public float m_minimumDuration = 0.5f;
 
+        [Tooltip("Fade in and out time, in unscaled seconds.")]
         [Min(0f)] public float m_fadeDuration = 0.25f;
 
         [Tooltip("Keep this object (and the screen) alive when scenes are unloaded. Needs the object to be at the root of its scene.")]
@@ -148,7 +153,6 @@ namespace Nekuzaky.Adder
 
             var busy = _tracked.Count > 0 || (m_trigger == Trigger.EveryLoad && Adder.IsBusy);
             if (busy && !_wanted) Begin();
-            // Hide once the minimum time is over and the bar has visibly reached the end.
             if (!busy && _wanted && Time.unscaledTime - _shownAt >= m_minimumDuration && Progress >= 0.999f) _wanted = false;
         }
 
@@ -174,7 +178,6 @@ namespace Nekuzaky.Adder
             }
             else if (Adder.IsBusy) target = Adder.Progress;
 
-            // Never go backwards: a second request joining should not shrink the bar.
             Progress = Mathf.Max(Progress, Mathf.MoveTowards(Progress, target, Time.unscaledDeltaTime * 4f));
             if (_fill == null) return;
             _fill.style.width = Length.Percent(Progress * 100f);

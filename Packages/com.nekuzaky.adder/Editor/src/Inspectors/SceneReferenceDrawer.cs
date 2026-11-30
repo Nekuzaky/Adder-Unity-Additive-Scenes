@@ -5,10 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Shows a <see cref="SceneReference"/> as a scene asset field, with a button that adds the scene to the
-    /// build when it is missing and, in Play Mode, the scene's state.
-    /// </summary>
     [CustomPropertyDrawer(typeof(SceneReference))]
     internal sealed class SceneReferenceDrawer : PropertyDrawer
     {
@@ -29,7 +25,6 @@ namespace Nekuzaky.Adder.Editor
 
             var row = Ui.Box("ad-field-row");
             Glyphs.Style(row);
-            // In a list, Unity names an element after its first string, the GUID: the field shows the scene alone.
             var element = IsListElement(property);
             var field = new ObjectField(element ? null : property.displayName) { objectType = typeof(SceneAsset), allowSceneObjects = false };
             if (!element) field.AddToClassList(BaseField<Object>.alignedFieldUssClassName);
@@ -51,7 +46,6 @@ namespace Nekuzaky.Adder.Editor
 
             void Update()
             {
-                // The element may have been removed from its list since the drawer was built.
                 string current;
                 try
                 {

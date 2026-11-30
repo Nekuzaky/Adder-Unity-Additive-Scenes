@@ -9,12 +9,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Records the README screenshots from the real editor (not batch mode: windows must be drawn):
-    /// Unity.exe -projectPath P -executeMethod Nekuzaky.Adder.Dev.MediaCapture.Run, with ADDER_CAPTURE_DIR set.
-    /// It opens the demo, captures the Scene Sets and Audit tabs and the inspectors, enters Play Mode, captures
-    /// the Live and Streaming tabs, then quits.
-    /// </summary>
     [InitializeOnLoad]
     internal static class MediaCapture
     {

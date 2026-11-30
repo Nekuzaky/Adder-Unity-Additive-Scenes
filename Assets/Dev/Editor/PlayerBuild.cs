@@ -6,10 +6,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Builds the demo as a Windows player, for Tools/Smoke.ps1: SC_Boot first, then every other demo scene.
-    /// ADDER_BUILD_DIR is the output folder, ADDER_BUILD_RELEASE=1 makes a release build (development otherwise).
-    /// </summary>
     public static class PlayerBuild
     {
         #region Main API

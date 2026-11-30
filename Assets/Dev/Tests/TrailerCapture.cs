@@ -11,11 +11,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Films the demo for the trailer, at a fixed 30 frames per second: the game camera, a camera from above, the
-    /// UI layer (Loading Screen, fades) and Adder's state, frame by frame. Ignored unless ADDER_TRAILER_DIR is set;
-    /// Tools/make_trailer.py then edits the footage.
-    /// </summary>
     public sealed class TrailerCapture
     {
         #region Private and Protected
@@ -47,7 +42,6 @@ namespace Nekuzaky.Adder.Dev
             _state = new StringBuilder();
             Time.captureFramerate = 30;
 
-            // JSON numbers need a dot, whatever the machine's language.
             _culture = System.Globalization.CultureInfo.CurrentCulture;
             System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
 
@@ -66,7 +60,6 @@ namespace Nekuzaky.Adder.Dev
             var frame = 0;
             for (var i = 0; i < BootFrames + WalkFrames; i++) yield return Frame(frame++, game, top, ui, walker);
 
-            // A fade: the player is taken back to the start of the road while the first chunk loads behind the Loading Screen.
             var firstChunk = GameObject.Find("Zone 0").GetComponent<StreamingZone>().m_sceneSet;
             var fade = Keep(AdderTransition.Fade(fadeOut: 0.5f, fadeIn: 0.6f, color: new Color(0.05f, 0.06f, 0.08f)));
             fade.m_minimumDuration = 1.2f;
@@ -105,7 +98,6 @@ namespace Nekuzaky.Adder.Dev
 
         private IEnumerator Frame(int index, RenderTexture game, RenderTexture top, RenderTexture ui, DemoWalker walker)
         {
-            // The frame that just ended was rendered into the targets (WaitForEndOfFrame never resumes in batch mode).
             yield return null;
             Save(game, Path.Combine(_output, "game", $"{index:D4}.jpg"), png: false);
             Save(top, Path.Combine(_output, "top", $"{index:D4}.jpg"), png: false);

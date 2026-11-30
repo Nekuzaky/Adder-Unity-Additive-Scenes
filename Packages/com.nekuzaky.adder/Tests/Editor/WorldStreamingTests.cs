@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>Far proxies, the zone budget, Adder.IsReady, light probe merging and the debug overlay.</summary>
     public sealed class WorldStreamingTests : Fixture
     {
         #region Main API
@@ -41,14 +40,12 @@ namespace Nekuzaky.Adder.Tests
             Assert.IsFalse(zone.HoldsSet || zone.HoldsProxy);
             CollectionAssert.IsEmpty(Backend.m_loaded);
 
-            // 35 m from the box: inside the proxy distance (50 m), outside the unload distance (15 m).
             player.transform.position = new Vector3(40f, 0f, 0f);
             Frame();
             Assert.IsTrue(zone.HoldsProxy);
             Assert.IsFalse(zone.HoldsSet);
             CollectionAssert.AreEquivalent(new[] { "ChunkFar" }, Backend.m_loaded);
 
-            // Walk in: the proxy stays until the zone is in.
             player.transform.position = new Vector3(9f, 0f, 0f);
             StreamingSystem.Tick(budget: 64);
             Step();
@@ -60,7 +57,6 @@ namespace Nekuzaky.Adder.Tests
             CollectionAssert.AreEquivalent(new[] { "Chunk" }, Backend.m_loaded, "Once the zone is in, the proxy goes.");
             Assert.IsFalse(zone.HoldsProxy);
 
-            // Walk out: the zone stays until the proxy is in.
             player.transform.position = new Vector3(40f, 0f, 0f);
             StreamingSystem.Tick(budget: 64);
             Step();
@@ -71,7 +67,6 @@ namespace Nekuzaky.Adder.Tests
             Frame();
             CollectionAssert.AreEquivalent(new[] { "ChunkFar" }, Backend.m_loaded);
 
-            // Far away: nothing.
             player.transform.position = new Vector3(500f, 0f, 0f);
             Frame();
             CollectionAssert.IsEmpty(Backend.m_loaded);
@@ -82,16 +77,16 @@ namespace Nekuzaky.Adder.Tests
         public void Proxy_KeepsTheZonesHysteresisGap()
         {
             var zone = Zone("Chunk", Vector3.zero, proxy: "ChunkFar");
-            var player = Source(new Vector3(45f, 0f, 0f)); // 40 m: inside 50.
+            var player = Source(new Vector3(45f, 0f, 0f));
 
             Frame();
             Assert.IsTrue(zone.HoldsProxy);
 
-            player.transform.position = new Vector3(63f, 0f, 0f); // 58 m: past 50, inside 50 + (15 - 5).
+            player.transform.position = new Vector3(63f, 0f, 0f);
             Frame();
             Assert.IsTrue(zone.HoldsProxy);
 
-            player.transform.position = new Vector3(67f, 0f, 0f); // 62 m.
+            player.transform.position = new Vector3(67f, 0f, 0f);
             Frame();
             Assert.IsFalse(zone.HoldsProxy);
         }
@@ -240,7 +235,6 @@ namespace Nekuzaky.Adder.Tests
             Settle();
         }
 
-        /// <summary>The zone or its proxy is shown: walking in or out never leaves an empty spot.</summary>
         private void AssertCovered() => Assert.IsTrue(Backend.m_loaded.Contains("Chunk") || Backend.m_loaded.Contains("ChunkFar"));
 
         #endregion

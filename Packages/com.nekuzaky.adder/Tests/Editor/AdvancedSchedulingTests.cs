@@ -6,7 +6,6 @@ using Is = UnityEngine.TestTools.Constraints.Is;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>Includes, priorities, preloading, set events, awaiting and saves.</summary>
     public sealed class AdvancedSchedulingTests : Fixture
     {
         #region Main API

@@ -6,11 +6,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Editor streaming: in Edit Mode, opens the sets of Streaming Zones near the Scene view camera and closes them
-    /// when it flies away, like the editors of open-world engines. It only closes scenes it opened itself, and never
-    /// a scene with unsaved changes, the active scene or a scene that holds Streaming Zones.
-    /// </summary>
     [InitializeOnLoad]
     internal static class EditorStreaming
     {
@@ -26,7 +21,6 @@ namespace Nekuzaky.Adder.Editor
             }
         }
 
-        /// <summary>Scenes editor streaming opened and still has open.</summary>
         public static IReadOnlyCollection<string> Opened => _opened;
 
         #endregion
@@ -60,7 +54,6 @@ namespace Nekuzaky.Adder.Editor
 
         #region Main API
 
-        /// <summary>One pass: open what is near <paramref name="viewer"/>, close what editor streaming opened and is far.</summary>
         public static void Step(Vector3 viewer)
         {
             var zones = Object.FindObjectsByType<StreamingZone>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);

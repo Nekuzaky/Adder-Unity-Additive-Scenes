@@ -4,11 +4,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>
-    /// A random world: 200 zones sharing terrain scenes, half with far proxies, several players walking and
-    /// teleporting, loads finishing out of order, with and without a zone budget. Every frame checks that Adder
-    /// holds exactly what the zones hold, never loads a scene twice, keeps the budget and never leaves a hole.
-    /// </summary>
     public sealed class StressTests : Fixture
     {
         #region Private and Protected
@@ -62,7 +57,6 @@ namespace Nekuzaky.Adder.Tests
             }
             Assert.AreEqual(0, Backend.m_doubleLoads, "A scene was loaded while already loaded.");
 
-            // Players stop: once everything settles, exactly the held sets are in memory.
             for (var i = 0; i < 40; i++)
             {
                 StreamingSystem.Tick(budget: 16, deltaTime: 0f, maxZones: maxZones);
@@ -86,7 +80,6 @@ namespace Nekuzaky.Adder.Tests
                 Assert.IsFalse(!zone.IsInRange && zone.HoldsSet && zone.HoldsProxy, $"{zone.name} still holds both once settled.");
             }
 
-            // Everything goes: nothing stays in memory.
             StreamingSystem.Clear();
             Adder.UnloadAll(includePersistent: true);
             Settle();
@@ -150,7 +143,6 @@ namespace Nekuzaky.Adder.Tests
         private static Vector3 RandomPoint(System.Random random) =>
             new((float)random.NextDouble() * Columns * Spacing, 0f, (float)random.NextDouble() * Rows * Spacing);
 
-        /// <summary>Adder holds each set exactly as many times as the zones hold it.</summary>
         private void AssertHolds(List<StreamingZone> zones, HashSet<SceneSet> sets, int frame)
         {
             var holds = new Dictionary<SceneSet, int>();

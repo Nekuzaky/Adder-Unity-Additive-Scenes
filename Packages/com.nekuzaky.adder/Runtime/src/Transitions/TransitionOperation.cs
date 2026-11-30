@@ -23,13 +23,16 @@ namespace Nekuzaky.Adder
             Done,
         }
 
+        /// <summary>Where the transition is: fading out, changing the scenes, fading in, done.</summary>
         public Phase CurrentPhase { get; private set; } = Phase.Waiting;
 
+        /// <summary>True once the screen is uncovered again.</summary>
         public bool IsDone => CurrentPhase == Phase.Done;
 
         /// <summary>The scene request, null until the screen is covered.</summary>
         public AdderOperation Request { get; private set; }
 
+        /// <summary>The transition asset played.</summary>
         public AdderTransition Transition { get; }
 
         /// <summary>Progress of the scene request, from 0 to 1 (1 once it is done, while fading back in).</summary>
@@ -38,6 +41,7 @@ namespace Nekuzaky.Adder
         /// <summary>How covered the screen is, from 0 (game visible) to 1 (fade colour).</summary>
         public float Cover { get; private set; }
 
+        /// <summary>Raised once the transition is over. Subscribing to a finished transition calls the handler right away.</summary>
         public event Action<TransitionOperation> Completed
         {
             add
@@ -75,7 +79,6 @@ namespace Nekuzaky.Adder
 
         public Awaiter GetAwaiter() => new(this);
 
-        /// <summary>Advances the transition by <paramref name="deltaTime"/> unscaled seconds.</summary>
         internal void Tick(float deltaTime)
         {
             if (CurrentPhase == Phase.Waiting) Enter(Phase.FadingOut);

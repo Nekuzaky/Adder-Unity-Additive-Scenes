@@ -4,10 +4,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Live tab: in Play Mode, the scheduler's counters, the progress of the requests in flight, every scene
-    /// Adder tracks with its state and holders, and the recent loads, unloads and cleanups with their durations.
-    /// </summary>
     internal sealed class LiveView : IStudioView
     {
         #region Public
@@ -120,7 +116,6 @@ namespace Nekuzaky.Adder.Editor
             _lastCleanup.text = stats.Cleanups > 0 ? Ui.Milliseconds(stats.LastCleanupMilliseconds) : "-";
 
             var progress = Adder.IsBusy ? Adder.Progress : 1f;
-            // Idle shows an empty bar: a full one reads as "something just finished".
             _progressFill.style.width = Length.Percent(Adder.IsBusy ? progress * 100f : 0f);
             _progressValue.text = Adder.IsBusy ? $"{progress:P0}" : "Idle";
         }

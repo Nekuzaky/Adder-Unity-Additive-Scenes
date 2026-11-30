@@ -17,6 +17,7 @@ namespace Nekuzaky.Adder
     {
         #region Public
 
+        /// <inheritdoc />
         public int LoadedSceneCount => SceneManager.loadedSceneCount;
 
         /// <summary>Load scenes that are not Addressable from the build's scene list (on by default).</summary>
@@ -35,8 +36,10 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <inheritdoc />
         public bool IsLoaded(string key) => _handles.TryGetValue(key, out var handle) ? IsLoaded(handle) : _fallback.IsLoaded(key);
 
+        /// <inheritdoc />
         public ISceneHandle Load(string key)
         {
             if (!IsAddressable(key)) return m_fallbackToBuildScenes ? _fallback.Load(key) : null;
@@ -45,6 +48,7 @@ namespace Nekuzaky.Adder
             return new Handle(handle, preload: false);
         }
 
+        /// <inheritdoc />
         public IPreloadHandle Preload(string key)
         {
             if (!IsAddressable(key)) return m_fallbackToBuildScenes ? _fallback.Preload(key) : null;
@@ -53,6 +57,7 @@ namespace Nekuzaky.Adder
             return new Handle(handle, preload: true);
         }
 
+        /// <inheritdoc />
         public ISceneHandle Unload(string key)
         {
             if (!_handles.TryGetValue(key, out var handle)) return _fallback.Unload(key);
@@ -60,12 +65,14 @@ namespace Nekuzaky.Adder
             return handle.IsValid() ? new UnloadHandle(Addressables.UnloadSceneAsync(handle)) : null;
         }
 
+        /// <inheritdoc />
         public bool SetActive(string key)
         {
             if (!_handles.TryGetValue(key, out var handle)) return _fallback.SetActive(key);
             return IsLoaded(handle) && SceneManager.SetActiveScene(handle.Result.Scene);
         }
 
+        /// <inheritdoc />
         public ISceneHandle UnloadUnusedAssets() => _fallback.UnloadUnusedAssets();
 
         #endregion
@@ -112,7 +119,6 @@ namespace Nekuzaky.Adder
 
             public bool IsReady => _preload && _activation == null && _handle.IsDone && _handle.Status == AsyncOperationStatus.Succeeded;
 
-            /// <summary>Activates as soon as the scene is in memory (now if it already is).</summary>
             public void Activate()
             {
                 _activate = true;

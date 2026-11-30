@@ -12,6 +12,9 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 | Script | What it does |
 |---|---|
 | `Tools/Test.ps1` | Runs the EditMode and PlayMode tests (package and demo smoke test) in a throwaway project under `Temp/`, so it works while the repository is open in the editor. `-Capture` saves the README screenshot. |
+| `Tools/make_api_docs.py` | Writes `Documentation~/api.md` from the public types and their `///` summaries. Run it after changing the public API. |
+| `Tools/make_gifs.py` | Makes `docs/media/streaming.gif` and `studio-live.gif` from the frames of **Tools > Adder > Dev > Record Media** (Play Mode with `SC_Boot`). |
+| `Tools/make_social_preview.py` | Renders `docs/media/social-preview.png` (GitHub's social preview) and `docs/media/banner.png` (the README header). |
 | `Tools/Smoke.ps1` | Builds the demo as a Windows player and runs it 40 s without a window, checking Adder against SceneManager every frame; fails on any error. `-Release` for a release build (the debug overlay must be gone). |
 | `Tools/Capture-Media.ps1` | Records the screenshots of Adder Studio and the inspectors from the real editor into `docs/images` (about a minute, do not touch the windows). |
 | `Tools/make_trailer.py` | Edits the trailer from footage the `TrailerCapture` test films (`$env:ADDER_TRAILER_DIR = <folder>; ./Tools/Test.ps1 -Platform PlayMode -Filter TrailerCapture`, then `python Tools/make_trailer.py <folder>`). Needs `pip install pillow numpy imageio-ffmpeg resvg-py`. |
@@ -37,6 +40,9 @@ it, copy `Assets/Demo` into `Packages/com.nekuzaky.adder/Samples~/Demo` with the
 - Zero compiler warnings.
 - Every `MonoBehaviour` and `ScriptableObject` lives in a file named after it.
 - English everywhere in the package.
+- No comments in the code. The public API of the runtime carries a short `/// <summary>` (it feeds IntelliSense and
+  the [API reference](Packages/com.nekuzaky.adder/Documentation~/api.md)); serialized fields explain themselves with
+  `[Tooltip]`. Everything else is named clearly enough to read without comments.
 
 ## Tests
 

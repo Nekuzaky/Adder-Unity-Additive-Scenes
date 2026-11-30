@@ -4,7 +4,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>Scene Set Loader: the set's live state in Play Mode and fixes for a loader that cannot work.</summary>
     [CustomEditor(typeof(SceneSetLoader))]
     [CanEditMultipleObjects]
     internal sealed class SceneSetLoaderEditor : UnityEditor.Editor
@@ -65,7 +64,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Streaming Source: how many zones it keeps loaded in Play Mode.</summary>
     [CustomEditor(typeof(StreamingSource))]
     [CanEditMultipleObjects]
     internal sealed class StreamingSourceEditor : UnityEditor.Editor
@@ -95,7 +93,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Loading Progress: what to connect, and the live progress in Play Mode.</summary>
     [CustomEditor(typeof(LoadingProgress))]
     [CanEditMultipleObjects]
     internal sealed class LoadingProgressEditor : UnityEditor.Editor
@@ -123,7 +120,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Loading Screen: the live state in Play Mode, and a warning without a panel to draw on.</summary>
     [CustomEditor(typeof(LoadingScreen))]
     internal sealed class LoadingScreenEditor : UnityEditor.Editor
     {
@@ -151,7 +147,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Debug Overlay: visible or not, and the panel it draws on.</summary>
     [CustomEditor(typeof(AdderDebugOverlay))]
     internal sealed class AdderDebugOverlayEditor : UnityEditor.Editor
     {
@@ -179,7 +174,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Scene Events: which sets contain this scene.</summary>
     [CustomEditor(typeof(SceneEvents))]
     internal sealed class SceneEventsEditor : UnityEditor.Editor
     {
@@ -205,7 +199,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Scene Object Id: the id, with a copy button and a warning about changing it.</summary>
     [CustomEditor(typeof(SceneObjectId))]
     internal sealed class SceneObjectIdEditor : UnityEditor.Editor
     {
@@ -231,7 +224,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Transition asset: what it does, in words.</summary>
     [CustomEditor(typeof(AdderTransition))]
     internal sealed class AdderTransitionEditor : UnityEditor.Editor
     {

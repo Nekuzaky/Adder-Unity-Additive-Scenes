@@ -6,11 +6,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Watches the demo in a built player started with <c>-adderSmoke</c>: every frame, what Adder reports must
-    /// match what SceneManager has loaded, the zones must hold what they say, and nothing may log an error. After
-    /// <see cref="Duration"/> seconds it logs a verdict and quits with 0 (pass) or 1 (fail). Does nothing otherwise.
-    /// </summary>
     internal sealed class PlayerSmoke : MonoBehaviour
     {
         #region Private and Protected
@@ -27,6 +22,7 @@ namespace Nekuzaky.Adder.Dev
         private ProfilerRecorder _streaming;
         private readonly List<long> _tickTimes = new(1 << 16);
         private readonly List<long> _streamingTimes = new(1 << 16);
+        private readonly List<long> _frameTimes = new(1 << 16);
 
         #endregion
 
@@ -37,7 +33,6 @@ namespace Nekuzaky.Adder.Dev
         private static void Begin()
         {
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-adderSmoke") < 0) return;
-            // A game's pace, so the costs are measured over the frames a player would see.
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = 60;
             var host = new GameObject("[Adder Smoke]");
@@ -48,7 +43,6 @@ namespace Nekuzaky.Adder.Dev
         private void OnEnable()
         {
             Application.logMessageReceived += OnLog;
-            // Adder's own Profiler markers: recorded in development builds, where the Profiler exists.
             _tick = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Tick");
             _streaming = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Streaming");
         }
@@ -62,7 +56,8 @@ namespace Nekuzaky.Adder.Dev
 
         private IEnumerator Start()
         {
-            Debug.Log($"[Smoke] Started: {Application.unityVersion}, {SystemInfo.graphicsDeviceType}, development build {Debug.isDebugBuild}.");
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-adderNoCleanup") >= 0) Adder.Settings.m_unloadUnusedAssets = false;
+            Debug.Log($"[Smoke] Started: {Application.unityVersion}, {SystemInfo.graphicsDeviceType}, development build {Debug.isDebugBuild}, asset cleanup {Adder.Settings.m_unloadUnusedAssets}.");
             var nextReport = 0f;
             for (var time = 0f; time < Duration; time += Time.unscaledDeltaTime)
             {
@@ -81,8 +76,9 @@ namespace Nekuzaky.Adder.Dev
             if (Debug.isDebugBuild && overlay == null) _failures.Add("The debug overlay is missing from a development build.");
             if (!Debug.isDebugBuild && overlay != null) _failures.Add("The debug overlay is still there in a release build.");
 
-            ReportCost("Adder.Tick", _tickTimes);
-            ReportCost("Adder.Streaming", _streamingTimes);
+            ReportCost("Frame time", _frameTimes, slowNanoseconds: 25_000_000);
+            ReportCost("Adder.Tick", _tickTimes, slowNanoseconds: 500_000);
+            ReportCost("Adder.Streaming", _streamingTimes, slowNanoseconds: 500_000);
             var verdict = _failures.Count == 0 ? "PASS" : "FAIL";
             Debug.Log($"[Smoke] {verdict}: {_frames} frames, {_chunks.Count} chunks and {_proxies.Count} proxies loaded, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads, {_failures.Count} failure(s).");
             foreach (var failure in _failures) Debug.Log("[Smoke] " + failure);
@@ -97,6 +93,7 @@ namespace Nekuzaky.Adder.Dev
         private void Check()
         {
             _frames++;
+            if (_frames > 60 && _frameTimes.Count < _frameTimes.Capacity) _frameTimes.Add((long)(Time.unscaledDeltaTime * 1e9));
             if (_tick.Valid && _tickTimes.Count < _tickTimes.Capacity) _tickTimes.Add(_tick.LastValue);
             if (_streaming.Valid && _streamingTimes.Count < _streamingTimes.Capacity) _streamingTimes.Add(_streaming.LastValue);
             Adder.GetScenes(_scenes);
@@ -122,20 +119,19 @@ namespace Nekuzaky.Adder.Dev
             Debug.Log($"[Smoke] {time:0}s: {loaded} scenes loaded, busy {Adder.IsBusy}, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads.");
         }
 
-        private static void ReportCost(string marker, List<long> nanoseconds)
+        private static void ReportCost(string marker, List<long> nanoseconds, long slowNanoseconds)
         {
             if (nanoseconds.Count == 0)
             {
                 Debug.Log($"[Smoke] {marker}: not recorded (release builds have no Profiler).");
                 return;
             }
-            // Frames over 0.5 ms, before sorting: when they happen tells what they are.
             var slow = new List<string>();
             for (var i = 0; i < nanoseconds.Count && slow.Count < 8; i++)
             {
-                if (nanoseconds[i] > 500_000) slow.Add($"frame {i} ({nanoseconds[i] / 1000.0:0} µs)");
+                if (nanoseconds[i] > slowNanoseconds) slow.Add($"frame {i} ({nanoseconds[i] / 1000.0:0} µs)");
             }
-            if (slow.Count > 0) Debug.Log($"[Smoke] {marker} over 0.5 ms: {string.Join(", ", slow)}.");
+            if (slow.Count > 0) Debug.Log($"[Smoke] {marker} over {slowNanoseconds / 1_000_000.0:0.#} ms: {string.Join(", ", slow)}.");
             nanoseconds.Sort();
             var sum = 0L;
             foreach (var value in nanoseconds) sum += value;

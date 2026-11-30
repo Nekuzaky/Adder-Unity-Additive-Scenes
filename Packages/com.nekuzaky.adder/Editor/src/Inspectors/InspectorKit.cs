@@ -6,15 +6,10 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The pieces every Adder inspector shares: a card with the component's icon and what it does, the default
-    /// fields, a live status line in Play Mode and problems with their fixes.
-    /// </summary>
     internal static class InspectorKit
     {
         #region Main API
 
-        /// <summary>Root of an inspector: stylesheet, card, then the serialized fields.</summary>
         public static VisualElement Begin(UnityEditor.Editor editor, string icon, string title, string description, string docs)
         {
             var root = Ui.Box("ad-inspector");
@@ -39,7 +34,6 @@ namespace Nekuzaky.Adder.Editor
             return card;
         }
 
-        /// <summary>A status line refreshed several times a second, with a glyph and a tone (idle, busy or live).</summary>
         public static VisualElement Status(Func<(string glyph, string text, string tone)> read)
         {
             var status = Ui.Box("ad-status");
@@ -64,7 +58,6 @@ namespace Nekuzaky.Adder.Editor
             return status;
         }
 
-        /// <summary>Problems rebuilt only when <paramref name="key"/> changes, so their buttons stay clickable.</summary>
         public static VisualElement Problems(Func<string> key, Action<VisualElement> build)
         {
             var container = new VisualElement();

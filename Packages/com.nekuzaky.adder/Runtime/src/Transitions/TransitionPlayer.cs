@@ -5,10 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>
-    /// Plays transitions one after the other and draws their fade on a full-screen UI Toolkit element, above the
-    /// Loading Screen. Ticked by Adder's runner in unscaled time.
-    /// </summary>
     internal static class TransitionPlayer
     {
         #region Public
@@ -54,7 +50,6 @@ namespace Nekuzaky.Adder
             return operation;
         }
 
-        /// <summary>Advances the current transition. <paramref name="host"/> carries the fader in Play Mode (null in tests).</summary>
         public static void Tick(float deltaTime, GameObject host)
         {
             if (_queue.Count == 0)

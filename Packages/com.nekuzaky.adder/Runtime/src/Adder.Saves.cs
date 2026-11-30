@@ -21,8 +21,10 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <summary>The state as JSON, for a save file.</summary>
         public string ToJson() => JsonUtility.ToJson(this);
 
+        /// <summary>Reads a state written by <see cref="ToJson"/>.</summary>
         public static AdderState FromJson(string json) => string.IsNullOrEmpty(json) ? new AdderState() : JsonUtility.FromJson<AdderState>(json);
 
         #endregion

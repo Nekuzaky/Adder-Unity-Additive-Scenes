@@ -15,10 +15,6 @@ namespace Nekuzaky.Adder.Editor
         void ProjectChanged();
     }
 
-    /// <summary>
-    /// Adder Studio: every Scene Set of the project, what is loaded right now, the streaming zones and an audit,
-    /// in one window. Tools > Adder > Adder Studio (Ctrl+Alt+S).
-    /// </summary>
     internal sealed class StudioWindow : EditorWindow
     {
         #region Public
@@ -108,7 +104,6 @@ namespace Nekuzaky.Adder.Editor
             return window;
         }
 
-        /// <summary>Opens the Sets tab on a set.</summary>
         public static void Open(SceneSet set)
         {
             var window = Open();
@@ -146,7 +141,6 @@ namespace Nekuzaky.Adder.Editor
             var header = Ui.Box("ad-header");
             header.Add(Glyphs.Icon(Glyphs.Logo, "ad-icon--title"));
             header.Add(Ui.Styled("Adder", "ad-title"));
-            // Narrow windows keep the tabs' icons and drop their names and the less used buttons.
             header.RegisterCallback<GeometryChangedEvent>(change =>
             {
                 header.EnableInClassList("ad-header--compact", change.newRect.width < 760f);

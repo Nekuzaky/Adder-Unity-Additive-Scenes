@@ -5,10 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Streaming tab: every Streaming Zone with its set, whether it is in range and how far the closest source
-    /// is, and the sources. In Edit Mode it lists the zones of the open scenes.
-    /// </summary>
     internal sealed class StreamingView : IStudioView
     {
         #region Public
@@ -74,7 +70,7 @@ namespace Nekuzaky.Adder.Editor
 
             var inRange = 0;
             foreach (var zone in zones) inRange += zone != null && zone.IsInRange ? 1 : 0;
-            var budget = Mathf.Max(1, Adder.Settings.m_zonesPerFrame);
+            var budget = Mathf.Max(1, (Adder.SettingsIfRunning ?? AdderProjectSettings.Instance?.m_scheduling)?.m_zonesPerFrame ?? 16);
             _zones.text = zones.Count.ToString();
             _inRange.text = Application.isPlaying ? inRange.ToString() : "-";
             _sources.text = Application.isPlaying ? StreamingSystem.SourceCount.ToString() : "-";
@@ -95,7 +91,6 @@ namespace Nekuzaky.Adder.Editor
         {
             if (Application.isPlaying)
             {
-                // Zones register in loading order: sorted by name, rows stay in place.
                 _playZones.Clear();
                 _playZones.AddRange(StreamingSystem.Zones);
                 _playZones.Sort((a, b) => a == null || b == null ? 0 : string.CompareOrdinal(a.name, b.name));

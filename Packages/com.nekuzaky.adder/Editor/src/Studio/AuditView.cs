@@ -6,17 +6,12 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Audit tab: everything that would break a player build or waste memory, in plain words, with one-click
-    /// fixes. Broken sets, scenes missing from the build, zones without a set, and what sets share.
-    /// </summary>
     internal sealed class AuditView : IStudioView
     {
         #region Public
 
         public VisualElement Root { get; }
 
-        /// <summary>Problems found by the last scan (notes not counted).</summary>
         public int ProblemCount { get; private set; }
 
         #endregion
@@ -54,7 +49,6 @@ namespace Nekuzaky.Adder.Editor
             Scan();
         }
 
-        /// <summary>Zones change with the open scenes: scan again when Play Mode starts or ends.</summary>
         public void Refresh()
         {
             if (_scannedInPlayMode != Application.isPlaying) Scan();

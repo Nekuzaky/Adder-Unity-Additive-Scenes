@@ -7,7 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.PlayTests
 {
-    /// <summary>Far proxies and the debug overlay in Play Mode, with real scenes loaded by SceneManager.</summary>
     [PrebuildSetup(typeof(RealSceneSetup))]
     [PostBuildCleanup(typeof(RealSceneSetup))]
     public sealed class WorldRealSceneTests
@@ -126,7 +125,6 @@ namespace Nekuzaky.Adder.PlayTests
 
         private static bool IsLoaded(string path) => SceneManager.GetSceneByPath(path).isLoaded;
 
-        /// <summary>Waits for <paramref name="done"/>, checking every frame that the zone or its proxy is shown.</summary>
         private static IEnumerator WatchCovered(System.Func<bool> done)
         {
             for (var frame = 0; frame < 600 && !done(); frame++)

@@ -7,18 +7,12 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Before every player build: refreshes the scene paths stored in Scene Sets (scenes may have been moved)
-    /// and warns about scenes a set uses that the build does not include. The scenes of the build are the ones it
-    /// was given (a build script, a Build Profile), not only the Build Settings list.
-    /// </summary>
     internal sealed class AdderBuildCheck : IPreprocessBuildWithReport
     {
         #region Public
 
         public int callbackOrder => 0;
 
-        /// <summary>The scenes of the build being made, captured by <see cref="AdderBuildScenes"/>; null if unknown.</summary>
         internal static string[] CapturedScenes { get; set; }
 
         #endregion
@@ -42,7 +36,6 @@ namespace Nekuzaky.Adder.Editor
             }
         }
 
-        /// <summary>The scenes the build includes: those it was given, or the enabled scenes of the Build Settings.</summary>
         internal static HashSet<string> BuildScenes()
         {
             var scenes = CapturedScenes ?? EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
@@ -52,7 +45,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Captures the scene list of the build about to start, for <see cref="AdderBuildCheck"/>.</summary>
     internal sealed class AdderBuildScenes : BuildPlayerProcessor
     {
         #region Public

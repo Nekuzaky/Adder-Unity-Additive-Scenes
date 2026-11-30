@@ -3,10 +3,6 @@ using System.Collections.Generic;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>
-    /// A scene backend that only records what it is asked. Loads and unloads finish when the test says so,
-    /// so every test controls time exactly.
-    /// </summary>
     internal sealed class FakeBackend : IPreloadSceneBackend
     {
         #region Public
@@ -19,10 +15,8 @@ namespace Nekuzaky.Adder.Tests
         public int m_cleanups;
         public int m_peakLoaded;
 
-        /// <summary>Loads asked for a scene already loaded: Adder should never do it.</summary>
         public int m_doubleLoads;
 
-        /// <summary>Scenes loaded by something other than Adder (the boot scene).</summary>
         public int m_external = 1;
 
         public int LoadedSceneCount => m_loaded.Count + m_external;
@@ -79,7 +73,6 @@ namespace Nekuzaky.Adder.Tests
             return Start(() => { });
         }
 
-        /// <summary>Finishes every load and unload in flight. Preloads stop when ready, until activated.</summary>
         public void CompleteAll()
         {
             var pending = m_pending.ToArray();
@@ -91,7 +84,6 @@ namespace Nekuzaky.Adder.Tests
             }
         }
 
-        /// <summary>Finishes each handle in flight with the given chance, in a random order: async loads finish out of order.</summary>
         public void CompleteSome(Random random, double chance)
         {
             var pending = m_pending.ToArray();
@@ -103,7 +95,6 @@ namespace Nekuzaky.Adder.Tests
             }
         }
 
-        /// <summary>Handles still running: preloads waiting for activation are not counted.</summary>
         public int Running => m_pending.FindAll(handle => !handle.IsReady || handle.Activated).Count;
 
         #endregion
@@ -154,7 +145,6 @@ namespace Nekuzaky.Adder.Tests
 
         public void Activate() => Activated = true;
 
-        /// <summary>Finishes the operation, or for a preload not activated yet, brings it to ready.</summary>
         public void Complete()
         {
             if (IsDone) return;

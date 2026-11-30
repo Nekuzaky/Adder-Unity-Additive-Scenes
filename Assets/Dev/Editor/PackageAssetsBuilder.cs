@@ -4,10 +4,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Creates the assets the package ships that are easier to make with the editor than by hand: the panel the
-    /// Loading Screen draws on. Batch mode: -executeMethod Nekuzaky.Adder.Dev.PackageAssetsBuilder.Build
-    /// </summary>
     public static class PackageAssetsBuilder
     {
         #region Private and Protected

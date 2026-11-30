@@ -6,11 +6,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Builds the demo: a persistent Core set, five streamed chunks along a road, and a Boot scene where a
-    /// walker streams them in and out. Run it from Tools > Adder > Dev > Build Demo, or in batch mode with
-    /// -executeMethod Nekuzaky.Adder.Dev.DemoBuilder.Build.
-    /// </summary>
     public static class DemoBuilder
     {
         #region Private and Protected
@@ -118,7 +113,6 @@ namespace Nekuzaky.Adder.Dev
             }
         }
 
-        /// <summary>The proxy of a chunk: its ground and one flat block per side of the street, seen from afar.</summary>
         private static void BuildFarChunk(int index)
         {
             var origin = new Vector3(index * ChunkLength, 0f, 0f);

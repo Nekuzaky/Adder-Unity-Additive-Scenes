@@ -159,6 +159,20 @@ namespace Nekuzaky.Adder.Tests
         }
 
         [Test]
+        public void OneSetPerScene_MakesASetForEachScene()
+        {
+            var first = CreateScene("SC_First");
+            var second = CreateScene("SC_Second");
+
+            var sets = WorkflowMenus.CreateSetPerScene(new[] { second, first });
+
+            Assert.AreEqual(2, sets.Count);
+            Assert.AreEqual(Folder + "/SO_First.asset", AssetDatabase.GetAssetPath(sets[0]));
+            Assert.AreEqual(first, sets[0].m_scenes[0].Path);
+            Assert.AreEqual(second, sets[1].m_scenes[0].Path);
+        }
+
+        [Test]
         public void BuildCheck_UsesTheScenesTheBuildWasGiven()
         {
             var path = CreateScene("Scripted");
@@ -193,7 +207,6 @@ namespace Nekuzaky.Adder.Tests
             return path;
         }
 
-        /// <summary>Writes a scene file with one root object, without touching the scenes open in the editor.</summary>
         internal static void WriteScene(string path, string rootName)
         {
             var lines = new[]

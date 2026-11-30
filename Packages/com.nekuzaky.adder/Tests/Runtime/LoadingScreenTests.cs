@@ -6,7 +6,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.PlayTests
 {
-    /// <summary>The Loading Screen shows for a tracked request, draws its bar, and hides once the request is done.</summary>
     [PrebuildSetup(typeof(RealSceneSetup))]
     [PostBuildCleanup(typeof(RealSceneSetup))]
     public sealed class LoadingScreenTests

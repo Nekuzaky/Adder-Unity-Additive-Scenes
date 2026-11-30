@@ -9,10 +9,6 @@ using UnityEngine.TestTools;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Plays the demo end to end: the walker crosses the road and every chunk must stream in and out, never
-    /// more than three at once. Set ADDER_CAPTURE to a file path to save a screenshot on the way.
-    /// </summary>
     public sealed class DemoSmokeTest
     {
         #region Private and Protected
@@ -29,7 +25,6 @@ namespace Nekuzaky.Adder.Dev
         public IEnumerator Demo_StreamsEveryChunkInAndOut()
         {
 #if UNITY_EDITOR
-            // Additive: the test runner's own scene stays, so the tests after this one start from a clean state.
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(Boot, new LoadSceneParameters(LoadSceneMode.Additive));
 #else
             Assert.Ignore("Editor only.");
@@ -40,7 +35,6 @@ namespace Nekuzaky.Adder.Dev
             var scenes = new List<(string path, SceneState state, int references)>();
             var peak = 0;
 
-            // Five times the demo's speed to cross the road quickly: shorten the prediction and the minimum time to match.
             var walker = Object.FindAnyObjectByType<DemoWalker>();
             walker.m_speed = 60f;
             walker.GetComponent<StreamingSource>().m_lookahead = 0.2f;
@@ -75,10 +69,6 @@ namespace Nekuzaky.Adder.Dev
 
         #region Tools and Utilities
 
-        /// <summary>
-        /// Records full chunks seen loaded, those seen loaded before that are gone, and the proxies seen loaded.
-        /// Returns the full chunks in memory.
-        /// </summary>
         private static int Observe(List<(string path, SceneState state, int references)> scenes, HashSet<string> loaded, HashSet<string> unloaded, HashSet<string> proxies)
         {
             Adder.GetScenes(scenes);

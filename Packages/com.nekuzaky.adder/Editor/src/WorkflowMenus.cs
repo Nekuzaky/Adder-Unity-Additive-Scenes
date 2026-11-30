@@ -8,10 +8,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// One-click workflows: a Scene Set from the scenes selected in the Project window, and Streaming Zones sized to
-    /// the content of selected Scene Sets.
-    /// </summary>
     internal static class WorkflowMenus
     {
         #region Main API
@@ -35,6 +31,33 @@ namespace Nekuzaky.Adder.Editor
         [MenuItem("Assets/Create/Adder/Scene Set From Selected Scenes", validate = true)]
         public static bool CanCreateSetFromSelection() => Selection.objects.OfType<SceneAsset>().Any();
 
+        [MenuItem("Assets/Create/Adder/One Scene Set Per Selected Scene", priority = 200)]
+        public static void CreateSetPerSceneFromSelection()
+        {
+            var created = CreateSetPerScene(Selection.objects.OfType<SceneAsset>().Select(AssetDatabase.GetAssetPath));
+            if (created.Count == 0) return;
+            Selection.objects = created.Cast<Object>().ToArray();
+            EditorGUIUtility.PingObject(created[0]);
+        }
+
+        [MenuItem("Assets/Create/Adder/One Scene Set Per Selected Scene", validate = true)]
+        public static bool CanCreateSetPerSceneFromSelection() => Selection.objects.OfType<SceneAsset>().Any();
+
+        public static List<SceneSet> CreateSetPerScene(IEnumerable<string> scenePaths)
+        {
+            var created = new List<SceneSet>();
+            foreach (var scene in scenePaths.OrderBy(path => path, System.StringComparer.Ordinal))
+            {
+                var folder = Path.GetDirectoryName(scene)!.Replace('\\', '/');
+                var set = ScriptableObject.CreateInstance<SceneSet>();
+                set.m_scenes = new[] { new SceneReference(scene, AssetDatabase.AssetPathToGUID(scene)) };
+                var name = Path.GetFileNameWithoutExtension(scene).Replace("SC_", string.Empty);
+                AssetDatabase.CreateAsset(set, AssetDatabase.GenerateUniqueAssetPath($"{folder}/SO_{name}.asset"));
+                created.Add(set);
+            }
+            return created;
+        }
+
         [MenuItem("Tools/Adder/Create Streaming Zones For Selected Sets", priority = 22)]
         public static void CreateZonesForSelection()
         {
@@ -48,10 +71,6 @@ namespace Nekuzaky.Adder.Editor
             Selection.objects = created.Select(zone => (Object)zone.gameObject).ToArray();
         }
 
-        /// <summary>
-        /// Adds a Streaming Zone per set to <paramref name="target"/>, its box fitted to the renderers and colliders of the
-        /// set's scenes (opened for a moment if needed). Distances scale with the size of the box.
-        /// </summary>
         public static List<StreamingZone> CreateZones(IEnumerable<SceneSet> sets, Scene target)
         {
             var created = new List<StreamingZone>();

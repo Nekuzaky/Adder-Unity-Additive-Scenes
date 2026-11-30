@@ -14,7 +14,9 @@ namespace Nekuzaky.Adder
     {
         #region Public
 
+        /// <summary>The name the settings asset is loaded by, from a Resources folder.</summary>
         public const string ResourceName = "AdderProjectSettings";
+        /// <summary>Where the editor creates the settings asset.</summary>
         public const string DefaultAssetPath = "Assets/Settings/Resources/AdderProjectSettings.asset";
 
         [Header("Scheduling")]
@@ -73,7 +75,6 @@ namespace Nekuzaky.Adder
             _searched = false;
         }
 
-        /// <summary>After the first scene: it is already loaded, so a boot set that lists it adopts it instead of loading it twice.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Boot()
         {
@@ -94,7 +95,6 @@ namespace Nekuzaky.Adder
             return settings != null && settings.m_scheduling != null ? JsonUtility.FromJson<AdderSettings>(JsonUtility.ToJson(settings.m_scheduling)) : new AdderSettings();
         }
 
-        /// <summary>Lets the editor swap the instance after creating or reimporting the asset.</summary>
         internal static void SetInstance(AdderProjectSettings settings)
         {
             _instance = settings;

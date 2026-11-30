@@ -3,10 +3,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Scene Set inspector: the scenes, the active scene as a menu, checks in plain words with their fixes, the
-    /// scenes shared with other sets, and buttons to open the set or load it in Play Mode.
-    /// </summary>
     [CustomEditor(typeof(SceneSet))]
     internal sealed class SceneSetEditor : UnityEditor.Editor
     {

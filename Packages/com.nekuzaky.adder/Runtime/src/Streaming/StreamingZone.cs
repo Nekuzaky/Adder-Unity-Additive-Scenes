@@ -44,7 +44,9 @@ namespace Nekuzaky.Adder
         [Min(0f)] public float m_proxyDistance = 150f;
 
         [Space(10), Header("Events")]
+        [Tooltip("Raised once the zone's set is loaded.")]
         public UnityEvent m_onLoaded = new();
+        [Tooltip("Raised when the zone gives its set back.")]
         public UnityEvent m_onUnloaded = new();
 
         /// <summary>Draw every zone's gizmos, not only the selected ones (the Adder overlay of the Scene view).</summary>
@@ -81,7 +83,6 @@ namespace Nekuzaky.Adder
         private bool _proxyNear;
         private bool _inRange;
 
-        /// <summary>Squared distance to the closest source at the last check, for the zone budget.</summary>
         internal float LastSqrDistance { get; private set; } = float.MaxValue;
 
         #endregion
@@ -137,7 +138,6 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
-        /// <summary>Applies the hysteresis rule for the closest source, at a squared distance from the box.</summary>
         internal void Evaluate(float sqrDistance, int maxZones = 0)
         {
             LastSqrDistance = sqrDistance;
@@ -151,7 +151,6 @@ namespace Nekuzaky.Adder
             if (!inRange && IsInRange && AdderStats.Now - _inRangeSince < m_minimumLoadedTime) inRange = true;
             if (inRange && !IsInRange && !StreamingSystem.Admit(this, sqrDistance, maxZones)) inRange = false;
 
-            // The zone the player stands in loads before the ones around it.
             _priority = sqrDistance <= 0f ? LoadPriority.High : m_sceneSet.m_priority;
             if (inRange && !IsInRange) _inRangeSince = AdderStats.Now;
             IsInRange = inRange;
@@ -161,7 +160,6 @@ namespace Nekuzaky.Adder
             Reconcile();
         }
 
-        /// <summary>Gives the set up at once, for the zone budget: a closer zone needs the room.</summary>
         internal void Evict()
         {
             IsInRange = false;
@@ -173,10 +171,6 @@ namespace Nekuzaky.Adder
 
         #region Tools and Utilities
 
-        /// <summary>
-        /// Moves the loads the zone holds towards what it wants. The set is released only once the proxy that
-        /// replaces it is in, and the proxy only once the set is in: no frame shows neither.
-        /// </summary>
         private void Reconcile()
         {
             var wantsProxy = _proxyNear && !IsInRange;
@@ -204,7 +198,6 @@ namespace Nekuzaky.Adder
         {
             if (!HoldsSet) return;
             HoldsSet = false;
-            // Adder.UnloadAll may already have released it.
             if (m_sceneSet != null && Adder.IsLoaded(m_sceneSet)) Adder.Unload(m_sceneSet);
             m_onUnloaded.Invoke();
         }
@@ -234,7 +227,6 @@ namespace Nekuzaky.Adder
             var center = matrix.MultiplyPoint3x4(m_center);
             var half = m_size * 0.5f;
 
-            // Extents of a rotated, scaled box: sum of the absolute axis contributions.
             var extents = new Vector3(
                 Mathf.Abs(matrix.m00) * half.x + Mathf.Abs(matrix.m01) * half.y + Mathf.Abs(matrix.m02) * half.z,
                 Mathf.Abs(matrix.m10) * half.x + Mathf.Abs(matrix.m11) * half.y + Mathf.Abs(matrix.m12) * half.z,

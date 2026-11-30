@@ -25,16 +25,16 @@ namespace Nekuzaky.Adder.Tests
             Frame();
             Assert.IsFalse(zone.IsInRange);
 
-            player.transform.position = new Vector3(9f, 0f, 0f); // 4 m from the box.
+            player.transform.position = new Vector3(9f, 0f, 0f);
             Frame();
             Assert.IsTrue(zone.IsInRange);
             CollectionAssert.Contains(Backend.m_loaded, "Chunk");
 
-            player.transform.position = new Vector3(15f, 0f, 0f); // 10 m: between the two distances.
+            player.transform.position = new Vector3(15f, 0f, 0f);
             Frame();
             Assert.IsTrue(zone.IsInRange, "The zone keeps its set between the load and the unload distance.");
 
-            player.transform.position = new Vector3(25f, 0f, 0f); // 20 m.
+            player.transform.position = new Vector3(25f, 0f, 0f);
             Frame();
             Assert.IsFalse(zone.IsInRange);
             CollectionAssert.DoesNotContain(Backend.m_loaded, "Chunk");

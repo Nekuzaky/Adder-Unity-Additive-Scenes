@@ -38,7 +38,6 @@ namespace Nekuzaky.Adder
             EnsureId();
             if (SceneObjects.Register(this)) return;
 
-            // Same id as an object already registered: a copy (duplicated in the editor). Give the copy its own id.
             if (!Application.isPlaying)
             {
                 _id = NewId();
@@ -68,7 +67,6 @@ namespace Nekuzaky.Adder
 
         internal static string NewId() => Guid.NewGuid().ToString("N");
 
-        /// <summary>Set by the editor assembly to mark a scene dirty when an id changes.</summary>
         internal static Action<SceneObjectId> DirtyMarker;
 
         #endregion

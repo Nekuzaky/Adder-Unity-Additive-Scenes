@@ -5,8 +5,10 @@ namespace Nekuzaky.Adder
     /// </summary>
     public interface ISceneHandle
     {
+        /// <summary>True once the load or unload is over.</summary>
         bool IsDone { get; }
 
+        /// <summary>From 0 to 1.</summary>
         float Progress { get; }
     }
 
@@ -29,6 +31,7 @@ namespace Nekuzaky.Adder
         /// <summary>Scenes loaded right now, all sources included. Adder never unloads the last one.</summary>
         int LoadedSceneCount { get; }
 
+        /// <summary>True if the scene is loaded.</summary>
         bool IsLoaded(string path);
 
         /// <summary>Starts loading a scene additively. Returns null if the scene cannot be loaded.</summary>
@@ -37,6 +40,7 @@ namespace Nekuzaky.Adder
         /// <summary>Starts unloading a scene. Returns null if the scene is not loaded.</summary>
         ISceneHandle Unload(string path);
 
+        /// <summary>Makes the scene active. Returns false if it cannot.</summary>
         bool SetActive(string path);
 
         /// <summary>Starts releasing assets nothing references any more. May return null.</summary>

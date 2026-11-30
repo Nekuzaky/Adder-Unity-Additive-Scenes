@@ -17,6 +17,7 @@ namespace Nekuzaky.Adder
         /// <summary>Raised when an object with an id goes away (its scene unloaded, or it was disabled).</summary>
         public static event Action<SceneObjectId> Unregistered;
 
+        /// <summary>The number of objects with a Scene Object Id in the loaded scenes.</summary>
         public static int Count => _objects.Count;
 
         #endregion
@@ -34,6 +35,7 @@ namespace Nekuzaky.Adder
         /// <summary>The GameObject with this id, if its scene is loaded.</summary>
         public static GameObject Find(string id) => TryGet(id, out var found) ? found.gameObject : null;
 
+        /// <summary>Finds the object with the id <paramref name="id"/> in the loaded scenes. Returns false if none has it.</summary>
         public static bool TryGet(string id, out SceneObjectId found)
         {
             found = null;
@@ -60,7 +62,6 @@ namespace Nekuzaky.Adder
             Registered += Handler;
         }
 
-        /// <summary>Adds an object. Returns false if another live object already has its id.</summary>
         internal static bool Register(SceneObjectId sceneObject)
         {
             var id = sceneObject.Id;

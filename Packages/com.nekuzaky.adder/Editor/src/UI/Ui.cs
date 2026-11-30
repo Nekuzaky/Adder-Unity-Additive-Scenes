@@ -3,7 +3,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>Small builders for the Adder editor UI, styled by <c>Adder.uss</c>.</summary>
     internal static class Ui
     {
         #region Main API
@@ -38,7 +37,6 @@ namespace Nekuzaky.Adder.Editor
             return title;
         }
 
-        /// <summary>"1 scene", "6 scenes".</summary>
         public static string Count(int count, string noun) => $"{count} {noun}{(count == 1 ? string.Empty : "s")}";
 
         public static Label Help(string text) => Styled(text, "ad-help");
@@ -75,7 +73,6 @@ namespace Nekuzaky.Adder.Editor
             _ => "ad-cell--dim",
         };
 
-        /// <summary>A warning, error or note in plain words, with an optional fix button.</summary>
         public static VisualElement Problem(string text, string fixLabel = null, Action fix = null, string tone = "warn")
         {
             var row = Box("ad-problem");

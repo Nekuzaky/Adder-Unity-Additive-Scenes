@@ -3,10 +3,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// A titled table whose rows are reused from one refresh to the next, so live views do not rebuild their
-    /// elements ten times a second.
-    /// </summary>
     internal sealed class Table
     {
         #region Public
@@ -28,7 +24,6 @@ namespace Nekuzaky.Adder.Editor
 
         #region Main API
 
-        /// <param name="columns">Header and width of every column; a negative width grows to fill.</param>
         public Table(string glyph, string title, params (string header, float width)[] columns)
         {
             _columns = columns;
@@ -50,7 +45,6 @@ namespace Nekuzaky.Adder.Editor
             Root.Add(table);
         }
 
-        /// <summary>Shows <paramref name="count"/> rows, or <paramref name="emptyText"/> when there are none.</summary>
         public void Resize(int count, string emptyText)
         {
             while (_pool.Count < count) _pool.Add(new TableRow(this));

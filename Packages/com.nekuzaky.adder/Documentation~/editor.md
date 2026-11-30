@@ -66,6 +66,7 @@ Mode. Turn it off in Project Settings > Adder (Show Sets In Hierarchy).
 |---|---|
 | Tools > Adder > Quick Setup... | Settings, boot set, Loading Screen, default transition and build list in one click. |
 | Project window > Create > Adder > Scene Set From Selected Scenes | A set listing the selected scenes. |
+| Project window > Create > Adder > One Scene Set Per Selected Scene | A set for each selected scene: the chunks of an open world. |
 | Tools > Adder > Create Streaming Zones For Selected Sets | A zone per selected set, fitted to its content. |
 | Tools > Adder > Create Scene Set From Open Scenes | A set listing the open scenes, with the active scene selected. |
 | Edit > Project Settings > Adder | The project settings. |

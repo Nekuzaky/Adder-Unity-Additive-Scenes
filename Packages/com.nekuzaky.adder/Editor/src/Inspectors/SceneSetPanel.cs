@@ -7,10 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The body of a Scene Set, shared by its inspector and the Sets tab of Adder Studio: the scenes, the active
-    /// scene as a menu, the checks in plain words with their fixes, and the scenes shared with other sets.
-    /// </summary>
     internal sealed class SceneSetPanel
     {
         #region Public
@@ -41,7 +37,6 @@ namespace Nekuzaky.Adder.Editor
             _set = (SceneSet)serialized.targetObject;
             Root = new VisualElement();
 
-            // Fields are built without PropertyField: it would draw the fields' [Header] above the panel's own titles.
             Root.Add(Ui.GroupTitle(Glyphs.Scene, "Scenes"));
             Root.Add(List(nameof(SceneSet.m_scenes)));
 
@@ -70,7 +65,6 @@ namespace Nekuzaky.Adder.Editor
             Root.schedule.Execute(() => Refresh(force: false)).Every(400);
         }
 
-        /// <summary>Rebuilds the parts that depend on the scenes when they changed (or always if forced).</summary>
         public void Refresh(bool force)
         {
             if (_set == null) return;
@@ -178,7 +172,6 @@ namespace Nekuzaky.Adder.Editor
             _actions.Add(ActionRow(_set));
         }
 
-        /// <summary>Open / Add / Close in Edit Mode, Load / Switch To / Unload in Play Mode.</summary>
         public static VisualElement ActionRow(SceneSet set)
         {
             var row = Ui.Box("ad-button-row");

@@ -5,10 +5,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Dev
 {
-    /// <summary>
-    /// Compiles the player scripts (no editor assemblies) to prove the runtime does not depend on the editor.
-    /// Batch mode: -executeMethod Nekuzaky.Adder.Dev.PlayerCompileCheck.Run
-    /// </summary>
     public static class PlayerCompileCheck
     {
         #region Main API

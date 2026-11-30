@@ -43,6 +43,7 @@ namespace Nekuzaky.Adder
         [Tooltip("Shown when the game starts. The toggle key shows and hides it afterwards.")]
         public bool m_visible = true;
 
+        [Tooltip("The corner of the screen the overlay sits in.")]
         public Corner m_corner = Corner.TopLeft;
 
         [Tooltip("Key that shows and hides the overlay.")]
@@ -198,7 +199,6 @@ namespace Nekuzaky.Adder
                 b.Append('\n');
             }
 
-            // Development builds and the editor report memory; release builds report 0.
             var memory = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
             if (memory > 0) b.Append($"Memory  {memory / (1024f * 1024f):0} MB\n");
             if (m_toggleKey != ToggleKey.None) b.Append($"<color=#5C6170>{m_toggleKey} to hide</color>");

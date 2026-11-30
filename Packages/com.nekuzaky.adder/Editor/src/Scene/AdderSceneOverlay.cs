@@ -7,10 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Adder overlay of the Scene view: open or add any Scene Set, see and close the open ones, show every
-    /// Streaming Zone, and turn editor streaming on. Toggle it from the Scene view's Overlays menu.
-    /// </summary>
     [Overlay(typeof(SceneView), Id, "Adder", defaultDisplay = true)]
     [Icon("Packages/com.nekuzaky.adder/Editor/Icons/Adder.png")]
     internal sealed class AdderSceneOverlay : Overlay

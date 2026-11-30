@@ -7,14 +7,10 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Edit Mode helpers for Scene Sets: open them in the editor, check them, add them to the build.
-    /// </summary>
     public static class SceneSetTools
     {
         #region Main API
 
-        /// <summary>Every Scene Set asset in the project, sorted by name.</summary>
         public static List<SceneSet> FindAll()
         {
             var sets = new List<SceneSet>();
@@ -27,7 +23,6 @@ namespace Nekuzaky.Adder.Editor
             return sets;
         }
 
-        /// <summary>Opens the set in the editor. <paramref name="additive"/> keeps the scenes already open.</summary>
         public static void Open(SceneSet set, bool additive)
         {
             if (set == null || set.Count == 0) return;
@@ -47,7 +42,6 @@ namespace Nekuzaky.Adder.Editor
             if (Exists(active)) SceneManager.SetActiveScene(SceneManager.GetSceneByPath(active.Path));
         }
 
-        /// <summary>Closes the set's scenes in the editor, keeping at least one scene open.</summary>
         public static void Close(SceneSet set)
         {
             if (set == null) return;
@@ -66,7 +60,6 @@ namespace Nekuzaky.Adder.Editor
             }
         }
 
-        /// <summary>True if every scene of the set is open in the editor.</summary>
         public static bool IsOpen(SceneSet set)
         {
             if (set == null || set.Count == 0) return false;
@@ -85,7 +78,6 @@ namespace Nekuzaky.Adder.Editor
         public static bool IsInBuild(string path) =>
             EditorBuildSettings.scenes.Any(scene => scene.enabled && scene.path == path);
 
-        /// <summary>Problems with the set, in plain words. Empty when the set is fine.</summary>
         public static List<string> Validate(SceneSet set)
         {
             var problems = new List<string>();
@@ -102,7 +94,6 @@ namespace Nekuzaky.Adder.Editor
             return problems;
         }
 
-        /// <summary>Scenes of the set missing from the build's scene list.</summary>
         public static List<string> MissingFromBuild(SceneSet set)
         {
             var missing = new List<string>();
@@ -113,7 +104,6 @@ namespace Nekuzaky.Adder.Editor
             return missing;
         }
 
-        /// <summary>The scenes of the set that exist but are not in <paramref name="scenes"/> (the scenes of a build).</summary>
         public static List<string> MissingFrom(SceneSet set, ICollection<string> scenes)
         {
             var missing = new List<string>();
@@ -124,7 +114,6 @@ namespace Nekuzaky.Adder.Editor
             return missing;
         }
 
-        /// <summary>Adds scenes to the build's scene list (enables them if they are listed but disabled).</summary>
         public static int AddToBuild(IEnumerable<string> paths)
         {
             var scenes = EditorBuildSettings.scenes.ToList();
@@ -141,7 +130,6 @@ namespace Nekuzaky.Adder.Editor
             return added;
         }
 
-        /// <summary>For every scene path, the sets that list it.</summary>
         public static Dictionary<string, List<SceneSet>> UsageMap(IEnumerable<SceneSet> sets)
         {
             var map = new Dictionary<string, List<SceneSet>>();
@@ -158,7 +146,6 @@ namespace Nekuzaky.Adder.Editor
             return map;
         }
 
-        /// <summary>Rewrites the stored paths of every set from the scene GUIDs. Returns the number of sets changed.</summary>
         public static int RefreshPaths()
         {
             var changed = 0;

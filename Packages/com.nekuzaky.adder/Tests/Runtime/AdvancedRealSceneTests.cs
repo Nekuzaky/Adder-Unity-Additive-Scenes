@@ -7,7 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.PlayTests
 {
-    /// <summary>Preloading, transitions and cross-scene references with real scenes and SceneManager.</summary>
     [PrebuildSetup(typeof(RealSceneSetup))]
     [PostBuildCleanup(typeof(RealSceneSetup))]
     public sealed class AdvancedRealSceneTests

@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>The per-frame state machine of the director: every scene moves one step towards its target.</summary>
     internal sealed partial class SceneDirector
     {
         #region Private and Protected
@@ -16,7 +15,6 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
-        /// <summary>Advances every scene one step. Allocation free when nothing changes.</summary>
         public void Tick()
         {
             using (_tickMarker.Auto())
@@ -39,7 +37,6 @@ namespace Nekuzaky.Adder
 
         private void PollHandles()
         {
-            // Index loops: event handlers may request scenes, which adds entries.
             for (var i = 0; i < _order.Count; i++)
             {
                 var entry = _order[i];
@@ -70,7 +67,6 @@ namespace Nekuzaky.Adder
             }
         }
 
-        /// <summary>Lets preloaded scenes finish when something wants them loaded, or when nothing wants them any more.</summary>
         private void UpdateActivations()
         {
             for (var i = 0; i < _order.Count; i++)
@@ -93,7 +89,6 @@ namespace Nekuzaky.Adder
                 var entry = _order[i];
                 if (entry.m_state != SceneState.Loaded || entry.Target != SceneState.Unloaded || entry.m_detached) continue;
 
-                // Unity cannot unload its last scene: wait until something replaces it.
                 if (_backend.LoadedSceneCount - unloading <= 1)
                 {
                     if (CountInFlight(SceneState.Loading) == 0 && !HasPendingLoads()) Detach(entry);
@@ -169,7 +164,6 @@ namespace Nekuzaky.Adder
                 m_stats.RecordCleanup(_cleanupStartedAt);
                 return;
             }
-            // Between the unloads and the loads of a switch: the old level's assets go before the new ones come.
             if (!_unloadedSinceCleanup || CountInFlight(SceneState.Unloading) > 0 || CountInFlight(SceneState.Loading) > 0) return;
 
             _unloadedSinceCleanup = false;
@@ -188,7 +182,6 @@ namespace Nekuzaky.Adder
                 _operations.RemoveAt(i);
             }
 
-            // Oldest first, so the last request decides the active scene.
             for (var i = _finished.Count - 1; i >= 0; i--)
             {
                 var operation = _finished[i];

@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>Transitions (driven by hand, without drawing), streaming prediction, and cross-scene references.</summary>
     public sealed class TransitionAndReferenceTests : Fixture
     {
         #region Main API
@@ -91,7 +90,7 @@ namespace Nekuzaky.Adder.Tests
             StreamingSystem.Tick(budget: 8, deltaTime: 0.1f);
             for (var i = 1; i <= 10; i++)
             {
-                car.transform.position = new Vector3(i * 4f, 0f, 0f); // 40 m/s.
+                car.transform.position = new Vector3(i * 4f, 0f, 0f);
                 StreamingSystem.Tick(budget: 8, deltaTime: 0.1f);
             }
 

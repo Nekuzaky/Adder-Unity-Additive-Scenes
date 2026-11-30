@@ -7,11 +7,6 @@ using UnityEngine.TestTools;
 
 namespace Nekuzaky.Adder.PlayTests
 {
-    /// <summary>
-    /// Random streaming with real scenes loaded by Unity: zones sharing the same three scenes, proxies, a zone
-    /// budget, two players walking and teleporting. Every frame checks that what Adder reports matches what
-    /// SceneManager has loaded; at the end, memory holds exactly what the zones hold. Any error logged fails it.
-    /// </summary>
     [PrebuildSetup(typeof(RealSceneSetup))]
     [PostBuildCleanup(typeof(RealSceneSetup))]
     public sealed class StressRealSceneTests
@@ -78,7 +73,6 @@ namespace Nekuzaky.Adder.PlayTests
                 Assert.LessOrEqual(inRange, 3, $"Frame {frame}: zone budget exceeded.");
             }
 
-            // Players stop: wait for everything to settle, then memory holds exactly what the zones hold.
             for (var frame = 0; frame < 30 || Adder.IsBusy; frame++)
             {
                 Assert.Less(frame, 600, "Adder never settled.");

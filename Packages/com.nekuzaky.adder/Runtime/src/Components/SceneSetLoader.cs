@@ -27,14 +27,17 @@ namespace Nekuzaky.Adder
         }
 
         [Header("Scenes")]
+        [Tooltip("The set to load.")]
         public SceneSet m_sceneSet;
 
         [Space(10), Header("When")]
+        [Tooltip("When the set loads.")]
         public Timing m_timing = Timing.OnStart;
 
         [Tooltip("Only colliders with this tag start the load (On Trigger Enter). Empty: any collider.")]
         public string m_triggerTag = "Player";
 
+        [Tooltip("Add the set to what is loaded, or replace every non-persistent set with it.")]
         public Mode m_mode = Mode.Additive;
 
         [Tooltip("Unload the set when this component is disabled or destroyed (Additive mode).")]
@@ -47,6 +50,7 @@ namespace Nekuzaky.Adder
         public AdderTransition m_transition;
 
         [Space(10), Header("Events")]
+        [Tooltip("Raised once every scene of the set is loaded.")]
         public UnityEvent m_onLoaded = new();
 
         /// <summary>The request in flight or done, null before the first load (and until the screen is covered with a transition).</summary>

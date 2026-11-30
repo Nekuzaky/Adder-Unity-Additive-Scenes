@@ -5,11 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Map tab: the streaming zones seen from above, with their load and unload distances, which ones are in
-    /// range, and the sources with where they are heading. In Edit Mode it shows the zones of the open scenes and
-    /// the Scene view camera. Click a zone to select it.
-    /// </summary>
     internal sealed class MapView : IStudioView
     {
         #region Public
@@ -127,7 +122,6 @@ namespace Nekuzaky.Adder.Editor
         {
             if (_zones.Count == 0) return;
             var painter = context.painter2D;
-            // Every zone's rings at once overlap into a grid: only the zones that matter now show theirs.
             foreach (var (zone, _, load, unload, active, _) in _zones)
             {
                 if (!active && Selection.activeGameObject != zone.gameObject) continue;
@@ -191,7 +185,6 @@ namespace Nekuzaky.Adder.Editor
             }
         }
 
-        /// <summary>World XZ to canvas pixels: north up, the whole world fitted with a margin, square cells.</summary>
         private Vector2 ToCanvas(Vector2 world)
         {
             var size = _canvas.contentRect.size;

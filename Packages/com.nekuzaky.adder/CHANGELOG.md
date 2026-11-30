@@ -3,6 +3,29 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] - 2026-12-01
+
+### Added
+
+- **Create > Adder > One Scene Set Per Selected Scene**: a set for each selected scene, for the chunks of a world.
+- Documentation: a complete [API reference](Documentation~/api.md) generated from the code, an
+  [open world tutorial](Documentation~/tutorial-open-world.md), a [troubleshooting](Documentation~/troubleshooting.md)
+  page, and a new index and getting started.
+- Every public member of the runtime is described (summaries, and tooltips on serialized fields).
+
+### Fixed
+
+- Leaving Play Mode could leave an `[Adder]` object behind ("Some objects were not cleaned up when closing the
+  scene"): a component shutting down after Adder's runner recreated it. Adder now stops at the very start of leaving
+  Play Mode.
+- The Streaming tab of Adder Studio no longer starts Adder's runtime to read a setting.
+
+### Changed
+
+- The code has no comments any more: the public API keeps a short summary for IntelliSense, everything else reads on
+  its own.
+- README with a banner, GIFs of the demo and of Adder Studio, and new screenshots; a social preview image.
+
 ## [0.4.2] - 2026-11-30
 
 ### Changed

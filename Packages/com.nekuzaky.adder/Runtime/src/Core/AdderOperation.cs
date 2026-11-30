@@ -78,7 +78,6 @@ namespace Nekuzaky.Adder
         /// <summary>Lets you write <c>await Adder.Load(set);</c>. Continues on the main thread, in Adder's update.</summary>
         public Awaiter GetAwaiter() => new(this);
 
-        /// <summary>True when every scene reached its goal, or no longer wants it because a later request changed it.</summary>
         internal bool IsSatisfied()
         {
             for (var i = 0; i < _entries.Length; i++)

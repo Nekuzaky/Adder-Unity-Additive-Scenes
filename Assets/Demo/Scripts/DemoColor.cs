@@ -3,10 +3,6 @@ using UnityEngine.Rendering;
 
 namespace Nekuzaky.Adder.Demo
 {
-    /// <summary>
-    /// Tints a renderer without creating a material, in every render pipeline. The demo's objects use Unity's default
-    /// material, drawn pink by URP and HDRP: under a render pipeline it is replaced by the pipeline's own default.
-    /// </summary>
     [ExecuteAlways, RequireComponent(typeof(Renderer))]
     public sealed class DemoColor : MonoBehaviour
     {
@@ -68,8 +64,6 @@ namespace Nekuzaky.Adder.Demo
             if (pipeline == null) return null;
             if (pipeline.defaultMaterial != null) return pipeline.defaultMaterial;
 
-            // Players have no editor default material: build one from the pipeline's lit shader. Never in Edit Mode,
-            // where the scene would keep a reference to a material that is not saved.
             if (!Application.isPlaying) return null;
             if (_pipelineMaterial != null) return _pipelineMaterial;
             var shader = Shader.Find("Universal Render Pipeline/Lit");

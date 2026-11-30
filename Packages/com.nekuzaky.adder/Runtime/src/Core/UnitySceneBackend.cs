@@ -4,15 +4,10 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>
-    /// The default backend: <c>SceneManager</c>, additive mode. In the editor it can also load scenes that are
-    /// not in the build's scene list, so a set works in Play Mode before anyone edits the build profile.
-    /// </summary>
     internal sealed class UnitySceneBackend : IPreloadSceneBackend
     {
         #region Public
 
-        /// <summary>Set by the editor assembly to load scenes missing from the build list in Play Mode.</summary>
         internal static Func<string, AsyncOperation> EditorLoader;
 
         public int LoadedSceneCount => SceneManager.loadedSceneCount;
@@ -82,7 +77,6 @@ namespace Nekuzaky.Adder
 
             public float Progress => _operation.progress;
 
-            // Unity stops a load waiting for activation at 0.9.
             public bool IsReady => !_operation.allowSceneActivation && _operation.progress >= 0.9f;
 
             public void Activate() => _operation.allowSceneActivation = true;

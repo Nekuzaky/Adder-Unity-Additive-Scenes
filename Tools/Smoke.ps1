@@ -10,10 +10,13 @@
 .PARAMETER Release
     Builds a release player instead of a development one (the debug overlay must then be gone).
 
+.PARAMETER NoCleanup
+    Turns off the asset cleanup after unloads (m_unloadUnusedAssets), to compare frame times with and without it.
+
 .PARAMETER Unity
     Path to Unity.exe. Defaults to $env:UNITY_EDITOR, then the Unity Hub install of the project's version.
 #>
-param([switch]$Release, [string]$Unity = $env:UNITY_EDITOR)
+param([switch]$Release, [switch]$NoCleanup, [string]$Unity = $env:UNITY_EDITOR)
 
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
@@ -40,7 +43,9 @@ if ($process.ExitCode -ne 0) { throw "The build failed, see $buildLog" }
 
 Write-Host "Running the player for 40 seconds..."
 $smokeLog = Join-Path $project "smoke-$kind.log"
-$player = Start-Process -FilePath (Join-Path $build "AdderDemo.exe") -ArgumentList @("-batchmode", "-adderSmoke", "-logFile", "`"$smokeLog`"") -PassThru -Wait
+$arguments = @("-batchmode", "-adderSmoke", "-logFile", "`"$smokeLog`"")
+if ($NoCleanup) { $arguments += "-adderNoCleanup" }
+$player = Start-Process -FilePath (Join-Path $build "AdderDemo.exe") -ArgumentList $arguments -PassThru -Wait
 Select-String -Path $smokeLog -Pattern "\[Smoke\]" | ForEach-Object { Write-Host $_.Line }
 if ($player.ExitCode -ne 0) { throw "The smoke run failed (exit code $($player.ExitCode)), see $smokeLog" }
 Write-Host "Smoke run ($kind): PASS"

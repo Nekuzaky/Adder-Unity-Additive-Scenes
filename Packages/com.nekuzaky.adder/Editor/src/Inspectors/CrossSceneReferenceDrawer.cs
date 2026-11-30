@@ -10,10 +10,6 @@ using Object = UnityEngine.Object;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// A cross-scene reference as an object field that accepts objects from any open scene. Assigning one adds a
-    /// Scene Object Id to it if needed. While the target's scene is closed, the field says where it is and opens it.
-    /// </summary>
     [CustomPropertyDrawer(typeof(CrossSceneReference), useForChildren: true)]
     internal sealed class CrossSceneReferenceDrawer : PropertyDrawer
     {
@@ -62,11 +58,9 @@ namespace Nekuzaky.Adder.Editor
                 }
                 catch (InvalidOperationException)
                 {
-                    // The element was removed from its list.
                 }
                 catch (NullReferenceException)
                 {
-                    // The inspected object is gone.
                 }
                 finally
                 {
@@ -97,7 +91,6 @@ namespace Nekuzaky.Adder.Editor
 
         #region Tools and Utilities
 
-        /// <summary>The T of CrossSceneReference&lt;T&gt; (also inside arrays and lists), GameObject for the plain type.</summary>
         private Type TargetType()
         {
             var type = fieldInfo.FieldType;

@@ -32,7 +32,6 @@ namespace Nekuzaky.Adder
         [SerializeField] private string _guid;
         [SerializeField] private string _path;
 
-        /// <summary>Set by the editor assembly: turns a GUID into the asset's current path.</summary>
         internal static Func<string, string> GuidResolver;
 
         #endregion
@@ -40,8 +39,10 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
+        /// <summary>An empty reference, for serialization.</summary>
         public SceneReference() { }
 
+        /// <summary>A reference to the scene at <paramref name="path"/>; the GUID lets it follow the scene when it moves.</summary>
         public SceneReference(string path, string guid = null)
         {
             _path = path;
@@ -57,6 +58,7 @@ namespace Nekuzaky.Adder
             return true;
         }
 
+        /// <summary>True if both point to the same scene path.</summary>
         public bool Equals(SceneReference other) => other is not null && string.Equals(Path, other.Path, StringComparison.Ordinal);
 
         public override bool Equals(object obj) => obj is SceneReference other && Equals(other);
@@ -65,6 +67,7 @@ namespace Nekuzaky.Adder
 
         public override string ToString() => IsValid ? Path : "(no scene)";
 
+        /// <summary>The scene's path, so a reference can be passed where a path is expected.</summary>
         public static implicit operator string(SceneReference reference) => reference?.Path;
 
         #endregion

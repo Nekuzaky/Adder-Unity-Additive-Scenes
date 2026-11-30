@@ -6,6 +6,8 @@ All components are under **Add Component > Adder**.
 
 Loads a Scene Set without code.
 
+<img src="../../../docs/images/inspector-loader.png" alt="The Scene Set Loader inspector: a card saying what the component does, then the set, when it loads, the mode, the loading screen and the transition" width="60%">
+
 | Field | What it does |
 |---|---|
 | Scene Set | The set to load. |

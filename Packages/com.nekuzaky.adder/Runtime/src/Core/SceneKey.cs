@@ -2,7 +2,6 @@ using System;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>Holder key for a single scene requested by path, equal by path.</summary>
     internal sealed class SceneKey : IEquatable<SceneKey>
     {
         #region Public

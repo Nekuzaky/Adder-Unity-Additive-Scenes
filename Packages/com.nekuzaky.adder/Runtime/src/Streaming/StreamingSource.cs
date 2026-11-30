@@ -67,7 +67,6 @@ namespace Nekuzaky.Adder
 
         #region Main API
 
-        /// <summary>Updates the velocity from the movement since the last sample.</summary>
         internal void Sample(float deltaTime)
         {
             var position = Position;

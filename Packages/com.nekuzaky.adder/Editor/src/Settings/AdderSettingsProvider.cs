@@ -7,10 +7,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Project Settings > Adder: creates the settings asset on demand, edits it, and keeps its catalog of Scene
-    /// Sets up to date.
-    /// </summary>
     internal static class AdderSettingsProvider
     {
         #region Private and Protected
@@ -22,14 +18,12 @@ namespace Nekuzaky.Adder.Editor
 
         #region Main API
 
-        /// <summary>The project's settings asset, or null if it was never created.</summary>
         public static AdderProjectSettings Find()
         {
             var guid = AssetDatabase.FindAssets("t:" + nameof(AdderProjectSettings)).FirstOrDefault();
             return guid == null ? null : AssetDatabase.LoadAssetAtPath<AdderProjectSettings>(AssetDatabase.GUIDToAssetPath(guid));
         }
 
-        /// <summary>The settings asset, created in Assets/Settings/Resources with sensible defaults if missing.</summary>
         public static AdderProjectSettings GetOrCreate()
         {
             var settings = Find();
@@ -45,7 +39,6 @@ namespace Nekuzaky.Adder.Editor
             return settings;
         }
 
-        /// <summary>Lists every Scene Set of the project in the catalog. Returns true if it changed.</summary>
         public static bool RefreshCatalog(AdderProjectSettings settings = null)
         {
             settings ??= Find();
@@ -109,7 +102,6 @@ namespace Nekuzaky.Adder.Editor
         #endregion
     }
 
-    /// <summary>Keeps the catalog in sync when Scene Sets are created, deleted or moved.</summary>
     internal sealed class CatalogPostprocessor : AssetPostprocessor
     {
         #region Unity API

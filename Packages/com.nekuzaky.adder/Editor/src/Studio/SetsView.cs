@@ -5,10 +5,6 @@ using UnityEngine.UIElements;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// The Scene Sets tab: every set of the project on the left, the selected set on the right with its scenes,
-    /// checks and the buttons to open it (Edit Mode) or load it (Play Mode).
-    /// </summary>
     internal sealed class SetsView : IStudioView
     {
         #region Public

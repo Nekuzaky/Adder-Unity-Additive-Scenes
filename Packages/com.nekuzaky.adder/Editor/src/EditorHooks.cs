@@ -5,10 +5,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Connects the runtime to the editor: scene references follow renames, and Play Mode can load scenes
-    /// that are not in the build's scene list yet.
-    /// </summary>
     [InitializeOnLoad]
     internal static class EditorHooks
     {

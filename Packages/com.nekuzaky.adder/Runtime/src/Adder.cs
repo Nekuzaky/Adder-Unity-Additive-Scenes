@@ -20,6 +20,8 @@ namespace Nekuzaky.Adder
         /// <summary>Scheduling options. Changes apply from the next frame. Defaults come from Project Settings > Adder.</summary>
         public static AdderSettings Settings => Director.m_settings;
 
+        internal static AdderSettings SettingsIfRunning => _director?.m_settings;
+
         /// <summary>True while a scene loads or unloads, or unused assets are released.</summary>
         public static bool IsBusy => _director != null && _director.IsBusy;
 
@@ -74,7 +76,6 @@ namespace Nekuzaky.Adder
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            // Enter Play Mode without domain reload keeps statics: start every session clean.
             Detach();
             _director = null;
             _runner = null;
@@ -89,6 +90,10 @@ namespace Nekuzaky.Adder
             Application.quitting += OnQuitting;
             SceneManager.sceneUnloaded -= OnSceneUnloaded;
             SceneManager.sceneUnloaded += OnSceneUnloaded;
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+            UnityEditor.EditorApplication.playModeStateChanged += OnPlayModeChanged;
+#endif
         }
 
         #endregion
@@ -174,12 +179,10 @@ namespace Nekuzaky.Adder
 
         #region Tools and Utilities
 
-        /// <summary>Installs a director (tests, custom backends). Null goes back to the default backend.</summary>
         internal static void Override(SceneDirector director) => Install(director);
 
         internal static void Tick() => _director?.Tick();
 
-        /// <summary>Starts the runner in Play Mode, for components that need ticks before any request.</summary>
         internal static void EnsureStarted()
         {
             if (Application.isPlaying && !_quitting) EnsureRuntime();
@@ -238,6 +241,14 @@ namespace Nekuzaky.Adder
         private static void RaiseBusy(bool busy) => BusyChanged?.Invoke(busy);
 
         private static void OnQuitting() => _quitting = true;
+
+#if UNITY_EDITOR
+        private static void OnPlayModeChanged(UnityEditor.PlayModeStateChange change)
+        {
+            if (change == UnityEditor.PlayModeStateChange.ExitingPlayMode) _quitting = true;
+            else if (change == UnityEditor.PlayModeStateChange.EnteredEditMode) _quitting = false;
+        }
+#endif
 
         private static void OnSceneUnloaded(Scene scene) => _director?.NotifyExternalUnload(scene.path);
 

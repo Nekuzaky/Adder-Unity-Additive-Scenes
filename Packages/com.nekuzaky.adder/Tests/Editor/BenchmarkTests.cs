@@ -7,12 +7,6 @@ using Is = UnityEngine.TestTools.Constraints.Is;
 
 namespace Nekuzaky.Adder.Tests
 {
-    /// <summary>
-    /// The cost of streaming a large world: 1000 zones, half with proxies, four players, with and without a zone
-    /// budget, and the worst case of the budget (every zone wants in at once). Numbers are written to the test
-    /// output and the log ("[Bench]"); the limits fail the test if a change makes Adder several times slower.
-    /// Measured in the editor, where code runs slower than in a player.
-    /// </summary>
     public sealed class BenchmarkTests : Fixture
     {
         #region Private and Protected
@@ -37,7 +31,6 @@ namespace Nekuzaky.Adder.Tests
             var headings = new Vector3[sources.Count];
             for (var i = 0; i < headings.Length; i++) headings[i] = RandomHeading(random);
 
-            // Warm up: the first frames load the neighbourhood of every player.
             for (var frame = 0; frame < 200; frame++) Frame(maxZones, random);
 
             var streaming = new List<double>();
@@ -67,7 +60,6 @@ namespace Nekuzaky.Adder.Tests
         [Test]
         public void ZoneBudget_WorstCase_FrameCost()
         {
-            // Every zone is in range of the player and wants its set; only 32 may hold one.
             var random = new System.Random(5);
             BuildWorld(random, load: 2000f, unload: 2100f, proxyDistance: 2200f);
             Source(new Vector3(Columns * Spacing * 0.5f, 0f, Rows * Spacing * 0.5f));
@@ -82,7 +74,6 @@ namespace Nekuzaky.Adder.Tests
             }
 
             Report("1000 zones all wanting in, budget 32, 64 checks per frame: streaming", costs);
-            // 0.32 ms when an admission looked at every zone; about 0.04 ms since it looks at the zones in range only.
             Assert.Less(Mean(costs), 0.15, "The budget stays cheap when every zone wants in.");
         }
 
@@ -154,7 +145,6 @@ namespace Nekuzaky.Adder.Tests
         private static Vector3 RandomPoint(System.Random random) =>
             new((float)random.NextDouble() * Columns * Spacing, 0f, (float)random.NextDouble() * Rows * Spacing);
 
-        /// <summary>About 10 m/s at 60 frames per second.</summary>
         private static Vector3 RandomHeading(System.Random random)
         {
             var angle = (float)(random.NextDouble() * Mathf.PI * 2.0);

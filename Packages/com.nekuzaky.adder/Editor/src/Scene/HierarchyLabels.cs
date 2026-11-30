@@ -5,10 +5,6 @@ using UnityEngine.SceneManagement;
 
 namespace Nekuzaky.Adder.Editor
 {
-    /// <summary>
-    /// Writes, on the right of every scene row of the Hierarchy, the Scene Sets that contain the scene, and in
-    /// Play Mode whether Adder tracks it. Turn it off in Project Settings > Adder (Show Sets In Hierarchy).
-    /// </summary>
     [InitializeOnLoad]
     internal static class HierarchyLabels
     {
@@ -53,7 +49,6 @@ namespace Nekuzaky.Adder.Editor
 
         public static void Invalidate() => _labels = null;
 
-        /// <summary>The label of a scene: the sets containing it, or null if none does.</summary>
         public static string LabelFor(string scenePath)
         {
             if (string.IsNullOrEmpty(scenePath)) return null;
@@ -68,7 +63,6 @@ namespace Nekuzaky.Adder.Editor
 
         private static void OnChanges(ref ObjectChangeEventStream stream)
         {
-            // A set edited in the inspector changes before it is saved: rebuild on the next repaint.
             for (var i = 0; i < stream.length; i++)
             {
                 if (stream.GetEventType(i) != ObjectChangeKind.ChangeAssetObjectProperties) continue;
@@ -81,7 +75,6 @@ namespace Nekuzaky.Adder.Editor
         {
             if (!Enabled || Event.current.type != EventType.Repaint) return;
 
-            // Scene rows use the scene's handle as their id.
             for (var i = 0; i < SceneManager.sceneCount; i++)
             {
                 var scene = SceneManager.GetSceneAt(i);

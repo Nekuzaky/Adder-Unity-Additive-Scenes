@@ -4,12 +4,6 @@ using UnityEngine;
 
 namespace Nekuzaky.Adder
 {
-    /// <summary>
-    /// The scheduler behind <see cref="Adder"/>. Requests only change how many holders each scene has;
-    /// <see cref="Tick"/> then moves every scene towards what its holders want. A scene held by two sets is
-    /// loaded once, a scene released and taken back in the same frame never moves, and unloads are batched
-    /// before loads so two levels are never in memory together.
-    /// </summary>
     internal sealed partial class SceneDirector
     {
         #region Public
@@ -19,10 +13,8 @@ namespace Nekuzaky.Adder
 
         public ISceneBackend Backend => _backend;
 
-        /// <summary>True while a scene moves, a request waits, or unused assets are being released.</summary>
         public bool IsBusy { get; private set; }
 
-        /// <summary>Average progress of the requests in flight, 1 when idle.</summary>
         public float Progress => ComputeProgress();
 
         public int EntryCount => _order.Count;
@@ -39,7 +31,6 @@ namespace Nekuzaky.Adder
 
         #region Private and Protected
 
-        /// <summary>What a holder (a set, a preloaded set, a single scene) took, so releasing gives back exactly that.</summary>
         private sealed class Holder
         {
             public int m_count;
@@ -47,7 +38,6 @@ namespace Nekuzaky.Adder
             public bool m_preload;
         }
 
-        /// <summary>Holder key of a preloaded set, distinct from the set loaded for real.</summary>
         private sealed class PreloadKey : IEquatable<PreloadKey>
         {
             public readonly SceneSet m_set;
@@ -95,7 +85,6 @@ namespace Nekuzaky.Adder
 
         public AdderOperation UnloadScene(string path) => RequestScene(path, load: false, LoadPriority.Normal);
 
-        /// <summary>Loads the set's scenes into memory without activating them. <see cref="Activate"/> then makes them appear almost at once.</summary>
         public AdderOperation Preload(SceneSet set)
         {
             if (set == null || !CheckSet(set)) return AdderOperation.AlreadyDone;
@@ -107,7 +96,6 @@ namespace Nekuzaky.Adder
             return Enqueue(goals, null, set, null);
         }
 
-        /// <summary>Loads a preloaded set for real (activates it) and drops the preload.</summary>
         public AdderOperation Activate(SceneSet set)
         {
             var operation = Load(set);
@@ -115,7 +103,6 @@ namespace Nekuzaky.Adder
             return operation;
         }
 
-        /// <summary>Drops a preload. Scenes nothing else wants are activated, then unloaded (Unity cannot cancel a load).</summary>
         public AdderOperation CancelPreload(SceneSet set)
         {
             var key = set != null ? new PreloadKey(set) : null;
@@ -126,7 +113,6 @@ namespace Nekuzaky.Adder
             return Enqueue(goals, null, null, null);
         }
 
-        /// <summary>Releases every set and scene held through Adder, persistent sets only if asked, then loads <paramref name="to"/>.</summary>
         public AdderOperation SwitchTo(SceneSet to, bool includePersistent = false, bool includePreloads = false)
         {
             if (to != null && !CheckSet(to)) return AdderOperation.AlreadyDone;
@@ -143,7 +129,6 @@ namespace Nekuzaky.Adder
 
         public AdderOperation UnloadAll(bool includePersistent = false) => SwitchTo(null, includePersistent, includePreloads: true);
 
-        /// <summary>Makes the loaded sets and single scenes exactly these (persistent sets and preloads stay). What both share does not move.</summary>
         public AdderOperation Replace(IReadOnlyList<SceneSet> sets, IReadOnlyList<string> scenes)
         {
             CollectHolders(skip: null, includePersistent: false, includePreloads: false);
@@ -167,12 +152,10 @@ namespace Nekuzaky.Adder
             return Enqueue(goals, first != null ? first.ActiveScene?.Path : null, first, null);
         }
 
-        /// <summary>How many times the set (or a single scene key) is held loaded through Adder.</summary>
         public int HolderCount(object holder) => holder != null && _holders.TryGetValue(holder, out var record) ? record.m_count : 0;
 
         public bool IsPreloaded(SceneSet set) => set != null && HolderCount(new PreloadKey(set)) > 0;
 
-        /// <summary>True if the set is held and every scene its load took (includes too) is loaded.</summary>
         public bool IsReady(SceneSet set)
         {
             if (set == null || !_holders.TryGetValue(set, out var record) || record.m_count <= 0) return false;
@@ -183,7 +166,6 @@ namespace Nekuzaky.Adder
             return true;
         }
 
-        /// <summary>Every set loaded through Adder (not the preloads), for saves and tools.</summary>
         public void GetLoadedSets(List<SceneSet> result)
         {
             result.Clear();
@@ -193,7 +175,6 @@ namespace Nekuzaky.Adder
             }
         }
 
-        /// <summary>Every single scene loaded with <see cref="LoadScene"/>, for saves and tools.</summary>
         public void GetLoadedScenes(List<string> result)
         {
             result.Clear();
@@ -216,14 +197,12 @@ namespace Nekuzaky.Adder
             return false;
         }
 
-        /// <summary>Copies what the director tracks, for tools and debug views.</summary>
         public void GetEntries(List<(string path, SceneState state, int references)> result)
         {
             result.Clear();
             foreach (var entry in _order) result.Add((entry.m_path, entry.m_state, entry.m_references + entry.m_preloads));
         }
 
-        /// <summary>Marks a scene unloaded by someone else (a direct SceneManager call) so it is loaded again if still wanted.</summary>
         public void NotifyExternalUnload(string path)
         {
             if (path == null || !_entries.TryGetValue(path, out var entry)) return;
@@ -248,7 +227,6 @@ namespace Nekuzaky.Adder
 
             var goals = new List<(SceneEntry, Goal)>();
 
-            // Take the new scenes before releasing the old ones: a scene in both sets never moves.
             if (load != null) Acquire(load, load, goals, priority ?? load.m_priority);
             if (unload != null) Release(unload, goals);
             return Enqueue(goals, load != null ? load.ActiveScene?.Path : null, load, unload);
