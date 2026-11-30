@@ -1,0 +1,28 @@
+* text=auto
+
+# Fichiers Unity en texte (YAML) : fusionnés par UnityYAMLMerge (Unity SmartMerge) au lieu de git, ce qui évite la
+# plupart des conflits illisibles quand deux personnes touchent la même scène ou le même prefab.
+# Le lanceur ByteCats Unity règle le pilote « unityyamlmerge » sur chaque PC (il est livré avec l'éditeur).
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
+*.mat merge=unityyamlmerge
+*.anim merge=unityyamlmerge
+*.controller merge=unityyamlmerge
+*.overrideController merge=unityyamlmerge
+*.physicMaterial merge=unityyamlmerge
+*.physicsMaterial2D merge=unityyamlmerge
+*.playable merge=unityyamlmerge
+*.mask merge=unityyamlmerge
+*.brush merge=unityyamlmerge
+*.flare merge=unityyamlmerge
+*.fontsettings merge=unityyamlmerge
+*.guiskin merge=unityyamlmerge
+*.giparams merge=unityyamlmerge
+*.renderTexture merge=unityyamlmerge
+*.spriteatlas merge=unityyamlmerge
+*.terrainlayer merge=unityyamlmerge
+*.mixer merge=unityyamlmerge
+*.shadervariants merge=unityyamlmerge
+*.preset merge=unityyamlmerge
+*.lighting merge=unityyamlmerge
