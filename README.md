@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="docs/images/demo.png" alt="Adder streaming chunks of a road around the player" width="100%">
+  <img src="docs/media/adder-trailer.gif" alt="Adder streaming chunks of a road around the player, seen from above, with the game camera in the corner" width="100%">
 </p>
+
+<p align="center"><a href="docs/media/adder-trailer.mp4"><b>▶ Watch the trailer (49 s)</b></a></p>
 
 <h1 align="center">Adder</h1>
 

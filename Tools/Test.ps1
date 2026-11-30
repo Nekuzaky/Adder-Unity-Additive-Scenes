@@ -15,11 +15,15 @@
 
 .PARAMETER Capture
     Saves the demo screenshot to docs/images/demo.png.
+
+.PARAMETER Filter
+    Runs only the tests whose name matches (Unity's -testFilter), for example TrailerCapture.
 #>
 param(
     [string]$Unity = $env:UNITY_EDITOR,
     [ValidateSet("EditMode", "PlayMode", "All")][string]$Platform = "All",
-    [switch]$Capture
+    [switch]$Capture,
+    [string]$Filter
 )
 
 $ErrorActionPreference = "Stop"
@@ -68,7 +72,9 @@ foreach ($p in $platforms) {
     $log = Join-Path $project "$p.log"
     if (Test-Path $results) { Remove-Item $results }
     Write-Host "Running $p tests..."
-    & $Unity -batchmode -projectPath $project -runTests -testPlatform $p -testResults $results -logFile $log | Out-Null
+    $arguments = @("-batchmode", "-projectPath", $project, "-runTests", "-testPlatform", $p, "-testResults", $results, "-logFile", $log)
+    if ($Filter) { $arguments += @("-testFilter", $Filter) }
+    & $Unity @arguments | Out-Null
     if (-not (Test-Path $results)) {
         Select-String -Path $log -Pattern "error CS" | Select-Object -First 20 | ForEach-Object { Write-Host $_.Line -ForegroundColor Red }
         throw "$p tests did not run, see $log"
