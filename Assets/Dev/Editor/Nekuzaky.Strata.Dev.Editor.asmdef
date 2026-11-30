@@ -1,0 +1,20 @@
+{
+    "name": "Nekuzaky.Strata.Dev.Editor",
+    "rootNamespace": "Nekuzaky.Strata.Dev",
+    "references": [
+        "Nekuzaky.Strata",
+        "Nekuzaky.Strata.Editor",
+        "Nekuzaky.Strata.Demo"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

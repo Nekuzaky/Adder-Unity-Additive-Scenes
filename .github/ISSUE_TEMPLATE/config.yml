@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/Nekuzaky/Strata/blob/main/Packages/com.nekuzaky.strata/Documentation~/index.md
+    about: Scene Sets, streaming, components, scripting and editor tools.
+  - name: Security report
+    url: https://github.com/Nekuzaky/Strata/security/advisories/new
+    about: Report security problems privately.

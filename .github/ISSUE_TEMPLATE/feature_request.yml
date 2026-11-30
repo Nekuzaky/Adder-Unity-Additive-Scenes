@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an idea for Strata.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What were you trying to do?
+      description: Describe the situation where Strata did not help you enough.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would have helped? Mock-ups welcome.
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost
+      description: Strata aims to stay allocation free and a few microseconds per frame. Would your idea run every frame?

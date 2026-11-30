@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Strata does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! If you can, reproduce the problem with the **Strata Demo** sample
+        (Package Manager > Strata > Samples) or a tiny project, and attach the Scene Sets involved.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Loading, unloading, switching
+        - Streaming
+        - Components
+        - Strata window or inspectors
+        - Builds
+        - Performance or memory
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: unity
+    attributes:
+      label: Unity Editor version
+      placeholder: 6000.3.13f1
+    validations:
+      required: true
+  - type: input
+    id: strata
+    attributes:
+      label: Strata version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Target platform and Enter Play Mode settings
+      placeholder: Windows standalone, domain reload disabled
+  - type: textarea
+    id: log
+    attributes:
+      label: Console output
+      description: Errors from the Unity Console, with their stack traces. The Strata window in Play Mode shows the state of every scene.
+      render: text
