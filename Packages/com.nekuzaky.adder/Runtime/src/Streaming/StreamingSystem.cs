@@ -36,6 +36,9 @@ namespace Nekuzaky.Adder
 
         private static readonly List<StreamingZone> _zones = new();
         private static readonly List<StreamingSource> _sources = new();
+
+        // Zones in range, for the budget: an admission looks at these, not at the whole world.
+        private static readonly List<StreamingZone> _inRange = new();
         private static Vector3[] _positions = new Vector3[4];
         private static Vector3[] _predicted = new Vector3[4];
         private static readonly Unity.Profiling.ProfilerMarker _tickMarker = new("Adder.Streaming");
@@ -59,6 +62,7 @@ namespace Nekuzaky.Adder
         {
             _zones.Clear();
             _sources.Clear();
+            _inRange.Clear();
             _cursor = 0;
         }
 
@@ -67,7 +71,21 @@ namespace Nekuzaky.Adder
             if (!_zones.Contains(zone)) _zones.Add(zone);
         }
 
-        public static void Unregister(StreamingZone zone) => _zones.Remove(zone);
+        public static void Unregister(StreamingZone zone)
+        {
+            _zones.Remove(zone);
+            _inRange.Remove(zone);
+        }
+
+        /// <summary>Keeps the list of zones in range in step with <see cref="StreamingZone.IsInRange"/>.</summary>
+        public static void SetInRange(StreamingZone zone, bool inRange)
+        {
+            if (inRange)
+            {
+                if (!_inRange.Contains(zone)) _inRange.Add(zone);
+            }
+            else _inRange.Remove(zone);
+        }
 
         public static void Register(StreamingSource source)
         {
@@ -108,10 +126,10 @@ namespace Nekuzaky.Adder
             if (maxZones <= 0) return true;
             var inRange = 0;
             StreamingZone farthest = null;
-            for (var i = 0; i < _zones.Count; i++)
+            for (var i = 0; i < _inRange.Count; i++)
             {
-                var other = _zones[i];
-                if (other == zone || !other.IsInRange) continue;
+                var other = _inRange[i];
+                if (other == zone) continue;
                 inRange++;
                 if (farthest == null || other.LastSqrDistance > farthest.LastSqrDistance) farthest = other;
             }

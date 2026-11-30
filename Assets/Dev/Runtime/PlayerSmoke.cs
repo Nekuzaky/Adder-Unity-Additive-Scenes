@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,6 +23,10 @@ namespace Nekuzaky.Adder.Dev
         private readonly HashSet<string> _proxies = new();
         private readonly List<string> _failures = new();
         private int _frames;
+        private ProfilerRecorder _tick;
+        private ProfilerRecorder _streaming;
+        private readonly List<long> _tickTimes = new(1 << 16);
+        private readonly List<long> _streamingTimes = new(1 << 16);
 
         #endregion
 
@@ -32,14 +37,28 @@ namespace Nekuzaky.Adder.Dev
         private static void Begin()
         {
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-adderSmoke") < 0) return;
+            // A game's pace, so the costs are measured over the frames a player would see.
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 60;
             var host = new GameObject("[Adder Smoke]");
             DontDestroyOnLoad(host);
             host.AddComponent<PlayerSmoke>();
         }
 
-        private void OnEnable() => Application.logMessageReceived += OnLog;
+        private void OnEnable()
+        {
+            Application.logMessageReceived += OnLog;
+            // Adder's own Profiler markers: recorded in development builds, where the Profiler exists.
+            _tick = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Tick");
+            _streaming = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Streaming");
+        }
 
-        private void OnDisable() => Application.logMessageReceived -= OnLog;
+        private void OnDisable()
+        {
+            Application.logMessageReceived -= OnLog;
+            _tick.Dispose();
+            _streaming.Dispose();
+        }
 
         private IEnumerator Start()
         {
@@ -62,6 +81,8 @@ namespace Nekuzaky.Adder.Dev
             if (Debug.isDebugBuild && overlay == null) _failures.Add("The debug overlay is missing from a development build.");
             if (!Debug.isDebugBuild && overlay != null) _failures.Add("The debug overlay is still there in a release build.");
 
+            ReportCost("Adder.Tick", _tickTimes);
+            ReportCost("Adder.Streaming", _streamingTimes);
             var verdict = _failures.Count == 0 ? "PASS" : "FAIL";
             Debug.Log($"[Smoke] {verdict}: {_frames} frames, {_chunks.Count} chunks and {_proxies.Count} proxies loaded, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads, {_failures.Count} failure(s).");
             foreach (var failure in _failures) Debug.Log("[Smoke] " + failure);
@@ -76,6 +97,8 @@ namespace Nekuzaky.Adder.Dev
         private void Check()
         {
             _frames++;
+            if (_tick.Valid && _tickTimes.Count < _tickTimes.Capacity) _tickTimes.Add(_tick.LastValue);
+            if (_streaming.Valid && _streamingTimes.Count < _streamingTimes.Capacity) _streamingTimes.Add(_streaming.LastValue);
             Adder.GetScenes(_scenes);
             foreach (var (path, state, references) in _scenes)
             {
@@ -97,6 +120,26 @@ namespace Nekuzaky.Adder.Dev
             var loaded = 0;
             foreach (var (_, state, _) in _scenes) loaded += state == SceneState.Loaded ? 1 : 0;
             Debug.Log($"[Smoke] {time:0}s: {loaded} scenes loaded, busy {Adder.IsBusy}, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads.");
+        }
+
+        private static void ReportCost(string marker, List<long> nanoseconds)
+        {
+            if (nanoseconds.Count == 0)
+            {
+                Debug.Log($"[Smoke] {marker}: not recorded (release builds have no Profiler).");
+                return;
+            }
+            // Frames over 0.5 ms, before sorting: when they happen tells what they are.
+            var slow = new List<string>();
+            for (var i = 0; i < nanoseconds.Count && slow.Count < 8; i++)
+            {
+                if (nanoseconds[i] > 500_000) slow.Add($"frame {i} ({nanoseconds[i] / 1000.0:0} µs)");
+            }
+            if (slow.Count > 0) Debug.Log($"[Smoke] {marker} over 0.5 ms: {string.Join(", ", slow)}.");
+            nanoseconds.Sort();
+            var sum = 0L;
+            foreach (var value in nanoseconds) sum += value;
+            Debug.Log($"[Smoke] {marker}: mean {sum / nanoseconds.Count / 1000.0:0.0} µs, p99 {nanoseconds[(int)(nanoseconds.Count * 0.99)] / 1000.0:0.0} µs, max {nanoseconds[nanoseconds.Count - 1] / 1000.0:0.0} µs over {nanoseconds.Count} frames.");
         }
 
         private void Fail(string message)

@@ -51,7 +51,16 @@ namespace Nekuzaky.Adder
         public static bool ShowAllGizmos { get; set; }
 
         /// <summary>True while a source is in range: the zone wants its set (see <see cref="HoldsSet"/>).</summary>
-        public bool IsInRange { get; private set; }
+        public bool IsInRange
+        {
+            get => _inRange;
+            private set
+            {
+                if (_inRange == value) return;
+                _inRange = value;
+                StreamingSystem.SetInRange(this, value);
+            }
+        }
 
         /// <summary>True while the zone holds a load of its set (it may wait for its proxy to come in before releasing it).</summary>
         public bool HoldsSet { get; private set; }
@@ -70,6 +79,7 @@ namespace Nekuzaky.Adder
         private double _inRangeSince;
         private LoadPriority _priority = LoadPriority.Normal;
         private bool _proxyNear;
+        private bool _inRange;
 
         /// <summary>Squared distance to the closest source at the last check, for the zone budget.</summary>
         internal float LastSqrDistance { get; private set; } = float.MaxValue;

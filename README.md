@@ -16,7 +16,7 @@
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=2fa9b8"></a>
   <img alt="Idle update: 4 µs for 100 scenes" src="https://img.shields.io/badge/idle%20update-4%20%C2%B5s%20%2F%20100%20scenes-3ddc84">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
-  <img alt="Tests: 109 EditMode, 17 PlayMode" src="https://img.shields.io/badge/tests-109%20EditMode%20%2B%2017%20PlayMode-38bdf8">
+  <img alt="Tests: 113 EditMode, 17 PlayMode" src="https://img.shields.io/badge/tests-113%20EditMode%20%2B%2017%20PlayMode-38bdf8">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b92a2"></a>
 </p>
@@ -110,8 +110,9 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
 - **Quick Setup.** Settings, boot set, Loading Screen, default fade and build list in one click.
 - **Inspectors that explain.** Every component has its own icon, a card saying what it does, a live status in Play
   Mode and fixes for what is wrong. Play Mode loads scenes that are not in the build yet; builds warn about them.
-- **Fast and allocation free.** About 4 µs per frame idle with 100 tracked scenes, no managed allocation per frame
-  (idle, loading, preloading or streaming), Profiler markers, all checked by tests.
+- **Fast and allocation free.** A 1000-zone world with proxies and four players streams for about 16 µs per frame
+  (0.1 % of a frame at 60 fps); in the built demo Adder takes 5 to 10 µs per frame. No managed allocation per frame
+  (idle, loading, preloading or streaming), Profiler markers, all checked by tests and benchmarks.
 - **Small, typed API.** `await Adder.Load(forest)`, `Adder.Switch(forest, cave)`, `Adder.Preload(next)`.
 
 ## Adder Studio
@@ -143,7 +144,7 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.1` at the end of the URL to pin a version.
+Add `#v0.4.2` at the end of the URL to pin a version.
 
 ## Quick start
 

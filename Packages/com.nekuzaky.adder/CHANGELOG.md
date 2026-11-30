@@ -3,6 +3,22 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-11-30
+
+### Changed
+
+- The zone budget looks only at the zones in range when a zone wants in, not at every zone: its worst case (every one
+  of 1000 zones wanting in) went from 0.32 ms to 0.04 ms per frame.
+
+### Verified
+
+- `BenchmarkTests`: a 1000-zone world with proxies and four players costs about 16 µs per frame for streaming and
+  4 µs for the scheduler, with or without a budget; streaming with proxies and a budget allocates nothing once stable.
+  The limits fail the tests if Adder gets several times slower.
+- `Tools/Smoke.ps1` reports the `Adder.Tick` and `Adder.Streaming` Profiler markers of the built demo at 60 fps:
+  5 µs and 10 µs on average, under 0.5 ms on every frame after start-up.
+- 113 EditMode and 17 PlayMode tests.
+
 ## [0.4.1] - 2026-11-30
 
 ### Fixed
