@@ -13,7 +13,8 @@ namespace Nekuzaky.Adder
 
         private void Update()
         {
-            StreamingSystem.Tick(Adder.Settings.m_zonesPerFrame);
+            TransitionPlayer.Tick(Time.unscaledDeltaTime, gameObject);
+            StreamingSystem.Tick(Adder.Settings.m_zonesPerFrame, Time.deltaTime);
             Adder.Tick();
         }
 

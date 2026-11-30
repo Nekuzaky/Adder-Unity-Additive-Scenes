@@ -37,7 +37,10 @@ namespace Nekuzaky.Adder
         private static readonly List<StreamingZone> _zones = new();
         private static readonly List<StreamingSource> _sources = new();
         private static Vector3[] _positions = new Vector3[4];
+        private static Vector3[] _predicted = new Vector3[4];
+        private static readonly Unity.Profiling.ProfilerMarker _tickMarker = new("Adder.Streaming");
         private static int _cursor;
+        private const int PathSteps = 4;
 
         #endregion
 
@@ -73,19 +76,25 @@ namespace Nekuzaky.Adder
 
         public static void Unregister(StreamingSource source) => _sources.Remove(source);
 
-        /// <summary>Checks up to <paramref name="budget"/> zones against every source.</summary>
-        public static void Tick(int budget)
+        /// <summary>
+        /// Checks up to <paramref name="budget"/> zones against every source. <paramref name="deltaTime"/> updates
+        /// the sources' velocities, used to load ahead of fast sources (0 leaves them as they are).
+        /// </summary>
+        public static void Tick(int budget, float deltaTime = 0f)
         {
             // Without a source nothing is known about the player: keep every zone as it is.
             if (_zones.Count == 0 || _sources.Count == 0) return;
 
-            CacheSourcePositions();
-            var count = Mathf.Min(Mathf.Max(1, budget), _zones.Count);
-            for (var i = 0; i < count; i++)
+            using (_tickMarker.Auto())
             {
-                if (_cursor >= _zones.Count) _cursor = 0;
-                var zone = _zones[_cursor++];
-                zone.Evaluate(ClosestSqrDistance(zone.WorldBounds));
+                CacheSourcePositions(deltaTime);
+                var count = Mathf.Min(Mathf.Max(1, budget), _zones.Count);
+                for (var i = 0; i < count; i++)
+                {
+                    if (_cursor >= _zones.Count) _cursor = 0;
+                    var zone = _zones[_cursor++];
+                    zone.Evaluate(ClosestSqrDistance(zone.WorldBounds));
+                }
             }
         }
 
@@ -101,19 +110,35 @@ namespace Nekuzaky.Adder
 
         #region Tools and Utilities
 
-        private static void CacheSourcePositions()
+        private static void CacheSourcePositions(float deltaTime)
         {
-            if (_positions.Length < _sources.Count) _positions = new Vector3[Mathf.NextPowerOfTwo(_sources.Count)];
-            for (var i = 0; i < _sources.Count; i++) _positions[i] = _sources[i].Position;
+            if (_positions.Length < _sources.Count)
+            {
+                _positions = new Vector3[Mathf.NextPowerOfTwo(_sources.Count)];
+                _predicted = new Vector3[_positions.Length];
+            }
+            for (var i = 0; i < _sources.Count; i++)
+            {
+                var source = _sources[i];
+                source.Sample(deltaTime);
+                _positions[i] = source.Position;
+                _predicted[i] = source.PredictedPosition;
+            }
         }
 
+        /// <summary>Closest distance from the box to the path of a source, from where it is to where it will be after its lookahead.</summary>
         private static float ClosestSqrDistance(Bounds bounds)
         {
             var closest = float.MaxValue;
             for (var i = 0; i < _sources.Count; i++)
             {
-                var distance = bounds.SqrDistance(_positions[i]);
-                if (distance < closest) closest = distance;
+                for (var step = 0; step <= PathSteps; step++)
+                {
+                    var point = Vector3.LerpUnclamped(_positions[i], _predicted[i], step / (float)PathSteps);
+                    var distance = bounds.SqrDistance(point);
+                    if (distance < closest) closest = distance;
+                    if (_positions[i] == _predicted[i]) break;
+                }
             }
             return closest;
         }

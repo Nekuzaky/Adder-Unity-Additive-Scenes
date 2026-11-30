@@ -45,6 +45,12 @@ namespace Nekuzaky.Adder.Editor
         public const string Shared = "diagram-3-fill";
         public const string Cost = "cpu";
         public const string Build = "stack";
+        public const string Map = "map";
+        public const string Settings = "gear-fill";
+        public const string Preload = "hourglass-bottom";
+        public const string Reference = "link-45deg";
+        public const string Transition = "circle-half";
+        public const string Events = "lightning-fill";
 
         /// <summary>The Adder stylesheet.</summary>
         public static StyleSheet StyleSheet => AssetDatabase.LoadAssetAtPath<StyleSheet>($"{Root}/Adder.uss");

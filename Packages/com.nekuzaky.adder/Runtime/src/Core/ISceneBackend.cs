@@ -10,6 +10,16 @@ namespace Nekuzaky.Adder
         float Progress { get; }
     }
 
+    /// <summary>A load started without activation: it stops when the scene is in memory, until <see cref="Activate"/>.</summary>
+    public interface IPreloadHandle : ISceneHandle
+    {
+        /// <summary>True once the scene is in memory and waits for activation.</summary>
+        bool IsReady { get; }
+
+        /// <summary>Lets the scene finish: its objects are created and it becomes loaded.</summary>
+        void Activate();
+    }
+
     /// <summary>
     /// What Adder uses to load and unload scenes. The default backend wraps <c>SceneManager</c>; implement
     /// this to load scenes from Addressables or asset bundles, and install it with <see cref="Adder.SetBackend"/>.
@@ -31,5 +41,12 @@ namespace Nekuzaky.Adder
 
         /// <summary>Starts releasing assets nothing references any more. May return null.</summary>
         ISceneHandle UnloadUnusedAssets();
+    }
+
+    /// <summary>A backend that can preload scenes (load them without activating them). Backends without it load preloaded scenes fully.</summary>
+    public interface IPreloadSceneBackend : ISceneBackend
+    {
+        /// <summary>Starts loading a scene additively, stopping before activation. Returns null if the scene cannot be loaded.</summary>
+        IPreloadHandle Preload(string path);
     }
 }

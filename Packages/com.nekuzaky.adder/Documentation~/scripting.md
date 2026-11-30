@@ -12,7 +12,18 @@ AdderOperation Adder.SwitchTo(SceneSet to);              // every non-persistent
 AdderOperation Adder.UnloadAll(bool includePersistent = false);
 AdderOperation Adder.LoadScene(string path);              // one scene, reference counted with the sets
 AdderOperation Adder.UnloadScene(string path);
+
+AdderOperation Adder.Load(SceneSet set, LoadPriority priority);   // High loads before the others
+AdderOperation Adder.Preload(SceneSet set);                         // into memory, not activated
+AdderOperation Adder.Activate(SceneSet set);                        // finish a preload (or load)
+AdderOperation Adder.CancelPreload(SceneSet set);
+
+TransitionOperation Adder.SwitchTo(SceneSet to, AdderTransition transition);
+TransitionOperation Adder.Load(SceneSet set, AdderTransition transition);
+TransitionOperation Adder.Transition(AdderTransition transition, Func<AdderOperation> request);
 ```
+
+See [Transitions and preloading](transitions.md).
 
 Requests never block and never load anything themselves: they change how many holders each scene has, and Adder
 moves the scenes on the next frames. So you can call them freely, in any order:
@@ -29,6 +40,9 @@ away from another set.
 A `AdderOperation` is done when every scene it asked for reached its goal, or when a later request changed that goal.
 
 ```csharp
+// async / await (continues on the main thread)
+await Adder.Load(level);
+
 // Coroutine
 yield return Adder.Load(level);
 
@@ -54,12 +68,19 @@ LoadingScreen.Track(Adder.SwitchTo(level));
 bool Adder.IsBusy;                    // a scene moves, or unused assets are being released
 float Adder.Progress;                 // average of the requests in flight, 1 when idle
 bool Adder.IsLoaded(SceneSet set);
+bool Adder.IsPreloaded(SceneSet set);
+bool Adder.IsTransitioning;
+void Adder.GetLoadedSets(List<SceneSet> result);
+SceneSet Adder.Find(string idOrName);                   // sets in memory, then the catalog
 SceneState Adder.GetState(string path);
 void Adder.GetScenes(List<(string path, SceneState state, int references)> result);
 
 AdderStats Adder.Stats;                // loads, unloads, failures, durations, recent events
 
 event Action<string> Adder.SceneLoaded;
+event Action<string> Adder.SceneUnloading;              // right before an unload, objects still there
+event Action<SceneSet> Adder.SetLoaded;                 // every scene of the set (and includes) is loaded
+event Action<SceneSet> Adder.SetUnloaded;
 event Action<string> Adder.SceneUnloaded;
 event Action<bool> Adder.BusyChanged;
 ```
@@ -85,7 +106,30 @@ var set = SceneSet.Create("Arena", "Assets/Arena/SC_Arena.unity", "Assets/Arena/
 yield return Adder.Load(set);
 ```
 
-## Custom backends: Addressables, asset bundles
+## Saves
+
+```csharp
+string json = Adder.CaptureState().ToJson();
+Adder.RestoreState(AdderState.FromJson(json));
+```
+
+See [Project settings and startup](settings.md).
+
+## Addressables
+
+Adder ships an Addressables backend, compiled when the Addressables package is installed. Mark your scenes
+Addressable (their default address is their path, which is what Scene Sets use) and install it before the first
+request:
+
+```csharp
+Adder.SetBackend(new AddressablesSceneBackend());
+```
+
+Scenes that are not Addressable still load from the build's scene list (`m_fallbackToBuildScenes`). Preloading works
+through `activateOnLoad: false`. The backend is compiled against Addressables 5.0 but not yet tested with real
+Addressable content: report anything odd.
+
+## Custom backends: asset bundles, your own loader
 
 Adder loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode. To load scenes from
 Addressables, implement the interface and install it before the first request:

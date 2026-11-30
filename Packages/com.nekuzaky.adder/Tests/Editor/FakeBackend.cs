@@ -7,7 +7,7 @@ namespace Nekuzaky.Adder.Tests
     /// A scene backend that only records what it is asked. Loads and unloads finish when the test says so,
     /// so every test controls time exactly.
     /// </summary>
-    internal sealed class FakeBackend : ISceneBackend
+    internal sealed class FakeBackend : IPreloadSceneBackend
     {
         #region Public
 
@@ -42,6 +42,19 @@ namespace Nekuzaky.Adder.Tests
             });
         }
 
+        public IPreloadHandle Preload(string path)
+        {
+            if (m_missing.Contains(path)) return null;
+            m_log.Add("preload " + path);
+            var handle = new FakeHandle(() =>
+            {
+                m_loaded.Add(path);
+                m_peakLoaded = Math.Max(m_peakLoaded, m_loaded.Count);
+            }, preload: true);
+            m_pending.Add(handle);
+            return handle;
+        }
+
         public ISceneHandle Unload(string path)
         {
             if (!m_loaded.Contains(path)) return null;
@@ -62,13 +75,20 @@ namespace Nekuzaky.Adder.Tests
             return Start(() => { });
         }
 
-        /// <summary>Finishes every load and unload in flight.</summary>
+        /// <summary>Finishes every load and unload in flight. Preloads stop when ready, until activated.</summary>
         public void CompleteAll()
         {
             var pending = m_pending.ToArray();
             m_pending.Clear();
-            foreach (var handle in pending) handle.Complete();
+            foreach (var handle in pending)
+            {
+                handle.Complete();
+                if (!handle.IsDone) m_pending.Add(handle);
+            }
         }
+
+        /// <summary>Handles still running: preloads waiting for activation are not counted.</summary>
+        public int Running => m_pending.FindAll(handle => !handle.IsReady || handle.Activated).Count;
 
         #endregion
 
@@ -85,7 +105,7 @@ namespace Nekuzaky.Adder.Tests
         #endregion
     }
 
-    internal sealed class FakeHandle : ISceneHandle
+    internal sealed class FakeHandle : IPreloadHandle
     {
         #region Public
 
@@ -93,23 +113,41 @@ namespace Nekuzaky.Adder.Tests
 
         public float Progress { get; set; }
 
+        public bool IsReady { get; private set; }
+
+        public bool Activated { get; private set; }
+
         #endregion
 
 
         #region Private and Protected
 
         private readonly Action _onComplete;
+        private readonly bool _preload;
 
         #endregion
 
 
         #region Main API
 
-        public FakeHandle(Action onComplete) => _onComplete = onComplete;
+        public FakeHandle(Action onComplete, bool preload = false)
+        {
+            _onComplete = onComplete;
+            _preload = preload;
+        }
 
+        public void Activate() => Activated = true;
+
+        /// <summary>Finishes the operation, or for a preload not activated yet, brings it to ready.</summary>
         public void Complete()
         {
             if (IsDone) return;
+            if (_preload && !Activated)
+            {
+                IsReady = true;
+                Progress = 0.9f;
+                return;
+            }
             IsDone = true;
             Progress = 1f;
             _onComplete();

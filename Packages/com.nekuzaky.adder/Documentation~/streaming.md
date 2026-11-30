@@ -22,6 +22,31 @@ Select a zone to see its box (blue), its load distance (green) and its unload di
 and drag the box handles to resize it. **Fit To Open Set** sizes the box to the renderers of the set's scenes when
 they are open in the editor.
 
+## Prediction, thrashing and priority
+
+- **Lookahead** (on the Streaming Source, 1 s by default): zones also load along the path the source will take in that
+  many seconds at its current speed, so a car or a falling player never outruns the streaming. Speeds above Maximum
+  Speed (a teleport, a respawn) are ignored.
+- **Minimum Loaded Time** (on the zone, 3 s by default): once loaded, a zone keeps its set at least this long even if
+  the source leaves at once, so a player going back and forth across a border does not reload it every time.
+- **Priority**: the zone a source stands in requests its set with high priority, so it loads before the zones around.
+  Other zones use their set's priority.
+
+For levels of detail, use two zones on the same area: a large one loading a light set (impostors, far terrain) and a
+small one loading the full set. Shared scenes load once.
+
+## Editor streaming
+
+The **Editor streaming** toggle of the Adder overlay (Scene view) does the same in Edit Mode around the Scene view
+camera: fly through the world and the sets near you open, the far ones close. It only closes scenes it opened, never a
+scene with unsaved changes, the active scene, or a scene that holds Streaming Zones.
+
+## Generating zones
+
+Select Scene Sets in the Project window, then **Tools > Adder > Create Streaming Zones For Selected Sets**: each gets a
+zone in the active scene, its box fitted to the renderers and colliders of the set's scenes (opened for a moment if
+needed), with distances that scale with its size.
+
 ## Cost
 
 Zones are checked in turn, **Zones Per Frame** at a time (16 by default, in `Adder.Settings`), with plain box

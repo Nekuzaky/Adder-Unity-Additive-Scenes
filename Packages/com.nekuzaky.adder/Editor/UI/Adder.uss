@@ -338,6 +338,7 @@
 .ad-cell--good { color: rgb(96, 190, 132); }
 .ad-cell--warn { color: rgb(222, 170, 72); }
 .ad-cell--bad { color: rgb(226, 96, 96); }
+.ad-cell--info { color: rgb(92, 166, 214); }
 .ad-cell--right { -unity-text-align: middle-right; }
 
 /* Inspectors */

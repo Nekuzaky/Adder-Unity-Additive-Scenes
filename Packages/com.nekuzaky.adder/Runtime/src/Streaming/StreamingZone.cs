@@ -32,15 +32,29 @@ namespace Nekuzaky.Adder
         [Tooltip("The set unloads when every source is farther than this from the box. Keep it above the load distance.")]
         [Min(0f)] public float m_unloadDistance = 40f;
 
+        [Tooltip("Keep the set loaded at least this long, in seconds, even if the source leaves at once: no load and unload over and over.")]
+        [Min(0f)] public float m_minimumLoadedTime = 3f;
+
         [Space(10), Header("Events")]
         public UnityEvent m_onLoaded = new();
         public UnityEvent m_onUnloaded = new();
+
+        /// <summary>Draw every zone's gizmos, not only the selected ones (the Adder overlay of the Scene view).</summary>
+        public static bool ShowAllGizmos { get; set; }
 
         /// <summary>True while the zone holds its set (a source is in range).</summary>
         public bool IsInRange { get; private set; }
 
         /// <summary>The box in world space, including rotation and scale.</summary>
         public Bounds WorldBounds => ComputeWorldBounds();
+
+        #endregion
+
+
+        #region Private and Protected
+
+        private double _inRangeSince;
+        private LoadPriority _priority = LoadPriority.Normal;
 
         #endregion
 
@@ -61,7 +75,17 @@ namespace Nekuzaky.Adder
 
         private void OnValidate() => m_unloadDistance = Mathf.Max(m_unloadDistance, m_loadDistance);
 
+        private void OnDrawGizmos()
+        {
+            if (ShowAllGizmos) DrawGizmos();
+        }
+
         private void OnDrawGizmosSelected()
+        {
+            if (!ShowAllGizmos) DrawGizmos();
+        }
+
+        private void DrawGizmos()
         {
             var bounds = WorldBounds;
             Gizmos.color = new Color(0.25f, 0.8f, 1f, 0.9f);
@@ -78,8 +102,15 @@ namespace Nekuzaky.Adder
         #region Main API
 
         /// <summary>Applies the hysteresis rule for the closest source, at a squared distance from the box.</summary>
-        internal void Evaluate(float sqrDistance) =>
-            SetInRange(StreamingSystem.ShouldBeLoaded(IsInRange, sqrDistance, m_loadDistance, m_unloadDistance));
+        internal void Evaluate(float sqrDistance)
+        {
+            var inRange = StreamingSystem.ShouldBeLoaded(IsInRange, sqrDistance, m_loadDistance, m_unloadDistance);
+            if (!inRange && IsInRange && AdderStats.Now - _inRangeSince < m_minimumLoadedTime) return;
+
+            // The zone the player stands in loads before the ones around it.
+            _priority = sqrDistance <= 0f ? LoadPriority.High : m_sceneSet != null ? m_sceneSet.m_priority : LoadPriority.Normal;
+            SetInRange(inRange);
+        }
 
         #endregion
 
@@ -93,10 +124,12 @@ namespace Nekuzaky.Adder
 
             if (inRange)
             {
-                Adder.Load(m_sceneSet).Completed += OnLoadCompleted;
+                _inRangeSince = AdderStats.Now;
+                Adder.Load(m_sceneSet, _priority).Completed += OnLoadCompleted;
                 return;
             }
-            Adder.Unload(m_sceneSet);
+            // Adder.UnloadAll may already have released it.
+            if (Adder.IsLoaded(m_sceneSet)) Adder.Unload(m_sceneSet);
             m_onUnloaded.Invoke();
         }
 

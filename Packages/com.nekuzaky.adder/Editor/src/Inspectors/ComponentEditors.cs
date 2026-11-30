@@ -122,4 +122,112 @@ namespace Nekuzaky.Adder.Editor
 
         #endregion
     }
+
+    /// <summary>Loading Screen: the live state in Play Mode, and a warning without a panel to draw on.</summary>
+    [CustomEditor(typeof(LoadingScreen))]
+    internal sealed class LoadingScreenEditor : UnityEditor.Editor
+    {
+        #region Unity API
+
+        public override VisualElement CreateInspectorGUI()
+        {
+            var screen = (LoadingScreen)target;
+            var root = InspectorKit.Begin(this, "LoadingScreen", "Loading Screen", "A ready-made loading screen. It shows for requests given to LoadingScreen.Track, Scene Set Loaders with Show Loading Screen, and transitions.", AdderLinks.Components);
+            root.Add(InspectorKit.Status(() => !Application.isPlaying ? (null, null, null) : screen.IsVisible ? (Glyphs.Loading, $"Visible, {screen.Progress:P0}", "busy") : (Glyphs.Ok, "Hidden", "idle")));
+            root.Add(InspectorKit.Problems(() => $"{screen.m_panelSettings != null}{screen.transform.parent == null}", container =>
+            {
+                if (screen.m_panelSettings == null && AdderProjectSettings.Instance?.m_panelSettings == null)
+                    container.Add(Ui.Problem("No Panel Settings: the screen has nothing to draw on.", "Use Adder's", () =>
+                    {
+                        Undo.RecordObject(screen, "Assign Panel Settings");
+                        screen.m_panelSettings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>("Packages/com.nekuzaky.adder/Runtime/UI/AdderPanelSettings.asset");
+                    }));
+                if (screen.m_dontDestroyOnLoad && screen.transform.parent != null)
+                    container.Add(Ui.Problem("Dont Destroy On Load only works on a root object: move the screen to the root of its scene.", tone: "info"));
+            }));
+            return root;
+        }
+
+        #endregion
+    }
+
+    /// <summary>Scene Events: which sets contain this scene.</summary>
+    [CustomEditor(typeof(SceneEvents))]
+    internal sealed class SceneEventsEditor : UnityEditor.Editor
+    {
+        #region Unity API
+
+        public override VisualElement CreateInspectorGUI()
+        {
+            var events = (SceneEvents)target;
+            var root = InspectorKit.Begin(this, "SceneEvents", "Scene Events", "Unity Events for this scene: when a set that contains it finished loading, and right before it unloads.", AdderLinks.Components);
+            var path = events.gameObject.scene.path;
+            var sets = SceneSetTools.FindAll().FindAll(set =>
+            {
+                var scenes = new System.Collections.Generic.List<string>();
+                set.CollectScenes(scenes);
+                return scenes.Contains(path);
+            });
+            root.Add(sets.Count == 0
+                ? Ui.Problem("No Scene Set contains this scene yet: On Set Loaded will not be called.", tone: "info")
+                : Ui.Help("Sets that contain this scene: " + string.Join(", ", sets.ConvertAll(set => set.name))));
+            return root;
+        }
+
+        #endregion
+    }
+
+    /// <summary>Scene Object Id: the id, with a copy button and a warning about changing it.</summary>
+    [CustomEditor(typeof(SceneObjectId))]
+    internal sealed class SceneObjectIdEditor : UnityEditor.Editor
+    {
+        #region Unity API
+
+        public override VisualElement CreateInspectorGUI()
+        {
+            var sceneObject = (SceneObjectId)target;
+            var root = Ui.Box("ad-inspector");
+            Glyphs.Style(root);
+            root.Add(InspectorKit.Card("SceneObjectId", "Scene Object Id", "Lets objects in other scenes reference this one with a Cross Scene Reference. Added for you when you assign it to one.", AdderLinks.References));
+            var row = Ui.Box("ad-field-row");
+            var id = new TextField("Id") { value = sceneObject.Id, isReadOnly = true };
+            id.AddToClassList(BaseField<string>.alignedFieldUssClassName);
+            id.style.flexGrow = 1f;
+            row.Add(id);
+            row.Add(Ui.IconButton(Glyphs.Reference, "Copy the id", () => EditorGUIUtility.systemCopyBuffer = sceneObject.Id, "ad-button--small"));
+            root.Add(row);
+            root.Add(Ui.Help("Removing this component or changing its id breaks the cross-scene references to this object."));
+            return root;
+        }
+
+        #endregion
+    }
+
+    /// <summary>Transition asset: what it does, in words.</summary>
+    [CustomEditor(typeof(AdderTransition))]
+    internal sealed class AdderTransitionEditor : UnityEditor.Editor
+    {
+        #region Unity API
+
+        public override VisualElement CreateInspectorGUI()
+        {
+            var transition = (AdderTransition)target;
+            var root = InspectorKit.Begin(this, "AdderTransition", "Transition", "Fades out, changes the scenes (with the Loading Screen if asked), fades back in. Use it in Scene Set Loaders or Adder.SwitchTo(set, transition).", AdderLinks.Transitions);
+            var summary = Ui.Help(string.Empty);
+            root.Add(summary);
+            summary.schedule.Execute(() => summary.text = Describe(transition)).Every(300);
+            summary.text = Describe(transition);
+            return root;
+        }
+
+        #endregion
+
+
+        #region Tools and Utilities
+
+        private static string Describe(AdderTransition transition) =>
+            $"Fade out in {transition.m_fadeOutDuration:0.##} s, {(transition.m_showLoadingScreen ? "show the Loading Screen" : "stay covered")} at least {transition.m_minimumDuration:0.##} s while the scenes change{(transition.m_pauseTime ? " (game paused)" : string.Empty)}, fade in in {transition.m_fadeInDuration:0.##} s.";
+
+        #endregion
+    }
 }

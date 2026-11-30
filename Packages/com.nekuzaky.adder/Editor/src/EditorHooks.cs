@@ -18,12 +18,21 @@ namespace Nekuzaky.Adder.Editor
         {
             SceneReference.GuidResolver = AssetDatabase.GUIDToAssetPath;
             UnitySceneBackend.EditorLoader = LoadInPlayMode;
+            SceneObjectId.DirtyMarker = MarkDirty;
         }
 
         #endregion
 
 
         #region Tools and Utilities
+
+        private static void MarkDirty(SceneObjectId id)
+        {
+            if (Application.isPlaying || id == null) return;
+            EditorUtility.SetDirty(id);
+            var scene = id.gameObject.scene;
+            if (scene.IsValid() && !string.IsNullOrEmpty(scene.path)) EditorSceneManager.MarkSceneDirty(scene);
+        }
 
         private static AsyncOperation LoadInPlayMode(string path)
         {

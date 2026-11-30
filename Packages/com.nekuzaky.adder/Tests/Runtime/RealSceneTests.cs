@@ -94,6 +94,7 @@ namespace Nekuzaky.Adder.PlayTests
             zone.m_size = Vector3.one * 10f;
             zone.m_loadDistance = 5f;
             zone.m_unloadDistance = 10f;
+            zone.m_minimumLoadedTime = 0f;
             var player = new GameObject("Player");
             player.transform.position = new Vector3(8f, 0f, 0f);
             player.AddComponent<StreamingSource>();
@@ -153,6 +154,9 @@ namespace Nekuzaky.Adder.PlayTests
         public const string Lighting = Folder + "/Lighting.unity";
         public const string Gameplay = Folder + "/Gameplay.unity";
 
+        /// <summary>The Scene Object Id of "Geometry Root", for cross-scene reference tests.</summary>
+        public const string GeometryRootId = "geometry-root-id";
+
         #endregion
 
 
@@ -162,9 +166,16 @@ namespace Nekuzaky.Adder.PlayTests
         {
 #if UNITY_EDITOR
             if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "AdderPlayTests");
-            CreateScene(Geometry, "Geometry Root");
+            WriteScene(Geometry, "Geometry Root", GeometryRootId);
             CreateScene(Lighting, "Lighting Root");
             CreateScene(Gameplay, "Gameplay Root");
+            // In the build list, so SceneManager loads them (the editor-only loader cannot preload).
+            var scenes = new System.Collections.Generic.List<UnityEditor.EditorBuildSettingsScene>(UnityEditor.EditorBuildSettings.scenes);
+            foreach (var path in new[] { Geometry, Lighting, Gameplay })
+            {
+                if (!scenes.Exists(scene => scene.path == path)) scenes.Add(new UnityEditor.EditorBuildSettingsScene(path, enabled: true));
+            }
+            UnityEditor.EditorBuildSettings.scenes = scenes.ToArray();
 #endif
         }
 
@@ -172,6 +183,7 @@ namespace Nekuzaky.Adder.PlayTests
         {
 #if UNITY_EDITOR
             AssetDatabase.DeleteAsset(Folder);
+            UnityEditor.EditorBuildSettings.scenes = System.Array.FindAll(UnityEditor.EditorBuildSettings.scenes, scene => !scene.path.StartsWith(Folder));
 #endif
         }
 
@@ -184,9 +196,9 @@ namespace Nekuzaky.Adder.PlayTests
         private static void CreateScene(string path, string rootName) => WriteScene(path, rootName);
 
         /// <summary>Writes a scene file with one root object, without touching the scenes open in the editor.</summary>
-        internal static void WriteScene(string path, string rootName)
+        internal static void WriteScene(string path, string rootName, string objectId = null)
         {
-            var lines = new[]
+            var lines = new System.Collections.Generic.List<string>
             {
                 "%YAML 1.1",
                 "%TAG !u! tag:unity3d.com,2011:",
@@ -196,6 +208,7 @@ namespace Nekuzaky.Adder.PlayTests
                 "  serializedVersion: 6",
                 "  m_Component:",
                 "  - component: {fileID: 200}",
+                objectId != null ? "  - component: {fileID: 300}" : null,
                 "  m_Layer: 0",
                 "  m_Name: " + rootName,
                 "  m_TagString: Untagged",
@@ -221,6 +234,27 @@ namespace Nekuzaky.Adder.PlayTests
                 "  m_Roots:",
                 "  - {fileID: 200}",
             };
+            if (objectId != null)
+            {
+                var script = UnityEditor.AssetDatabase.AssetPathToGUID("Packages/com.nekuzaky.adder/Runtime/src/References/SceneObjectId.cs");
+                lines.AddRange(new[]
+                {
+                    "--- !u!114 &300",
+                    "MonoBehaviour:",
+                    "  m_ObjectHideFlags: 0",
+                    "  m_CorrespondingSourceObject: {fileID: 0}",
+                    "  m_PrefabInstance: {fileID: 0}",
+                    "  m_PrefabAsset: {fileID: 0}",
+                    "  m_GameObject: {fileID: 100}",
+                    "  m_Enabled: 1",
+                    "  m_EditorHideFlags: 0",
+                    "  m_Script: {fileID: 11500000, guid: " + script + ", type: 3}",
+                    "  m_Name: ",
+                    "  m_EditorClassIdentifier: ",
+                    "  _id: " + objectId,
+                });
+            }
+            lines.RemoveAll(line => line == null);
             System.IO.File.WriteAllText(path, string.Join("\n", lines) + "\n");
             UnityEditor.AssetDatabase.ImportAsset(path, UnityEditor.ImportAssetOptions.ForceSynchronousImport);
         }

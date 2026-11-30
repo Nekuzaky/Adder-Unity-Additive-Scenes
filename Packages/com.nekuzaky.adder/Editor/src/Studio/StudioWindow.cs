@@ -31,7 +31,8 @@ namespace Nekuzaky.Adder.Editor
         public const int SetsTab = 0;
         public const int LiveTab = 1;
         public const int StreamingTab = 2;
-        public const int AuditTab = 3;
+        public const int MapTab = 3;
+        public const int AuditTab = 4;
 
         #endregion
 
@@ -66,6 +67,7 @@ namespace Nekuzaky.Adder.Editor
             _views.Add(_sets);
             _views.Add(new LiveView());
             _views.Add(new StreamingView());
+            _views.Add(new MapView());
             _views.Add(_audit);
 
             root.Add(BuildHeader());
@@ -147,6 +149,7 @@ namespace Nekuzaky.Adder.Editor
             AddTab(header, Glyphs.Sets, "Scene Sets", SetsTab);
             AddTab(header, Glyphs.Live, "Live", LiveTab);
             AddTab(header, Glyphs.Streaming, "Streaming", StreamingTab);
+            AddTab(header, Glyphs.Map, "Map", MapTab);
             var audit = AddTab(header, Glyphs.Warning, "Audit", AuditTab);
             _auditBadge = Ui.Styled(string.Empty, "ad-tab-badge");
             audit.Add(_auditBadge);
@@ -155,6 +158,8 @@ namespace Nekuzaky.Adder.Editor
             header.Add(Ui.Spacer());
             _modePill = Ui.Styled("Edit Mode", "ad-pill");
             header.Add(_modePill);
+            header.Add(Ui.IconButton(Glyphs.Fix, "Quick Setup: settings, boot set, loading screen, build", QuickSetupWindow.Open, "ad-button--flat"));
+            header.Add(Ui.IconButton(Glyphs.Settings, "Project Settings > Adder", () => SettingsService.OpenProjectSettings("Project/Adder"), "ad-button--flat"));
             header.Add(Ui.IconButton(Glyphs.Docs, "Documentation", OpenDocumentation, "ad-button--flat"));
             header.Add(Ui.IconButton(Glyphs.GitHub, "GitHub repository", () => Application.OpenURL(RepositoryUrl), "ad-button--flat"));
             header.Add(Ui.IconButton(Glyphs.Coffee, "Support the project", () => Application.OpenURL(CoffeeUrl), "ad-button--flat"));

@@ -9,6 +9,9 @@ namespace Nekuzaky.Adder
         public const string SceneSets = Docs + "scene-sets.md";
         public const string Streaming = Docs + "streaming.md";
         public const string Components = Docs + "components.md";
+        public const string Settings = Docs + "settings.md";
+        public const string Transitions = Docs + "transitions.md";
+        public const string References = Docs + "cross-scene-references.md";
 
         #endregion
     }

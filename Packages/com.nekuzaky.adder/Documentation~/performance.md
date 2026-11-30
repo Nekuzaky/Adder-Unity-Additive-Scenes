@@ -18,6 +18,10 @@ Adder's job is to make additive loading cheap and predictable. What it does:
 - **Cheap per frame.** An idle update with 100 tracked scenes takes about 4 microseconds in the editor. Streaming
   checks a fixed number of zones per frame with box distances, so 10 zones or 10 000 cost the same per frame.
 - **No physics.** Streaming does not use colliders or triggers, so it adds nothing to the physics step.
+- **Priorities.** The zone the player stands in, and high priority sets, load before the rest.
+- **Preloading.** Read the next level while the player is busy, activate it in a fraction of the time.
+- **Profiler markers.** `Adder.Tick` and `Adder.Streaming` show in the Unity Profiler, so you see Adder's cost next
+  to the rest of the frame.
 
 ## Tips
 

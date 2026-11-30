@@ -14,6 +14,7 @@ Loads a Scene Set without code.
 | Mode | **Additive** adds the set. **Replace** calls `Adder.SwitchTo`: every non-persistent set goes, this one comes. |
 | Unload On Disable | Releases the set when the component is disabled or destroyed. |
 | Show Loading Screen | Shows the Loading Screen until the set is loaded (a Loading Screen component must be enabled). |
+| Transition | Fades out, loads, fades back in. The transition decides whether the Loading Screen shows. See [Transitions](transitions.md). |
 | On Loaded | Called when the set is loaded. |
 
 ## Streaming Zone
@@ -44,6 +45,20 @@ LoadingScreen.Track(Adder.SwitchTo(level));
 ```
 
 <img src="../../../docs/images/loading-screen.png" alt="The loading screen: a title, a green progress bar at 67% and a tip" width="100%">
+
+## Scene Events
+
+Unity Events for the scene the component is in:
+
+| Event | When |
+|---|---|
+| On Set Loaded | Adder finished loading a set that contains this scene: every scene of the set is there, cross-scene references resolve. |
+| On Scene Unloading | Right before Adder unloads this scene. Its objects still exist: save their state, stop sounds. |
+
+## Scene Object Id
+
+A stable id on an object, so other scenes can reference it. Added for you by cross-scene reference fields. See
+[Cross-scene references](cross-scene-references.md).
 
 ## Loading Progress
 

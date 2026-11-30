@@ -59,6 +59,7 @@ namespace Nekuzaky.Adder.Editor
         {
             SceneState.Loaded => Chip("Loaded", "good"),
             SceneState.Loading => Chip("Loading", "warn"),
+            SceneState.Ready => Chip("Preloaded", "info"),
             SceneState.Unloading => Chip("Unloading", "warn"),
             _ => Chip("Unloaded", null),
         };
@@ -67,6 +68,7 @@ namespace Nekuzaky.Adder.Editor
         {
             SceneState.Loaded => "ad-cell--good",
             SceneState.Loading or SceneState.Unloading => "ad-cell--warn",
+            SceneState.Ready => "ad-cell--info",
             _ => "ad-cell--dim",
         };
 

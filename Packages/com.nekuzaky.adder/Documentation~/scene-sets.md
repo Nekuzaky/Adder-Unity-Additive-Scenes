@@ -7,7 +7,9 @@ Set** or from the open scenes (**Tools > Adder > Create Scene Set From Open Scen
 |---|---|
 | Scenes | The scenes of the set, loaded in this order. References survive renames and moves (they store the scene's GUID). |
 | Active Scene | Index of the scene made active once the set is loaded: its lighting settings apply and `Instantiate` puts new objects in it. -1 keeps the current active scene. |
+| Includes | Other sets loaded with this one, before its own scenes: a shared terrain, the level's audio, a lighting set. Includes can include sets too; cycles are ignored. |
 | Persistent | Persistent sets survive `Adder.SwitchTo` and `Adder.UnloadAll`. Use it for the core scene with the player, managers, audio and UI. |
+| Priority | When several scenes wait, high priority ones load first. A request can override it: `Adder.Load(set, LoadPriority.High)`. |
 
 ## Sharing scenes
 
@@ -22,6 +24,10 @@ SO_Cave                    SC_Terrain, SC_Cave,   SC_Cave_Lighting
 
 `Adder.Switch(forest, cave)` keeps `SC_Terrain` loaded: its objects are not destroyed and created again, and no
 time is spent loading it.
+
+The same with **Includes**: make `SO_Terrain` a set of its own and include it in `SO_Forest` and `SO_Cave`. Each level
+then lists only its own scenes, and the terrain is shared the same way. Releasing a set gives back exactly the scenes
+its load took, even if its includes were edited in between.
 
 ## How a scene set loads
 

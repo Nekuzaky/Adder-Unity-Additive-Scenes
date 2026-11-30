@@ -33,11 +33,37 @@ Every Streaming Zone with its set, whether it is in range, the distance to the c
 distances, and every Streaming Source with its position. In Edit Mode it lists the zones of the open scenes. It also
 shows how many frames a full check of all zones takes with the current budget.
 
+### Map
+
+The streaming zones seen from above: their boxes (green when in range in Play Mode, blue when their set is open in
+Edit Mode), their load (green) and unload (orange) distances, and the sources as white dots with a line to where they
+are heading (the Scene view camera in blue in Edit Mode). Click a zone to select it and frame it in the Scene view.
+
 ### Audit
 
 Everything that would break a player build or waste time, in plain words, with fixes: sets with problems, scenes
 missing from the build (**Add All To Build**), zones without a set and open scenes with zones but no source, and the
 scenes shared between sets. The tab shows how many problems there are.
+
+## Scene view overlay
+
+The **Adder** overlay of the Scene view (Overlays menu, on by default):
+
+- a menu of every Scene Set with **Open** and **Add** buttons;
+- the sets open right now, each with a close button;
+- **Show all zones**: draw every Streaming Zone's box and distances, not only the selected one;
+- **Editor streaming**: open and close sets around the Scene view camera (see [Streaming](streaming.md));
+- a button to Adder Studio.
+
+## Workflows
+
+| Where | What it does |
+|---|---|
+| Tools > Adder > Quick Setup... | Settings, boot set, Loading Screen, default transition and build list in one click. |
+| Project window > Create > Adder > Scene Set From Selected Scenes | A set listing the selected scenes. |
+| Tools > Adder > Create Streaming Zones For Selected Sets | A zone per selected set, fitted to its content. |
+| Tools > Adder > Create Scene Set From Open Scenes | A set listing the open scenes, with the active scene selected. |
+| Edit > Project Settings > Adder | The project settings. |
 
 ## Inspectors
 
@@ -50,6 +76,10 @@ and, in Play Mode, a live status line:
   **Fit To Open Set** sizes the box to the set's renderers.
 - **Streaming Source**: how many zones are in range.
 - **Loading Progress**: whether Adder is busy, with the progress.
+- **Loading Screen**: visible or hidden, with the progress; fixes a missing panel.
+- **Scene Events**: which sets contain the scene.
+- **Scene Object Id**: the id, with a copy button.
+- **Transition**: what it does, in one sentence.
 
 The **Scene Set** inspector is the same panel as the Sets tab of the Studio, with the Open / Load buttons.
 
@@ -63,6 +93,8 @@ scene list: players could not load it. In Play Mode, a chip shows the scene's st
 | Menu | What it does |
 |---|---|
 | Tools > Adder > Adder Studio | Opens the Studio. |
+| Tools > Adder > Quick Setup... | Sets the project up. |
+| Tools > Adder > Create Streaming Zones For Selected Sets | A zone per selected set. |
 | Tools > Adder > Add Scene Sets To Build | Adds every scene of every set to the build's scene list. |
 | Tools > Adder > Create Scene Set From Open Scenes | Saves the open scenes as a new set, with the active scene selected. |
 | Tools > Adder > Documentation | Opens this documentation. |

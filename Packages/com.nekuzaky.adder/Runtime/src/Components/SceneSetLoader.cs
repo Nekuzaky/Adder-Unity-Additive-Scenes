@@ -43,11 +43,17 @@ namespace Nekuzaky.Adder
         [Tooltip("Show the Loading Screen (a Loading Screen component must be enabled) until the set is loaded.")]
         public bool m_showLoadingScreen;
 
+        [Tooltip("Fade out, load, fade back in. Empty: no transition. The transition's own option decides whether the Loading Screen shows.")]
+        public AdderTransition m_transition;
+
         [Space(10), Header("Events")]
         public UnityEvent m_onLoaded = new();
 
-        /// <summary>The request in flight or done, null before the first load.</summary>
+        /// <summary>The request in flight or done, null before the first load (and until the screen is covered with a transition).</summary>
         public AdderOperation Operation { get; private set; }
+
+        /// <summary>The transition in flight or done, when the loader uses one.</summary>
+        public TransitionOperation Transition { get; private set; }
 
         #endregion
 
@@ -92,6 +98,14 @@ namespace Nekuzaky.Adder
         {
             if (m_sceneSet == null || _holdsSet) return;
             _holdsSet = true;
+            if (m_transition != null)
+            {
+                var set = m_sceneSet;
+                var replace = m_mode == Mode.Replace;
+                Transition = Adder.Transition(m_transition, () => Operation = replace ? Adder.SwitchTo(set) : Adder.Load(set));
+                Transition.Completed += _ => OnCompleted(Operation);
+                return;
+            }
             Operation = m_mode == Mode.Replace ? Adder.SwitchTo(m_sceneSet) : Adder.Load(m_sceneSet);
             if (m_showLoadingScreen) LoadingScreen.Track(Operation);
             Operation.Completed += OnCompleted;

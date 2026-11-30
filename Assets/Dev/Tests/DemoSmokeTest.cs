@@ -29,7 +29,8 @@ namespace Nekuzaky.Adder.Dev
         public IEnumerator Demo_StreamsEveryChunkInAndOut()
         {
 #if UNITY_EDITOR
-            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(Boot, new LoadSceneParameters(LoadSceneMode.Single));
+            // Additive: the test runner's own scene stays, so the tests after this one start from a clean state.
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(Boot, new LoadSceneParameters(LoadSceneMode.Additive));
 #else
             Assert.Ignore("Editor only.");
 #endif
@@ -38,8 +39,11 @@ namespace Nekuzaky.Adder.Dev
             var scenes = new List<(string path, SceneState state, int references)>();
             var peak = 0;
 
+            // Five times the demo's speed to cross the road quickly: shorten the prediction and the minimum time to match.
             var walker = Object.FindAnyObjectByType<DemoWalker>();
             walker.m_speed = 60f;
+            walker.GetComponent<StreamingSource>().m_lookahead = 0.2f;
+            foreach (var zone in Object.FindObjectsByType<StreamingZone>(FindObjectsSortMode.None)) zone.m_minimumLoadedTime = 0.3f;
             var captured = false;
 
             for (var time = 0f; time < 9f; time += Time.deltaTime)
@@ -54,6 +58,14 @@ namespace Nekuzaky.Adder.Dev
             Assert.AreEqual(ChunkCount, unloaded.Count, "Every chunk was unloaded once the player left.");
             Assert.LessOrEqual(peak, 3, "At most three chunks are in memory at once.");
             Assert.IsTrue(Adder.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
+        }
+
+        [UnityTearDown]
+        public IEnumerator UnloadTheDemo()
+        {
+            var boot = SceneManager.GetSceneByPath(Boot);
+            if (boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
+            yield return Adder.UnloadAll(includePersistent: true);
         }
 
         #endregion

@@ -22,6 +22,7 @@ namespace Nekuzaky.Adder.Editor
 
         public void OnPreprocessBuild(BuildReport report)
         {
+            if (AdderSettingsProvider.RefreshCatalog()) Debug.Log("[Adder] Updated the Scene Set catalog of Project Settings > Adder before the build.");
             var refreshed = SceneSetTools.RefreshPaths();
             if (refreshed > 0) Debug.Log($"[Adder] Updated the scene paths of {refreshed} Scene Set(s) before the build.");
 

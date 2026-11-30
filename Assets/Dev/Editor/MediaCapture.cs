@@ -30,6 +30,7 @@ namespace Nekuzaky.Adder.Dev
             EnterPlay,
             CaptureLive,
             CaptureStreaming,
+            CaptureMap,
             ExitPlay,
             Quit,
         }
@@ -99,7 +100,8 @@ namespace Nekuzaky.Adder.Dev
                 case Stage.CaptureInspectors: CaptureInspectors(); break;
                 case Stage.EnterPlay: EnterPlay(); break;
                 case Stage.CaptureLive: CaptureTab(StudioWindow.LiveTab, "studio-live", Stage.CaptureStreaming, 1.0); break;
-                case Stage.CaptureStreaming: CaptureTab(StudioWindow.StreamingTab, "studio-streaming", Stage.ExitPlay, 0.5); break;
+                case Stage.CaptureStreaming: CaptureTab(StudioWindow.StreamingTab, "studio-streaming", Stage.CaptureMap, 0.5); break;
+                case Stage.CaptureMap: CaptureTab(StudioWindow.MapTab, "studio-map", Stage.ExitPlay, 0.5); break;
                 case Stage.ExitPlay: ExitPlay(); break;
                 case Stage.Quit: Quit(); break;
             }

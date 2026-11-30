@@ -99,7 +99,7 @@ namespace Nekuzaky.Adder.Tests
                 for (var tab = StudioWindow.SetsTab; tab <= StudioWindow.AuditTab; tab++) window.ShowTab(tab);
 
                 Assert.IsNotNull(window.rootVisualElement.Q(className: "ad-header"));
-                Assert.AreEqual(4, window.rootVisualElement.Query(className: "ad-tab").ToList().Count);
+                Assert.AreEqual(5, window.rootVisualElement.Query(className: "ad-tab").ToList().Count);
             }
             finally
             {

@@ -5,7 +5,7 @@
 .DESCRIPTION
     Prepares the throwaway project of Tools/Test.ps1, opens it in the Unity editor (not batch mode: windows must
     be drawn) and runs Nekuzaky.Adder.Dev.MediaCapture. The editor opens the demo, captures the Scene Sets and
-    Audit tabs and the inspectors, enters Play Mode, captures the Live and Streaming tabs, then quits. The images
+    Audit tabs and the inspectors, enters Play Mode, captures the Live, Streaming and Map tabs, then quits. The images
     are copied to docs/images. Takes about a minute; do not touch the editor windows meanwhile.
 
     If Unity warns that it runs as administrator, choose to continue: the capture goes on by itself.

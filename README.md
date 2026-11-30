@@ -14,7 +14,7 @@
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=2fa9b8"></a>
   <img alt="Idle update: 4 µs for 100 scenes" src="https://img.shields.io/badge/idle%20update-4%20%C2%B5s%20%2F%20100%20scenes-3ddc84">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
-  <img alt="Tests: 67 EditMode, 9 PlayMode" src="https://img.shields.io/badge/tests-67%20EditMode%20%2B%209%20PlayMode-38bdf8">
+  <img alt="Tests: 94 EditMode, 14 PlayMode" src="https://img.shields.io/badge/tests-94%20EditMode%20%2B%2014%20PlayMode-38bdf8">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-8b92a2"></a>
 </p>
@@ -45,33 +45,64 @@ Adder does all of that, so a level is one asset you load, and a world is a set o
 
 ## Features
 
+### Scenes and sets
+
 - **Scene Sets.** A level is an asset listing its scenes, with the scene to make active (lighting, new objects).
   Scene references survive renames and moves.
+- **Includes.** A set can include other sets (a shared terrain, the level's audio, a lighting set), loaded first and
+  shared like any scene. Include cycles are ignored.
 - **Reference counting.** Sets that share a scene load it once. `Switch(forest, cave)` keeps the shared terrain, its
   objects are never destroyed and created again.
 - **Requests you can call freely.** Load twice and unload once: still loaded. Load and unload in the same frame:
   nothing happens. Unload while loading: unloads once loaded. Unload a set you never loaded: a warning, not a broken
   game.
+- **Priorities.** High priority sets (and the zone the player stands in) load before the others.
+- **Persistent sets and a boot set.** Mark your core scene persistent and make it the boot set: it loads at start, in
+  players and when you press Play from any level scene, and `SwitchTo(level)` never unloads it.
+
+### Seamless loading
+
+- **Preloading.** `Adder.Preload(nextLevel)` reads a level into memory without creating its objects; `Activate` shows
+  it in a fraction of the time. Cancel it if the player changes their mind.
+- **Transitions.** Fade to a colour, change the scenes behind it (with the Loading Screen if you want), fade back, in
+  one awaitable call: `await Adder.SwitchTo(level, fade)`. Optional pause while covered, minimum duration.
+- **A loading screen in one component.** Title, progress bar, tips, fades, drawn with UI Toolkit. It only shows for
+  the requests you ask it to, so streaming never brings it up, and the bar always reaches 100% before it hides.
 - **Memory first.** Unloads run before loads, with one `Resources.UnloadUnusedAssets` in between, so two levels are
   never in memory together. The last scene is never unloaded before its replacement is in.
+
+### Open worlds
+
 - **Streaming.** Streaming Zones load a set while a Streaming Source (the player, every player in split screen) is
-  near a box, and unload it farther away, with hysteresis so the edge never flickers. Box distances, a fixed number of
-  zones per frame: no physics, no allocation, flat cost however big the world.
-- **Persistent sets.** Mark your core scene (player, managers, UI) persistent: `SwitchTo(level)` replaces everything
-  else.
-- **A loading screen in one component.** The Loading Screen draws a title, a progress bar and tips with UI Toolkit,
-  fades in and out, never flashes, and only shows for the requests you ask it to, so streaming never brings it up.
-  Prefer your own UI? Loading Progress gives you the events. `m_loadingPriority` speeds loading up only while busy.
-- **Adder Studio.** One window for everything: every Scene Set with its checks and one-click fixes, a Live tab with
-  every tracked scene, load times and the recent events, a Streaming tab with every zone and its distance to the
-  player, and an Audit of what would break a build.
+  near a box, and unload it farther away, with hysteresis. Box distances, a fixed number of zones per frame: no physics,
+  no allocation, flat cost however big the world.
+- **Prediction.** Zones load along the path the player will take in the next second at its current speed, so a car
+  never outruns the streaming. Teleports are ignored.
+- **No thrashing.** A zone stays loaded a minimum time, so a player walking along a border does not reload it.
+- **Editor streaming.** In Edit Mode, sets open and close around the Scene view camera as you fly through the world.
+- **Zone generator.** Select sets, one click: a zone per set, sized to its content.
+
+### Multi-scene workflow
+
+- **Cross-scene references.** `CrossSceneReference<Door>`: drag an object from another open scene into the field.
+  Adder gives it a stable id; the reference resolves while its scene is loaded, and `WhenAvailable` waits for it.
+- **Scene Events.** Unity Events when a set containing the scene finished loading, and right before it unloads.
+- **Saves.** `Adder.CaptureState()` and `RestoreState()` write and rebuild what is loaded; only what differs moves.
+- **Addressables.** A ready backend for Addressable scenes, compiled when Addressables is installed. Or plug your own
+  loader through `ISceneBackend`.
+
+### Tools
+
+- **Adder Studio.** Every Scene Set with its checks and one-click fixes; a Live tab with every tracked scene, load
+  times and the recent events; a Streaming tab with every zone and its distance to the player; a **Map** of the world
+  from above with the zones, their distances and the players; an Audit of what would break a build.
+- **Scene view overlay.** Open or add any set, close the open ones, show every zone, toggle editor streaming.
+- **Quick Setup.** Settings, boot set, Loading Screen, default fade and build list in one click.
 - **Inspectors that explain.** Every component has its own icon, a card saying what it does, a live status in Play
-  Mode and fixes for what is wrong. Scene fields add missing scenes to the build in one click. Play Mode loads scenes
-  that are not in the build yet; builds warn about them.
-- **Fast and allocation free.** About 4 µs per frame idle with 100 tracked scenes, and no managed allocation per frame,
-  idle or loading, checked by tests.
-- **Plug in Addressables.** Loading goes through a small `ISceneBackend` interface you can replace.
-- **Small, typed API.** `Adder.Load(forest)`, `Adder.Switch(forest, cave)`, `yield return Adder.SwitchTo(menu)`.
+  Mode and fixes for what is wrong. Play Mode loads scenes that are not in the build yet; builds warn about them.
+- **Fast and allocation free.** About 4 µs per frame idle with 100 tracked scenes, no managed allocation per frame
+  (idle, loading, preloading or streaming), Profiler markers, all checked by tests.
+- **Small, typed API.** `await Adder.Load(forest)`, `Adder.Switch(forest, cave)`, `Adder.Preload(next)`.
 
 ## Install
 
@@ -83,13 +114,14 @@ In Unity: **Window > Package Manager > + > Install package from git URL...** and
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.2.0` at the end of the URL to pin a version.
+Add `#v0.3.0` at the end of the URL to pin a version.
 
 ## Quick start
 
-1. Open the scenes of a level together, then **Tools > Adder > Create Scene Set From Open Scenes**.
-2. Add a **Scene Set Loader** to your boot scene and drop the set in. Press Play.
-3. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) to watch it load, and its Audit tab before building.
+1. **Tools > Adder > Quick Setup...**: pick your boot scene (player, cameras, UI), click Set Up Adder.
+2. Open the scenes of a level together, then **Tools > Adder > Create Scene Set From Open Scenes**.
+3. Add a **Scene Set Loader** to your boot scene and drop the set in (or call `Adder.Load(set)`). Press Play.
+4. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) to watch it load, and its Audit tab before building.
 
 Import the **Adder Demo** sample (Package Manager > Adder > Samples) and open `SC_Boot`: a persistent core holds the
 road and comes up behind the Loading Screen, then five chunks stream in and out as the player walks.
@@ -108,20 +140,25 @@ road and comes up behind the Loading Screen, then five chunks stream in and out 
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/StreamingSource.png" width="24"> | Streaming Source | Marks what the world streams around: the player or the camera |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingScreen.png" width="24"> | Loading Screen | A ready-made loading screen: title, progress bar, tips, fades |
 | <img src="Packages/com.nekuzaky.adder/Editor/Icons/LoadingProgress.png" width="24"> | Loading Progress | Events to drive your own loading screen: started, progress, finished |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneEvents.png" width="24"> | Scene Events | Unity Events when the scene's set finished loading and before the scene unloads |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/SceneObjectId.png" width="24"> | Scene Object Id | A stable id so other scenes can reference the object (added for you) |
+| <img src="Packages/com.nekuzaky.adder/Editor/Icons/AdderTransition.png" width="24"> | Transition (asset) | Fade out, change the scenes, fade back in |
 
 ## Scripting
 
 ```csharp
 using Nekuzaky.Adder;
 
-yield return Adder.Load(forest);
+await Adder.Load(forest);                       // or yield return in a coroutine
+Adder.Switch(forest, cave);                     // only the scenes that differ move
 
-Adder.Switch(forest, cave).Completed += operation => Debug.Log("In the cave");
+Adder.Preload(nextLevel);                       // in the background...
+await Adder.SwitchTo(nextLevel, fade);          // ...then fade, activate, fade back
 
-Adder.SwitchTo(mainMenu);           // everything except persistent sets goes
-loadingBar.value = Adder.Progress;  // 0..1 over every request in flight
+public CrossSceneReference<Door> m_door;        // a door in another scene
+m_door.WhenAvailable(door => door.Open());
 
-Adder.Settings.m_loadingPriority = ThreadPriority.High;
+string save = Adder.CaptureState().ToJson();    // what is loaded, for a save file
 ```
 
 See [Scripting](Packages/com.nekuzaky.adder/Documentation~/scripting.md) for the whole API, events and custom
@@ -132,6 +169,9 @@ backends.
 - [Getting started](Packages/com.nekuzaky.adder/Documentation~/getting-started.md)
 - [Scene Sets](Packages/com.nekuzaky.adder/Documentation~/scene-sets.md)
 - [Streaming](Packages/com.nekuzaky.adder/Documentation~/streaming.md)
+- [Transitions and preloading](Packages/com.nekuzaky.adder/Documentation~/transitions.md)
+- [Cross-scene references](Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md)
+- [Project settings and startup](Packages/com.nekuzaky.adder/Documentation~/settings.md)
 - [Components](Packages/com.nekuzaky.adder/Documentation~/components.md)
 - [Scripting](Packages/com.nekuzaky.adder/Documentation~/scripting.md)
 - [Editor tools](Packages/com.nekuzaky.adder/Documentation~/editor.md)

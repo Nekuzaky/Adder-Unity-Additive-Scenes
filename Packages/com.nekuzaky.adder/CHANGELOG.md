@@ -3,6 +3,43 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-11-30
+
+### Added
+
+- **Includes**: a Scene Set can include other sets (shared terrain, audio, lighting), loaded before its own scenes and
+  reference counted like them. Cycles are ignored. Releasing a set gives back exactly what its load took.
+- **Priorities**: `LoadPriority` on sets and requests (`Adder.Load(set, LoadPriority.High)`); high priority scenes
+  load first.
+- **Preloading**: `Adder.Preload`, `Activate`, `CancelPreload`, `IsPreloaded`, and the new `SceneState.Ready`. Backends
+  opt in with `IPreloadSceneBackend`.
+- **Transitions**: `AdderTransition` assets (fade colour and durations, Loading Screen between the fades, minimum
+  duration, pause), `Adder.SwitchTo(set, transition)`, `Adder.Load(set, transition)`, `Adder.Transition(...)`, and a
+  Transition field on Scene Set Loaders. `TransitionOperation` can be yielded or awaited.
+- **await** on `AdderOperation` and `TransitionOperation`.
+- **Events**: `Adder.SetLoaded`, `SetUnloaded`, `SceneUnloading` (before an unload), and the **Scene Events** component.
+- **Cross-scene references**: `CrossSceneReference<T>`, the **Scene Object Id** component, `SceneObjects` lookups,
+  and an inspector field that accepts objects from any open scene.
+- **Project Settings > Adder**: scheduling defaults, a **boot set** loaded at start (press Play from any scene), the
+  panel transitions draw on, a default transition, and a catalog of every set kept up to date.
+- **Saves**: `Adder.CaptureState`, `RestoreState`, `AdderState` JSON, `Adder.Find` by id or name, `SceneSet.Id`.
+- **Streaming**: velocity lookahead on Streaming Sources, a minimum loaded time on zones, high priority for the zone a
+  source stands in.
+- **Addressables**: `AddressablesSceneBackend`, compiled when the Addressables package is installed.
+- **Editor**: a Map tab (zones from above, with distances and sources), the Adder overlay of the Scene view (open,
+  add and close sets, show all zones, editor streaming), editor streaming around the Scene view camera, Quick Setup,
+  Create Streaming Zones For Selected Sets, Scene Set From Selected Scenes, inspectors and icons for the new
+  components, Preload / Activate / Fade To buttons in Play Mode.
+- Profiler markers `Adder.Tick` and `Adder.Streaming`.
+
+### Changed
+
+- `SceneState` gained `Ready` (between `Loading` and `Loaded`): code that compared states by number must be updated.
+- Streaming zones keep their set at least 3 s by default and sources predict 1 s ahead; set Minimum Loaded Time and
+  Lookahead to 0 for the old behaviour.
+- `AdderOperation` constructors and `ISceneBackend` gained preload support through new interfaces; custom backends
+  keep working without it (preloads then load fully).
+
 ## [0.2.0] - 2026-11-30
 
 ### Added

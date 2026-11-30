@@ -124,6 +124,7 @@ namespace Nekuzaky.Adder.Tests
             zone.m_size = Vector3.one * size;
             zone.m_loadDistance = load;
             zone.m_unloadDistance = unload;
+            zone.m_minimumLoadedTime = 0f;
             StreamingSystem.Register(zone);
             return zone;
         }

@@ -32,6 +32,7 @@ namespace Nekuzaky.Adder.Tests
         {
             Adder.Override(null);
             StreamingSystem.Clear();
+            TransitionPlayer.Clear();
             foreach (var created in _created)
             {
                 if (created != null) Object.DestroyImmediate(created);
@@ -51,6 +52,13 @@ namespace Nekuzaky.Adder.Tests
             return set;
         }
 
+        /// <summary>Destroys <paramref name="asset"/> after the test.</summary>
+        protected T Keep<T>(T asset) where T : Object
+        {
+            _created.Add(asset);
+            return asset;
+        }
+
         protected GameObject Track(GameObject gameObject)
         {
             _created.Add(gameObject);
@@ -66,7 +74,7 @@ namespace Nekuzaky.Adder.Tests
             for (var i = 0; i < 100; i++)
             {
                 Director.Tick();
-                if (Backend.m_pending.Count == 0 && !Director.IsBusy) return;
+                if (Backend.Running == 0 && !Director.IsBusy) return;
                 Backend.CompleteAll();
             }
             Assert.Fail("Adder did not settle in 100 frames.");

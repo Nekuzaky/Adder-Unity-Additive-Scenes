@@ -52,6 +52,15 @@ namespace Nekuzaky.Adder.Editor
             var persistent = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_persistent)));
             persistent.Bind(serialized);
             Root.Add(persistent);
+            var priority = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_priority)));
+            priority.Bind(serialized);
+            Root.Add(priority);
+
+            Root.Add(Ui.GroupTitle(Glyphs.Shared, "Includes"));
+            Root.Add(Ui.Help("Other sets loaded with this one, before its scenes: a shared terrain, the level's audio. Shared includes load once."));
+            var includes = new PropertyField(serialized.FindProperty(nameof(SceneSet.m_includes)), string.Empty);
+            includes.Bind(serialized);
+            Root.Add(includes);
 
             Root.Add(Ui.GroupTitle(Glyphs.Ok, "Checks"));
             _checks = new VisualElement();
@@ -155,7 +164,7 @@ namespace Nekuzaky.Adder.Editor
         private void RefreshActions()
         {
             var playing = Application.isPlaying;
-            var key = playing ? (Adder.IsLoaded(_set) ? "play-loaded" : "play") : (SceneSetTools.IsOpen(_set) ? "edit-open" : "edit");
+            var key = playing ? $"play{Adder.IsLoaded(_set)}{Adder.IsPreloaded(_set)}" : (SceneSetTools.IsOpen(_set) ? "edit-open" : "edit");
             if ((string)_actions.userData == key) return;
             _actions.userData = key;
             _actions.Clear();
@@ -171,6 +180,9 @@ namespace Nekuzaky.Adder.Editor
             {
                 row.Add(Ui.TextButton(Glyphs.Load, "Load", () => Adder.Load(set), "ad-button--primary"));
                 row.Add(Ui.TextButton(Glyphs.Switch, "Switch To", () => Adder.SwitchTo(set)));
+                row.Add(Ui.TextButton(Glyphs.Transition, "Fade To", () => Adder.SwitchTo(set, transition: null)));
+                if (Adder.IsPreloaded(set)) row.Add(Ui.TextButton(Glyphs.Ok, "Activate", () => Adder.Activate(set)));
+                else if (!Adder.IsLoaded(set)) row.Add(Ui.TextButton(Glyphs.Preload, "Preload", () => Adder.Preload(set)));
                 var unload = Ui.TextButton(Glyphs.Unload, "Unload", () => Adder.Unload(set));
                 unload.SetEnabled(Adder.IsLoaded(set));
                 row.Add(unload);

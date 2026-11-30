@@ -157,9 +157,10 @@ namespace Nekuzaky.Adder.Editor
             foreach (var (set, _, state) in _rows)
             {
                 var loaded = Application.isPlaying && Adder.IsLoaded(set);
+                var preloaded = Application.isPlaying && Adder.IsPreloaded(set);
                 var open = !Application.isPlaying && SceneSetTools.IsOpen(set);
-                state.text = loaded ? "Loaded" : open ? "Open" : string.Empty;
-                Ui.Show(state, loaded || open);
+                state.text = loaded ? "Loaded" : preloaded ? "Preloaded" : open ? "Open" : string.Empty;
+                Ui.Show(state, loaded || preloaded || open);
             }
         }
 
@@ -203,7 +204,7 @@ namespace Nekuzaky.Adder.Editor
         private void RefreshActions()
         {
             if (_actions == null || _selected == null) return;
-            var key = Application.isPlaying ? $"play{Adder.IsLoaded(_selected)}" : $"edit{SceneSetTools.IsOpen(_selected)}";
+            var key = Application.isPlaying ? $"play{Adder.IsLoaded(_selected)}{Adder.IsPreloaded(_selected)}" : $"edit{SceneSetTools.IsOpen(_selected)}";
             if (key == _actionKey) return;
             _actionKey = key;
             _actions.Clear();

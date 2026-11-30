@@ -13,6 +13,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 |---|---|
 | `Tools/Test.ps1` | Runs the EditMode and PlayMode tests (package and demo smoke test) in a throwaway project under `Temp/`, so it works while the repository is open in the editor. `-Capture` saves the README screenshot. |
 | `Tools/Capture-Media.ps1` | Records the screenshots of Adder Studio and the inspectors from the real editor into `docs/images` (about a minute, do not touch the windows). |
+| `Tools/make_icons.py` | Renders the component icons (`pip install resvg-py pillow`). |
 | `Tools/check_rules.py` | Checks the code rules listed below. |
 | `Tools/ensure_metas.py` | Creates missing `.meta` files in the package, for files added while the editor is closed. |
 

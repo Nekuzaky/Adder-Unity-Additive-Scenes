@@ -125,6 +125,15 @@ namespace Nekuzaky.Adder
             if (!_wanted) Begin();
         }
 
+        /// <summary>Hides the screen at once, without fading (a transition covers it first).</summary>
+        public void HideImmediately()
+        {
+            _tracked.Clear();
+            _wanted = false;
+            _opacity = 0f;
+            UpdateFade();
+        }
+
         #endregion
 
 
@@ -184,6 +193,7 @@ namespace Nekuzaky.Adder
         private void EnsureDocument()
         {
             if (_root != null && _document != null) return;
+            if (m_panelSettings == null) m_panelSettings = AdderProjectSettings.Instance?.m_panelSettings;
             if (m_panelSettings == null)
             {
                 Debug.LogWarning("[Adder] The Loading Screen has no Panel Settings: assign one (Adder ships one in Runtime/UI).", this);

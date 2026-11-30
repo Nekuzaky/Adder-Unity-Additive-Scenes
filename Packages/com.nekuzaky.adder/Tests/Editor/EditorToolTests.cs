@@ -111,6 +111,45 @@ namespace Nekuzaky.Adder.Tests
         }
 
         [Test]
+        public void EditorStreaming_OpensNearSetsAndClosesThemFarAway()
+        {
+            var path = CreateScene("Chunk");
+            var set = SceneSet.Create("Chunk", path);
+            var zone = new GameObject("Zone").AddComponent<StreamingZone>();
+            try
+            {
+                zone.m_sceneSet = set;
+                zone.m_size = Vector3.one * 10f;
+                zone.m_loadDistance = 5f;
+                zone.m_unloadDistance = 10f;
+
+                EditorStreaming.Step(new Vector3(8f, 0f, 0f));
+                Assert.IsTrue(UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded, "Near the zone, its set opens.");
+
+                EditorStreaming.Step(new Vector3(100f, 0f, 0f));
+                Assert.IsFalse(UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded, "Far away, the scene editor streaming opened closes.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(zone.gameObject);
+                Object.DestroyImmediate(set);
+            }
+        }
+
+        [Test]
+        public void Catalog_ListsEverySet()
+        {
+            var settings = ScriptableObject.CreateInstance<AdderProjectSettings>();
+            AssetDatabase.CreateAsset(settings, Folder + "/AdderProjectSettings.asset");
+            var set = ScriptableObject.CreateInstance<SceneSet>();
+            AssetDatabase.CreateAsset(set, Folder + "/SO_Cataloged.asset");
+
+            AdderSettingsProvider.RefreshCatalog(settings);
+
+            CollectionAssert.Contains(settings.m_catalog, set);
+        }
+
+        [Test]
         public void FindAll_FindsSetAssets()
         {
             var set = ScriptableObject.CreateInstance<SceneSet>();
