@@ -1,0 +1,22 @@
+{
+    "name": "Nekuzaky.Strata.PlayTests",
+    "rootNamespace": "Nekuzaky.Strata.PlayTests",
+    "references": [
+        "Nekuzaky.Strata",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
