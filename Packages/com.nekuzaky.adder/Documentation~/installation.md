@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- **Unity 6000.3** or newer.
+- **Unity 6000.0** (Unity 6) or newer. Tested on 6000.0.78f1 and 6000.3.13f1.
 - Any render pipeline: Built-in, URP or HDRP.
 - Any platform Unity builds for. Adder uses only `SceneManager` (or Addressables) and UI Toolkit, which ship with Unity.
 - Optional: the **Input System** package (the debug overlay's key uses it when the project does), **Addressables**
@@ -19,13 +19,13 @@ https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.ne
 ```
 
 Unity needs [Git](https://git-scm.com/) installed to read the URL. To get a fixed version instead of the latest, add
-the release tag at the end: `...?path=Packages/com.nekuzaky.adder#v0.4.4`. Releases are listed on the
+the release tag at the end: `...?path=Packages/com.nekuzaky.adder#v0.5.0`. Releases are listed on the
 [releases page](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases).
 
 You can also add the line to `Packages/manifest.json` by hand:
 
 ```json
-"com.nekuzaky.adder": "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder#v0.4.4"
+"com.nekuzaky.adder": "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder#v0.5.0"
 ```
 
 ## Samples

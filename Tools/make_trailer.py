@@ -365,7 +365,7 @@ def outro(t):
     frame.alpha_composite(logo, (W // 2 - 60, 150))
     text(draw, (W // 2, 330), "Adder", F_TITLE.font_variant(size=80), TEXT, "mm", appear)
     text(draw, (W // 2, 410), "github.com/Nekuzaky/Adder-Unity-Additive-Scenes", F_H2.font_variant(size=28), ACCENT, "mm", ease((t - 0.4) / 0.6))
-    text(draw, (W // 2, 465), "Free  ·  MIT  ·  Unity 6000.3+  ·  Built-in, URP, HDRP", F_BODY, DIM, "mm", ease((t - 0.7) / 0.6))
+    text(draw, (W // 2, 465), "Free  ·  MIT  ·  Unity 6000.0+  ·  Built-in, URP, HDRP", F_BODY, DIM, "mm", ease((t - 0.7) / 0.6))
     text(draw, (W // 2, 600), "by Nekuzaky", F_SMALL, DIM, "mm", ease((t - 1.0) / 0.6))
     frame.alpha_composite(layer)
     fade = max(0.0, (t - 4.2) / 0.8)

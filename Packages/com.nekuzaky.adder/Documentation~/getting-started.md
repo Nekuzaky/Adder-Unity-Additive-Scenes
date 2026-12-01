@@ -4,7 +4,7 @@ New to additive scenes? Read [Concepts](concepts.md) first: five minutes, no pri
 
 ## Install
 
-Requires **Unity 6000.3** or newer. Works with the Built-in Render Pipeline, URP and HDRP.
+Requires **Unity 6000.0** (Unity 6) or newer. Works with the Built-in Render Pipeline, URP and HDRP.
 
 **Window > Package Manager > + > Install package from git URL...** and paste:
 
@@ -12,7 +12,7 @@ Requires **Unity 6000.3** or newer. Works with the Built-in Render Pipeline, URP
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.4` (or any release tag) at the end of the URL to pin a version. More options, updating and removing:
+Add `#v0.5.0` (or any release tag) at the end of the URL to pin a version. More options, updating and removing:
 [Installation](installation.md).
 
 ## Set up the project

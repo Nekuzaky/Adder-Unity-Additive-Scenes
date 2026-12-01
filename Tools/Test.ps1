@@ -40,6 +40,11 @@ if (-not $Unity) {
 }
 if (-not $Unity -or -not (Test-Path $Unity)) { throw "Unity.exe not found. Pass -Unity or set UNITY_EDITOR." }
 
+# Another editor version gets its own project, so testing on it never upgrades or downgrades the main one.
+$projectVersion = (Get-Content (Join-Path $root "ProjectSettings/ProjectVersion.txt") | Select-String "m_EditorVersion:").ToString().Split(":")[1].Trim()
+$unityVersion = (Split-Path (Split-Path (Split-Path $Unity -Parent) -Parent) -Leaf)
+if ($unityVersion -match "^\d{4}\." -and $unityVersion -ne $projectVersion) { $project = Join-Path $root "Temp/AdderTestProject-$unityVersion" }
+
 New-Item -ItemType Directory -Force (Join-Path $project "Packages") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $project "Assets") | Out-Null
 $package = (Join-Path $root "Packages/com.nekuzaky.adder").Replace("\", "/")

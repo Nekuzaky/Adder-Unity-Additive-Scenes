@@ -177,7 +177,7 @@ All of it costs a few microseconds per frame. See [Performance](https://github.c
 
 ## Requirements
 
-- **Unity 6000.3** or newer.
+- **Unity 6000.0** (Unity 6) or newer. Tested on 6000.0.78f1 and 6000.3.13f1.
 - Any render pipeline: Built-in, URP or HDRP.
 - Any platform Unity builds for. Adder uses only `SceneManager` (or Addressables) and UI Toolkit, which ship with Unity.
 - Optional: the **Input System** package (the debug overlay's key uses it when the project does), **Addressables**
@@ -194,13 +194,13 @@ https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.ne
 ```
 
 Unity needs [Git](https://git-scm.com/) installed to read the URL. To get a fixed version instead of the latest, add
-the release tag at the end: `...?path=Packages/com.nekuzaky.adder#v0.4.4`. Releases are listed on the
+the release tag at the end: `...?path=Packages/com.nekuzaky.adder#v0.5.0`. Releases are listed on the
 [releases page](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases).
 
 You can also add the line to `Packages/manifest.json` by hand:
 
 ```json
-"com.nekuzaky.adder": "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder#v0.4.4"
+"com.nekuzaky.adder": "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder#v0.5.0"
 ```
 
 ## Samples
@@ -247,7 +247,7 @@ New to additive scenes? Read [Concepts](https://github.com/Nekuzaky/Adder-Unity-
 
 ## Install
 
-Requires **Unity 6000.3** or newer. Works with the Built-in Render Pipeline, URP and HDRP.
+Requires **Unity 6000.0** (Unity 6) or newer. Works with the Built-in Render Pipeline, URP and HDRP.
 
 **Window > Package Manager > + > Install package from git URL...** and paste:
 
@@ -255,7 +255,7 @@ Requires **Unity 6000.3** or newer. Works with the Built-in Render Pipeline, URP
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.4` (or any release tag) at the end of the URL to pin a version. More options, updating and removing:
+Add `#v0.5.0` (or any release tag) at the end of the URL to pin a version. More options, updating and removing:
 [Installation](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/installation.md).
 
 ## Set up the project
@@ -2499,6 +2499,19 @@ overlay system on Unity 6, not from Adder. Deleting `Library/Build Profiles` som
 
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.5.0] - 2026-12-01
+
+### Changed
+
+- Adder now supports **Unity 6000.0** (Unity 6) and newer, instead of 6000.3. Tested on 6000.0.78f1 and 6000.3.13f1.
+- The editor glyphs are PNG textures instead of SVG files, so the package no longer depends on the Vector Graphics
+  module, which only exists from Unity 6000.3.
+
+### Fixed
+
+- Installing the package in a Unity 6000.0 to 6000.2 project failed with "Package
+  [com.unity.modules.vectorgraphics@1.0.0] cannot be found".
 
 ## [0.4.4] - 2026-12-01
 

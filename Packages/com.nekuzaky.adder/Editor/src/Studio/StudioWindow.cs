@@ -111,13 +111,13 @@ namespace Nekuzaky.Adder.Editor
             window._sets?.Select(set);
         }
 
+#if UNITY_6000_3_OR_NEWER
         [OnOpenAsset]
-        public static bool OnOpenAsset(EntityId entityId, int line)
-        {
-            if (EditorUtility.EntityIdToObject(entityId) is not SceneSet set) return false;
-            Open(set);
-            return true;
-        }
+        public static bool OnOpenAsset(EntityId entityId, int line) => OpenAsset(EditorUtility.EntityIdToObject(entityId));
+#else
+        [OnOpenAsset]
+        public static bool OnOpenAsset(int instanceId, int line) => OpenAsset(EditorUtility.InstanceIDToObject(instanceId));
+#endif
 
         public void ShowTab(int index)
         {
@@ -135,6 +135,13 @@ namespace Nekuzaky.Adder.Editor
 
 
         #region Tools and Utilities
+
+        private static bool OpenAsset(Object asset)
+        {
+            if (asset is not SceneSet set) return false;
+            Open(set);
+            return true;
+        }
 
         private VisualElement BuildHeader()
         {

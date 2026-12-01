@@ -3,6 +3,19 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-01
+
+### Changed
+
+- Adder now supports **Unity 6000.0** (Unity 6) and newer, instead of 6000.3. Tested on 6000.0.78f1 and 6000.3.13f1.
+- The editor glyphs are PNG textures instead of SVG files, so the package no longer depends on the Vector Graphics
+  module, which only exists from Unity 6000.3.
+
+### Fixed
+
+- Installing the package in a Unity 6000.0 to 6000.2 project failed with "Package
+  [com.unity.modules.vectorgraphics@1.0.0] cannot be found".
+
 ## [0.4.4] - 2026-12-01
 
 ### Added

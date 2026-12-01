@@ -12,13 +12,13 @@ namespace Nekuzaky.Adder.Tests
         #region Main API
 
         [Test]
-        public void EveryGlyph_ImportsAsAVectorImage()
+        public void EveryGlyph_ImportsAsATexture()
         {
             foreach (var field in typeof(Glyphs).GetFields(BindingFlags.Public | BindingFlags.Static))
             {
                 if (!field.IsLiteral) continue;
                 var name = (string)field.GetValue(null);
-                Assert.IsNotNull(Glyphs.Get(name), $"Glyph {field.Name} ({name}.svg) is missing or not imported as a vector image.");
+                Assert.IsNotNull(Glyphs.Get(name), $"Glyph {field.Name} ({name}.png) is missing.");
             }
             Assert.IsNotNull(Glyphs.StyleSheet, "Adder.uss");
         }

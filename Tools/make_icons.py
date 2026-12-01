@@ -3,7 +3,7 @@
     pip install resvg-py pillow
     python Tools/make_icons.py
 
-Glyphs come from Editor/UI/Icons (already white). Add an entry to ICONS for a new component.
+Glyphs come from Tools/glyphs (already white). Add an entry to ICONS for a new component.
 """
 import io
 import os
@@ -31,9 +31,7 @@ SIZE, GLYPH = 256, 136
 def render(name, glyph, color):
     base = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     ImageDraw.Draw(base).rounded_rectangle((6, 6, SIZE - 7, SIZE - 7), radius=52, fill=color + (255,))
-    path = os.path.join(ROOT, "UI", "Icons", glyph + ".svg")
-    if not os.path.exists(path):
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glyphs", glyph + ".svg")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glyphs", glyph + ".svg")
     svg = open(path, encoding="utf-8").read()
     image = Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg, width=GLYPH, height=GLYPH)))).convert("RGBA")
     base.alpha_composite(image, ((SIZE - GLYPH) // 2, (SIZE - GLYPH) // 2))

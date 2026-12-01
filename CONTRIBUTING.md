@@ -4,7 +4,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 
 ## Getting started
 
-1. Install **Unity 6000.3** (6000.3.13f1 is the tested version).
+1. Install **Unity 6000.3.13f1**, the version of the repository project. Adder supports 6000.0 and newer: `Tools/Test.ps1 -Unity <path to another Unity.exe>` runs the tests on another version in its own project.
 2. Add the repository root in Unity Hub (*Add project from disk*). The tool is the embedded package in
    `Packages/com.nekuzaky.adder`; the demo lives in `Assets/Demo` and development-only tools in `Assets/Dev`.
 3. Open `Assets/Demo/Scenes/SC_Boot.unity`, press Play and open **Tools > Adder > Adder Studio**.
@@ -14,6 +14,7 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 | `Tools/Test.ps1` | Runs the EditMode and PlayMode tests (package and demo smoke test) in a throwaway project under `Temp/`, so it works while the repository is open in the editor. `-Capture` saves the README screenshot. |
 | `Tools/make_api_docs.py` | Writes `Documentation~/api.md` from the public types and their `///` summaries, and copies the Script Examples into `examples.md`. Run it after changing the public API or an example. |
 | `Tools/make_llms_txt.py` | Writes `llms.txt` and `llms-full.txt` (the documentation for AI assistants). Run it after editing the documentation. |
+| `Tools/make_glyphs.py` | Renders the editor glyphs (`Tools/glyphs/*.svg`) to PNG textures in the package. |
 | `Tools/make_diagrams.py` | Draws the diagrams of the documentation (`docs/images/diagram-*.png`). |
 | `Tools/make_gifs.py` | Makes `docs/media/streaming.gif` and `studio-live.gif` from the frames of **Tools > Adder > Dev > Record Media** (Play Mode with `SC_Boot`). |
 | `Tools/make_social_preview.py` | Renders `docs/media/social-preview.png` (GitHub's social preview) and `docs/media/banner.png` (the README header). |

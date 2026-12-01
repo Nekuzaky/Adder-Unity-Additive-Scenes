@@ -63,18 +63,18 @@ namespace Nekuzaky.Adder.Editor
         private const string IconRoot = Package + "/Icons";
         private const string GlyphFolder = Root + "/Icons";
 
-        private static readonly Dictionary<string, VectorImage> _cache = new();
+        private static readonly Dictionary<string, Texture2D> _cache = new();
 
         #endregion
 
 
         #region Main API
 
-        public static VectorImage Get(string name)
+        public static Texture2D Get(string name)
         {
             if (_cache.TryGetValue(name, out var cached) && cached != null) return cached;
 
-            var image = AssetDatabase.LoadAssetAtPath<VectorImage>($"{GlyphFolder}/{name}.svg");
+            var image = AssetDatabase.LoadAssetAtPath<Texture2D>($"{GlyphFolder}/{name}.png");
             _cache[name] = image;
             return image;
         }

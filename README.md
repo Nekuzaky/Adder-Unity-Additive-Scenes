@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases"><img alt="Release" src="https://img.shields.io/github/v/tag/Nekuzaky/Adder-Unity-Additive-Scenes?label=release&color=38a870"></a>
-  <img alt="Unity 6000.3 or newer" src="https://img.shields.io/badge/Unity-6000.3%2B-1b1d24?logo=unity&logoColor=white">
+  <img alt="Unity 6000.0 or newer" src="https://img.shields.io/badge/Unity-6000.0%2B-1b1d24?logo=unity&logoColor=white">
   <img alt="Built-in, URP, HDRP" src="https://img.shields.io/badge/pipelines-Built--in%20%7C%20URP%20%7C%20HDRP-8b92a2">
   <img alt="Tests: 115 EditMode, 17 PlayMode" src="https://img.shields.io/badge/tests-115%20EditMode%20%2B%2017%20PlayMode-38bdf8">
   <img alt="GC per frame: 0 B" src="https://img.shields.io/badge/GC%20per%20frame-0%20B-3ddc84">
@@ -51,7 +51,7 @@ Adder does all of that. A level is one asset you load; a world is a set of zones
 
 ## Install
 
-Requires **Unity 6000.3** or newer.
+Requires **Unity 6000.0** (Unity 6) or newer.
 
 **Window > Package Manager > + > Install package from git URL...** and paste:
 
@@ -59,7 +59,7 @@ Requires **Unity 6000.3** or newer.
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.4` at the end of the URL to pin a version. Updating and removing: [Installation](Packages/com.nekuzaky.adder/Documentation~/installation.md).
+Add `#v0.5.0` at the end of the URL to pin a version. Updating and removing: [Installation](Packages/com.nekuzaky.adder/Documentation~/installation.md).
 
 ## Quick start
 

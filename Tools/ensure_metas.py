@@ -28,8 +28,8 @@ def meta_for(path):
         return head + "AssemblyDefinitionImporter:\n  externalObjects: {}\n" + TAIL
     if name == "package.json":
         return head + "PackageManifestImporter:\n  externalObjects: {}\n" + TAIL
-    if ext in (".svg", ".png"):
-        # Icons: SVGs import as UI Toolkit vector images, PNGs as editor GUI textures.
+    if ext == ".png":
+        # Icons and glyphs import as editor GUI textures.
         template = os.path.join(os.path.dirname(os.path.abspath(__file__)), "meta-templates", ext[1:] + ".meta")
         return open(template, encoding="utf-8").read().replace("{guid}", guid)
     if ext in (".uss", ".tss"):
