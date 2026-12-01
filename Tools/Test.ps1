@@ -63,6 +63,11 @@ foreach ($folder in "Demo", "Dev") {
     Copy-Item (Join-Path $root "Assets/$folder.meta") (Join-Path $project "Assets/$folder.meta")
 }
 
+# The script examples of the documentation compile with the tests.
+$examples = Join-Path $project "Assets/ScriptExamples"
+if (Test-Path $examples) { Remove-Item -Recurse -Force $examples }
+Copy-Item -Recurse (Join-Path $root "Packages/com.nekuzaky.adder/Samples~/ScriptExamples") $examples
+
 if ($Capture) { $env:ADDER_CAPTURE = (Join-Path $root "docs/images/demo.png") }
 
 $platforms = if ($Platform -eq "All") { @("EditMode", "PlayMode") } else { @($Platform) }

@@ -3,6 +3,25 @@
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.4] - 2026-12-01
+
+### Added
+
+- Documentation for newcomers and for AI assistants:
+  - [Concepts](Documentation~/concepts.md): additive loading, Scene Sets, reference counting, persistent and boot sets,
+    streaming and proxies in plain words, with diagrams and a glossary of every term;
+  - [Examples](Documentation~/examples.md): nine complete scripts, compiled by the tests;
+  - [Installation, update and removal](Documentation~/installation.md), [Moving from SceneManager](Documentation~/migration.md)
+    and an [FAQ](Documentation~/faq.md);
+  - `llms.txt` and `llms-full.txt` at the root of the repository.
+- The **Script Examples** sample: the scripts of the Examples page, to import from the Package Manager.
+
+### Fixed
+
+- Documentation: missing steps (adding a Scene Set Loader, opening the core scene before generating zones, the
+  Rigidbody that trigger events need), field tables with defaults for every component, the Addressables section that
+  contradicted itself, the recommended unload distance, the Map's proxy colour, and snippets that did not compile.
+
 ## [0.4.3] - 2026-12-01
 
 ### Added

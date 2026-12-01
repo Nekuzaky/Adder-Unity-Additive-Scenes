@@ -1,4 +1,5 @@
-"""Writes Documentation~/api.md, the API reference, from the public types of the runtime and their /// summaries.
+"""Writes Documentation~/api.md, the API reference, from the public types of the runtime and their /// summaries,
+and copies the code of Samples~/ScriptExamples into Documentation~/examples.md.
 
     python Tools/make_api_docs.py
 """
@@ -97,7 +98,21 @@ def parse(path):
     return types
 
 
+def refresh_examples():
+    """Copies the code of every Samples~/ScriptExamples file into examples.md, under its marker."""
+    path = os.path.join(ROOT, "Documentation~", "examples.md")
+    text = open(path, encoding="utf-8").read()
+
+    def code(match):
+        source = open(os.path.join(ROOT, "Samples~", "ScriptExamples", match.group(1)), encoding="utf-8").read().rstrip()
+        return f"<!-- example {match.group(1)} -->\n```csharp\n{source}\n```"
+
+    text = re.sub(r"<!-- example (\S+) -->\n```csharp\n.*?```", code, text, flags=re.S)
+    open(path, "w", encoding="utf-8", newline="\n").write(text)
+
+
 def main():
+    refresh_examples()
     merged = {}
     paths = glob.glob(os.path.join(ROOT, "Runtime", "**", "*.cs"), recursive=True)
     for path in sorted(paths, key=lambda path: (os.path.basename(path) != "Adder.cs", path)):

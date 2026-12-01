@@ -34,7 +34,9 @@ they are open in the editor.
 
 ## Far proxies (HLOD)
 
-Give a zone a **Proxy Set**: a light stand-in of the area (its ground, merged buildings, impostors). The proxy loads
+Give a zone a **Proxy Set**: a light stand-in of the area. Make it a scene of its own with a few cheap objects: the
+ground, one big block per row of buildings, flat pictures of trees (impostors). The demo's `SC_Chunk_N_Far` scenes are
+examples: a ground and two boxes per chunk. The proxy loads
 while a source is within **Proxy Distance** of the box and the zone itself is out of range, so the horizon is never
 empty; the full set replaces it up close.
 
@@ -68,8 +70,9 @@ needed), with distances that scale with its size.
 ## Cost
 
 Zones are checked in turn, **Zones Per Frame** at a time (16 by default, in `Adder.Settings`), with plain box
-distances: no colliders, no physics queries, no allocation. With 1000 zones and the default budget, a zone is checked
-every 63 frames, about once a second at 60 fps. Raise the budget if the player moves faster than that.
+distances: no colliders, no physics queries, no allocation. With 1000 zones and the default 16 zones per frame, a zone
+is checked every 63 frames, about once a second at 60 fps. Raise **Zones Per Frame** if the player moves faster than
+that.
 
 Zones that share scenes (a terrain under two chunks) share them through reference counting: the terrain loads once
 and stays while either chunk is in range.

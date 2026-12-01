@@ -30,7 +30,9 @@ which scenes are loaded and who still needs them, not reloading the terrain two 
 before the new one fills memory, cleaning up assets once instead of ten times, scenes missing from the build, light
 probes that only work in the first scene, and a loading bar that tells the truth.
 
-Adder does all of that. A level is one asset you load; a world is a set of zones you walk through.
+Adder does all of that. A level is one asset you load; a world is a set of zones you walk through. Every word below
+(reference counting, hysteresis, proxies...) is explained in plain terms in
+[Concepts](Packages/com.nekuzaky.adder/Documentation~/concepts.md).
 
 ## Features
 
@@ -57,28 +59,40 @@ Requires **Unity 6000.3** or newer.
 https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
 ```
 
-Add `#v0.4.3` at the end of the URL to pin a version.
+Add `#v0.4.4` at the end of the URL to pin a version. Updating and removing: [Installation](Packages/com.nekuzaky.adder/Documentation~/installation.md).
 
 ## Quick start
 
 1. **Tools > Adder > Quick Setup...**: pick your boot scene (player, cameras, UI), click **Set Up Adder**.
 2. Open the scenes of a level together, then **Tools > Adder > Create Scene Set From Open Scenes**.
 3. Load it: a **Scene Set Loader** in the boot scene, or one line of code. Press Play.
-4. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) to watch it load, and check its **Audit** before building.
+4. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) to watch it load, and check its
+   **Audit** before building.
 
 ```csharp
 using Nekuzaky.Adder;
+using UnityEngine;
 
-await Adder.Load(forest);                       // or yield return in a coroutine
-Adder.Switch(forest, cave);                     // only the scenes that differ move
+public class Game : MonoBehaviour
+{
+    public SceneSet m_forest;                       // drag Scene Set assets here in the Inspector
+    public SceneSet m_cave;
+    public SceneSet m_nextLevel;
+    public AdderTransition m_fade;
+    public CrossSceneReference<Light> m_sun;        // an object in another scene
 
-Adder.Preload(nextLevel);                       // in the background...
-await Adder.SwitchTo(nextLevel, fade);          // ...then fade, activate, fade back
+    public async void Play()
+    {
+        await Adder.Load(m_forest);                 // or yield return in a coroutine
+        await Adder.Switch(m_forest, m_cave);       // only the scenes that differ move
 
-public CrossSceneReference<Door> m_door;        // a door in another scene
-m_door.WhenAvailable(door => door.Open());
+        var preload = Adder.Preload(m_nextLevel);   // read the next level in the background...
+        await Adder.SwitchTo(m_nextLevel, m_fade);  // ...then fade, activate, fade back
 
-string save = Adder.CaptureState().ToJson();    // what is loaded, for a save file
+        m_sun.WhenAvailable(sun => sun.intensity = 2f);
+        string save = Adder.CaptureState().ToJson(); // what is loaded, for a save file
+    }
+}
 ```
 
 Import the **Adder Demo** sample (Package Manager > Adder > Samples) and open `SC_Boot`: a persistent core comes up
@@ -121,14 +135,23 @@ Press **F3** for the debug overlay.
 
 ## Documentation
 
-| Start here | Guides | Reference |
+New to additive scenes? Start with **[Concepts](Packages/com.nekuzaky.adder/Documentation~/concepts.md)**: every idea in plain
+words, with a glossary. The full table of contents is the [documentation index](Packages/com.nekuzaky.adder/Documentation~/index.md).
+
+| Start here | Guides | Reference and help |
 |---|---|---|
-| [Getting started](Packages/com.nekuzaky.adder/Documentation~/getting-started.md) | [Scene Sets](Packages/com.nekuzaky.adder/Documentation~/scene-sets.md) | [API reference](Packages/com.nekuzaky.adder/Documentation~/api.md) |
-| [Tutorial: an open world](Packages/com.nekuzaky.adder/Documentation~/tutorial-open-world.md) | [Streaming](Packages/com.nekuzaky.adder/Documentation~/streaming.md) | [Components](Packages/com.nekuzaky.adder/Documentation~/components.md) |
-| [Troubleshooting](Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md) | [Transitions and preloading](Packages/com.nekuzaky.adder/Documentation~/transitions.md) | [Scripting](Packages/com.nekuzaky.adder/Documentation~/scripting.md) |
-| | [Cross-scene references](Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md) | [Editor tools](Packages/com.nekuzaky.adder/Documentation~/editor.md) |
-| | [Project settings and startup](Packages/com.nekuzaky.adder/Documentation~/settings.md) | [Performance and memory](Packages/com.nekuzaky.adder/Documentation~/performance.md) |
-| | | [Changelog](Packages/com.nekuzaky.adder/CHANGELOG.md) |
+| [Concepts](Packages/com.nekuzaky.adder/Documentation~/concepts.md) | [Scene Sets](Packages/com.nekuzaky.adder/Documentation~/scene-sets.md) | [Components](Packages/com.nekuzaky.adder/Documentation~/components.md) |
+| [Installation](Packages/com.nekuzaky.adder/Documentation~/installation.md) | [Streaming](Packages/com.nekuzaky.adder/Documentation~/streaming.md) | [API reference](Packages/com.nekuzaky.adder/Documentation~/api.md) |
+| [Getting started](Packages/com.nekuzaky.adder/Documentation~/getting-started.md) | [Transitions and preloading](Packages/com.nekuzaky.adder/Documentation~/transitions.md) | [FAQ](Packages/com.nekuzaky.adder/Documentation~/faq.md) |
+| [Examples](Packages/com.nekuzaky.adder/Documentation~/examples.md) | [Cross-scene references](Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md) | [Troubleshooting](Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md) |
+| [Tutorial: an open world](Packages/com.nekuzaky.adder/Documentation~/tutorial-open-world.md) | [Project settings and startup](Packages/com.nekuzaky.adder/Documentation~/settings.md) | [Changelog](Packages/com.nekuzaky.adder/CHANGELOG.md) |
+| | [Scripting](Packages/com.nekuzaky.adder/Documentation~/scripting.md) | |
+| | [Editor tools](Packages/com.nekuzaky.adder/Documentation~/editor.md) | |
+| | [Performance and memory](Packages/com.nekuzaky.adder/Documentation~/performance.md) | |
+| | [Moving from SceneManager](Packages/com.nekuzaky.adder/Documentation~/migration.md) | |
+
+**For AI assistants:** [`llms.txt`](llms.txt) indexes the documentation; [`llms-full.txt`](llms-full.txt) is all of it in
+one file.
 
 ## Quality
 

@@ -7,14 +7,14 @@ if you want), then the screen fades back.
 
 Create one with **Assets > Create > Adder > Transition**:
 
-| Field | What it does |
-|---|---|
-| Color | The colour the screen fades to. |
-| Fade Out Duration, Fade In Duration | In unscaled seconds. |
-| Smooth | Ease in and out instead of a linear fade. |
-| Show Loading Screen | Between the fades, show the enabled Loading Screen (fade out, reveal the screen, wait, cover it, fade in). Without one, the screen stays the fade colour. |
-| Minimum Duration | Stay covered at least this long. |
-| Pause Time | `Time.timeScale = 0` while the screen is covered. |
+| Field | Default | What it does |
+|---|---|---|
+| Color | black | The colour the screen fades to. |
+| Fade Out Duration, Fade In Duration | 0.35 s | In unscaled seconds (they keep running when the game is paused). |
+| Smooth | on | Ease in and out instead of a linear fade. |
+| Show Loading Screen | on | Between the fades, show the enabled Loading Screen (fade out, reveal the screen, wait, cover it, fade in). Without one, the screen stays the fade colour. |
+| Minimum Duration | 0.2 s | Stay covered at least this long. |
+| Pause Time | off | `Time.timeScale = 0` while the screen is covered. |
 
 Use it from a **Scene Set Loader** (its Transition field), or from code:
 

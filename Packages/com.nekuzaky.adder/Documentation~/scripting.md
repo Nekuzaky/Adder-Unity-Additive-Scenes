@@ -1,6 +1,9 @@
 # Scripting
 
-Everything is in the `Nekuzaky.Adder` namespace, through the static `Adder` class.
+Everything is in the `Nekuzaky.Adder` namespace, through the static `Adder` class. Add `using Nekuzaky.Adder;` at the
+top of your scripts. In the snippets below, `level`, `menu` and `set` are `SceneSet` fields of your script, assigned
+in the Inspector; complete scripts are in [Examples](examples.md). Every member is listed in the
+[API reference](api.md).
 
 ## Requests
 
@@ -76,7 +79,7 @@ SceneSet Adder.Find(string idOrName);                   // sets in memory, then 
 SceneState Adder.GetState(string path);
 void Adder.GetScenes(List<(string path, SceneState state, int references)> result);
 
-AdderStats Adder.Stats;                // loads, unloads, failures, durations, recent events
+AdderStats Adder.Stats;                // loads, unloads, failures, durations, recent events (null before the first request)
 
 event Action<string> Adder.SceneLoaded;
 event Action<string> Adder.SceneUnloading;              // right before an unload, objects still there
@@ -130,27 +133,32 @@ Adder.SetBackend(new AddressablesSceneBackend());
 ```
 
 Scenes that are not Addressable still load from the build's scene list (`m_fallbackToBuildScenes`). Preloading works
-through `activateOnLoad: false`. The backend is compiled against Addressables 5.0 but not yet tested with real
-Addressable content: report anything odd.
+through `activateOnLoad: false`. The backend compiles with any Addressables version from 1.0; it is not yet tested
+with real Addressable content: report anything odd.
 
 ## Custom backends: asset bundles, your own loader
 
-Adder loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode. To load scenes from
-Addressables, implement the interface and install it before the first request:
+Adder loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode, and Adder ships the
+Addressables one above. For anything else (asset bundles, a custom streaming system), implement the interface and
+install it before the first request:
 
 ```csharp
-public sealed class AddressablesBackend : ISceneBackend
+public sealed class BundleSceneBackend : ISceneBackend
 {
-    // Keep the SceneInstance of every loaded scene to unload it later.
     public int LoadedSceneCount => SceneManager.loadedSceneCount;
-    public bool IsLoaded(string key) => ...;
-    public ISceneHandle Load(string key) => ...;      // Addressables.LoadSceneAsync(key, LoadSceneMode.Additive)
-    public ISceneHandle Unload(string key) => ...;    // Addressables.UnloadSceneAsync(instance)
-    public bool SetActive(string key) => ...;
-    public ISceneHandle UnloadUnusedAssets() => null; // Addressables releases its own assets
+    public bool IsLoaded(string key) => SceneManager.GetSceneByPath(key).isLoaded;
+    public ISceneHandle Load(string key) => ...;      // load the bundle, then SceneManager.LoadSceneAsync(key, Additive)
+    public ISceneHandle Unload(string key) => ...;    // SceneManager.UnloadSceneAsync(key), then unload the bundle
+    public bool SetActive(string key) => SceneManager.SetActiveScene(SceneManager.GetSceneByPath(key));
+    public ISceneHandle UnloadUnusedAssets() => ...;  // Resources.UnloadUnusedAssets(), or null to skip
 }
 
-Adder.SetBackend(new AddressablesBackend());
+Adder.SetBackend(new BundleSceneBackend());
 ```
 
-With a custom backend, the path of a scene reference is just a key: use Addressables addresses in `SceneSet.Create`.
+`ISceneHandle` wraps your asynchronous work: `IsDone` and `Progress`. With a custom backend, the path of a scene
+reference is just a key, passed to your backend as it is.
+
+To support preloading, implement `IPreloadSceneBackend` instead: it adds `Preload(key)`, returning an
+`IPreloadHandle` that stops before activation (`IsReady`) until Adder calls `Activate()`. A backend with only
+`ISceneBackend` still works, but preloads then load fully.

@@ -2,7 +2,7 @@
 
 ## Adder Studio
 
-**Tools > Adder > Adder Studio** (`Ctrl+Alt+S`) or **Window > Adder Studio**. Double-clicking a Scene Set opens it
+**Tools > Adder > Adder Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) or **Window > Adder Studio**. Double-clicking a Scene Set opens it
 there too. The header shows whether the editor is in Edit Mode, in Play Mode, or loading (with the progress), and
 links to the documentation and the repository.
 
@@ -31,13 +31,16 @@ events (loads, unloads, failures, cleanups) with how long each took.
 
 Every Streaming Zone with its set, whether it is in range, the distance to the closest source and its load and unload
 distances, and every Streaming Source with its position. In Edit Mode it lists the zones of the open scenes. It also
-shows how many frames a full check of all zones takes with the current budget.
+shows how many frames a full check of all zones takes with the current **Zones Per Frame**.
 
 ### Map
 
-The streaming zones seen from above: their boxes (green when in range in Play Mode, blue when their set is open in
-Edit Mode), their load (green) and unload (orange) distances, and the sources as white dots with a line to where they
-are heading (the Scene view camera in blue in Edit Mode). Click a zone to select it and frame it in the Scene view.
+The streaming zones seen from above: their boxes (green when in range in Play Mode, purple when showing their proxy,
+blue when their set is open in Edit Mode), the load (green) and unload (orange) distances of the zones in range and of
+the selected zone, and the sources as white dots with a line to where they are heading (the Scene view camera in blue
+in Edit Mode). Click a zone to select it and frame it in the Scene view.
+
+<img src="../../../docs/images/studio-map.png" alt="The Map tab in Play Mode: the demo's zones, loaded ones in green, proxies in purple, the player's dot" width="100%">
 
 ### Audit
 
@@ -47,7 +50,8 @@ scenes shared between sets. The tab shows how many problems there are.
 
 ## Scene view overlay
 
-The **Adder** overlay of the Scene view (Overlays menu, on by default):
+The **Adder** overlay of the Scene view (on by default; if hidden, hover the Scene view and open the Overlays menu
+with its shortcut, **`** by default, set in **Edit > Shortcuts > Overlays**, then tick **Adder**):
 
 - a menu of every Scene Set with **Open** and **Add** buttons;
 - the sets open right now, each with a close button;

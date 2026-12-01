@@ -5,10 +5,10 @@ Set** or from the open scenes (**Tools > Adder > Create Scene Set From Open Scen
 
 | Field | What it does |
 |---|---|
-| Scenes | The scenes of the set, loaded in this order. References survive renames and moves (they store the scene's GUID). |
-| Active Scene | Index of the scene made active once the set is loaded: its lighting settings apply and `Instantiate` puts new objects in it. -1 keeps the current active scene. |
+| Scenes | The scenes of the set, loaded in this order. References survive renames and moves: they store the scene's GUID, the permanent id Unity gives every asset. |
+| Active Scene | The scene made active once the set is loaded: its lighting settings apply and `Instantiate` puts new objects in it. In the Inspector it is a menu of the set's scenes; **(keep the current active scene)** leaves the active scene as it is (-1 from code). |
 | Includes | Other sets loaded with this one, before its own scenes: a shared terrain, the level's audio, a lighting set. Includes can include sets too; cycles are ignored. |
-| Persistent | Persistent sets survive `Adder.SwitchTo` and `Adder.UnloadAll`. Use it for the core scene with the player, managers, audio and UI. |
+| Persistent | Persistent sets survive `Adder.SwitchTo` and `Adder.UnloadAll()` (only `UnloadAll(includePersistent: true)` removes them). Use it for the core scene with the player, managers, audio and UI. |
 | Priority | When several scenes wait, high priority ones load first. A request can override it: `Adder.Load(set, LoadPriority.High)`. |
 
 ## Sharing scenes
@@ -32,7 +32,8 @@ its load took, even if its includes were edited in between.
 ## How a scene set loads
 
 1. The request takes the new scenes and releases the old ones. A scene in both does not move.
-2. Scenes no set needs any more unload first (if **Unload Before Load** is on, the default).
+2. Scenes no set needs any more unload first (if **Unload Before Load** is on, the default; it and the next settings
+   are in Project Settings > Adder > Scheduling).
 3. Once they are gone, `Resources.UnloadUnusedAssets` runs once for the whole batch.
 4. The new scenes load, at most **Max Concurrent Loads** at a time, in the order of the set.
 5. The set's active scene becomes active and the operation completes.

@@ -1,6 +1,6 @@
 {
   "name": "com.nekuzaky.adder",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "displayName": "Adder",
   "description": "The additive scene manager for Unity. Group scenes into Scene Sets with includes, load, unload and switch them with reference counting so shared scenes never reload, preload the next level and activate it instantly, hide changes behind transitions and a loading screen, stream open worlds with prediction, reference objects across scenes, save what is loaded, and watch it all in Adder Studio. Allocation free per frame, no code required.",
   "unity": "6000.3",
@@ -39,8 +39,13 @@
   "samples": [
     {
       "displayName": "Adder Demo",
-      "description": "A persistent core set and five chunks along a road that stream in and out as the player walks, with an overlay listing every scene Adder tracks. Open SC_Boot and press Play.",
+      "description": "A persistent core and five chunks along a road that stream in and out as the player walks, each shown from afar by a light proxy, behind a Loading Screen, with the debug overlay (F3). Open SC_Boot and press Play.",
       "path": "Samples~/Demo"
+    },
+    {
+      "displayName": "Script Examples",
+      "description": "Small, complete scripts for the most common tasks: a level button with a fade, loading on start, room triggers, preloading behind a door, a loading bar, save slots, spawning at a level's spawn point, listening to events, streaming zones from code.",
+      "path": "Samples~/ScriptExamples"
     }
   ]
 }

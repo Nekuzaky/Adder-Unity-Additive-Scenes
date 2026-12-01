@@ -13,6 +13,18 @@ in the Scene Set inspector. Adder warns about it before every build.
   view, or look at the **Map** tab.
 - With **Max Streamed Zones**, closer zones may hold every slot: the **Streaming** tab shows which zones are in range.
 
+## A Scene Set Loader set to On Trigger Enter never loads
+
+- The loader's object needs a Collider with **Is Trigger** on (the inspector's **Add Trigger** button adds one).
+- The player needs a Collider and a **Rigidbody** or a **Character Controller**: Unity only reports trigger events when
+  one of the two objects has one.
+- The player's tag must match **Trigger Tag** (`Player` by default), or clear the field to accept any collider.
+
+## C# warns "Because this call is not awaited" (CS4014)
+
+Inside an `async` method, await every Adder request (`await Adder.Unload(set);`) or keep it in a variable
+(`var operation = Adder.Unload(set);`). Outside `async` methods, calling `Adder.Unload(set);` alone is fine.
+
 ## A chunk loads and unloads over and over
 
 Raise the gap between **Load Distance** and **Unload Distance**, and the **Minimum Loaded Time**.

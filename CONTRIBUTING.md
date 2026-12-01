@@ -12,7 +12,9 @@ Thanks for helping! Bug reports, ideas and pull requests are all welcome.
 | Script | What it does |
 |---|---|
 | `Tools/Test.ps1` | Runs the EditMode and PlayMode tests (package and demo smoke test) in a throwaway project under `Temp/`, so it works while the repository is open in the editor. `-Capture` saves the README screenshot. |
-| `Tools/make_api_docs.py` | Writes `Documentation~/api.md` from the public types and their `///` summaries. Run it after changing the public API. |
+| `Tools/make_api_docs.py` | Writes `Documentation~/api.md` from the public types and their `///` summaries, and copies the Script Examples into `examples.md`. Run it after changing the public API or an example. |
+| `Tools/make_llms_txt.py` | Writes `llms.txt` and `llms-full.txt` (the documentation for AI assistants). Run it after editing the documentation. |
+| `Tools/make_diagrams.py` | Draws the diagrams of the documentation (`docs/images/diagram-*.png`). |
 | `Tools/make_gifs.py` | Makes `docs/media/streaming.gif` and `studio-live.gif` from the frames of **Tools > Adder > Dev > Record Media** (Play Mode with `SC_Boot`). |
 | `Tools/make_social_preview.py` | Renders `docs/media/social-preview.png` (GitHub's social preview) and `docs/media/banner.png` (the README header). |
 | `Tools/Smoke.ps1` | Builds the demo as a Windows player and runs it 40 s without a window, checking Adder against SceneManager every frame; fails on any error. `-Release` for a release build (the debug overlay must be gone). |
