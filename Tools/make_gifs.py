@@ -1,8 +1,8 @@
-"""Makes the README GIFs from the frames Tools > Adder > Dev > Record Media writes to Temp/AdderMedia.
+"""Makes the README GIFs from the frames Tools > Stackr > Dev > Record Media writes to Temp/StackrMedia.
 
     python Tools/make_gifs.py
 
-docs/media/streaming.gif: the demo's Game view above Adder Studio's Map, frame for frame.
+docs/media/streaming.gif: the demo's Game view above Stackr Studio's Map, frame for frame.
 docs/media/studio-live.gif: the Live tab while the demo streams.
 Needs: pip install pillow
 """
@@ -12,7 +12,7 @@ import os
 from PIL import Image, ImageChops
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FRAMES = os.path.join(ROOT, "Temp", "AdderMedia")
+FRAMES = os.path.join(ROOT, "Temp", "StackrMedia")
 OUTPUT = os.path.join(ROOT, "docs", "media")
 FPS = 12
 BACKGROUND = (24, 25, 28)

@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Records the README screenshots of Adder Studio and the inspectors from a real Unity editor.
+    Records the README screenshots of Stackr Studio and the inspectors from a real Unity editor.
 
 .DESCRIPTION
     Prepares the throwaway project of Tools/Test.ps1, opens it in the Unity editor (not batch mode: windows must
-    be drawn) and runs Nekuzaky.Adder.Dev.MediaCapture. The editor opens the demo, captures the Scene Sets and
+    be drawn) and runs Nekuzaky.Stackr.Dev.MediaCapture. The editor opens the demo, captures the Scene Sets and
     Audit tabs and the inspectors, enters Play Mode, captures the Live, Streaming and Map tabs, then quits. The images
     are copied to docs/images. Takes about a minute; do not touch the editor windows meanwhile.
 
@@ -25,13 +25,13 @@ if (-not $Unity) {
     $Unity = @("C:/Program Files/Unity/Hub/Editor/$version/Editor/Unity.exe", "D:/dev/apps/Unity/Editors/$version/Editor/Unity.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
-$project = Join-Path $root "Temp/AdderTestProject"
+$project = Join-Path $root "Temp/StackrTestProject"
 $output = Join-Path $project "Captures"
 if (Test-Path $output) { Remove-Item -Recurse -Force $output }
-$env:ADDER_CAPTURE_DIR = $output
+$env:STACKR_CAPTURE_DIR = $output
 
 Write-Host "Opening the editor to capture the screenshots..."
-$process = Start-Process -FilePath $Unity -ArgumentList @("-projectPath", "`"$project`"", "-executeMethod", "Nekuzaky.Adder.Dev.MediaCapture.Run", "-logFile", "`"$project/capture.log`"") -PassThru
+$process = Start-Process -FilePath $Unity -ArgumentList @("-projectPath", "`"$project`"", "-executeMethod", "Nekuzaky.Stackr.Dev.MediaCapture.Run", "-logFile", "`"$project/capture.log`"") -PassThru
 $process.WaitForExit()
 
 $images = Get-ChildItem $output -Filter *.png -ErrorAction SilentlyContinue

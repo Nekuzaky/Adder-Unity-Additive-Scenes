@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in Adder does not work as expected.
+description: Something in Stackr does not work as expected.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report! If you can, reproduce the problem with the **Adder Demo** sample
-        (Package Manager > Adder > Samples) or a tiny project, and attach the Scene Sets involved.
+        Thanks for the report! If you can, reproduce the problem with the **Stackr Demo** sample
+        (Package Manager > Stackr > Samples) or a tiny project, and attach the Scene Sets involved.
   - type: textarea
     id: what
     attributes:
@@ -22,7 +22,7 @@ body:
         - Loading, unloading, switching
         - Streaming
         - Components
-        - Adder window or inspectors
+        - Stackr window or inspectors
         - Builds
         - Performance or memory
         - Other
@@ -36,9 +36,9 @@ body:
     validations:
       required: true
   - type: input
-    id: adder
+    id: stackr
     attributes:
-      label: Adder version
+      label: Stackr version
       placeholder: 0.1.0
     validations:
       required: true
@@ -51,5 +51,5 @@ body:
     id: log
     attributes:
       label: Console output
-      description: Errors from the Unity Console, with their stack traces. The Adder window in Play Mode shows the state of every scene.
+      description: Errors from the Unity Console, with their stack traces. The Stackr window in Play Mode shows the state of every scene.
       render: text

@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Nekuzaky.Adder.Demo;
+using Nekuzaky.Stackr.Demo;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     public sealed class TrailerCapture
     {
@@ -36,8 +36,8 @@ namespace Nekuzaky.Adder.Dev
         [UnityTest]
         public IEnumerator Record()
         {
-            _output = System.Environment.GetEnvironmentVariable("ADDER_TRAILER_DIR");
-            if (string.IsNullOrEmpty(_output)) Assert.Ignore("Set ADDER_TRAILER_DIR to film the trailer footage.");
+            _output = System.Environment.GetEnvironmentVariable("STACKR_TRAILER_DIR");
+            if (string.IsNullOrEmpty(_output)) Assert.Ignore("Set STACKR_TRAILER_DIR to film the trailer footage.");
             foreach (var folder in new[] { "game", "top", "ui" }) Directory.CreateDirectory(Path.Combine(_output, folder));
             _state = new StringBuilder();
             Time.captureFramerate = 30;
@@ -61,18 +61,18 @@ namespace Nekuzaky.Adder.Dev
             for (var i = 0; i < BootFrames + WalkFrames; i++) yield return Frame(frame++, game, top, ui, walker);
 
             var firstChunk = GameObject.Find("Zone 0").GetComponent<StreamingZone>().m_sceneSet;
-            var fade = Keep(AdderTransition.Fade(fadeOut: 0.5f, fadeIn: 0.6f, color: new Color(0.05f, 0.06f, 0.08f)));
+            var fade = Keep(StackrTransition.Fade(fadeOut: 0.5f, fadeIn: 0.6f, color: new Color(0.05f, 0.06f, 0.08f)));
             fade.m_minimumDuration = 1.2f;
-            Adder.Transition(fade, () =>
+            Stackr.Transition(fade, () =>
             {
                 walker.transform.position = new Vector3(-10f, 1f, 0f);
-                return Adder.Load(firstChunk, LoadPriority.High);
+                return Stackr.Load(firstChunk, LoadPriority.High);
             });
             for (var i = 0; i < TransitionFrames; i++) yield return Frame(frame++, game, top, ui, walker);
 
             File.WriteAllText(Path.Combine(_output, "state.jsonl"), _state.ToString());
             System.Globalization.CultureInfo.CurrentCulture = _culture;
-            Debug.Log($"[Adder] Trailer footage: {frame} frames in {_output}");
+            Debug.Log($"[Stackr] Trailer footage: {frame} frames in {_output}");
         }
 
         [UnityTearDown]
@@ -80,10 +80,10 @@ namespace Nekuzaky.Adder.Dev
         {
             Time.captureFramerate = 0;
             if (_culture != null) System.Globalization.CultureInfo.CurrentCulture = _culture;
-            AdderProjectSettings.SetInstance(null);
+            StackrProjectSettings.SetInstance(null);
             var boot = SceneManager.GetSceneByPath(Boot);
             if (boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
-            yield return Adder.UnloadAll(includePersistent: true);
+            yield return Stackr.UnloadAll(includePersistent: true);
             foreach (var created in _created)
             {
                 if (created != null) Object.Destroy(created);
@@ -108,7 +108,7 @@ namespace Nekuzaky.Adder.Dev
         private void RecordState(int index, DemoWalker walker)
         {
             var scenes = new List<(string path, SceneState state, int references)>();
-            Adder.GetScenes(scenes);
+            Stackr.GetScenes(scenes);
             var parts = new List<string>();
             foreach (var (path, state, _) in scenes) parts.Add($"\"{Path.GetFileNameWithoutExtension(path)}\":\"{state}\"");
             var zones = new List<string>();
@@ -118,8 +118,8 @@ namespace Nekuzaky.Adder.Dev
                 zones.Add($"{{\"name\":\"{zone.m_sceneSet.name}\",\"x0\":{bounds.min.x:0.##},\"x1\":{bounds.max.x:0.##},\"z0\":{bounds.min.z:0.##},\"z1\":{bounds.max.z:0.##},\"load\":{zone.m_loadDistance:0.##},\"unload\":{zone.m_unloadDistance:0.##},\"in\":{(zone.IsInRange ? "true" : "false")}}}");
             }
             var position = walker.transform.position;
-            var stats = Adder.Stats;
-            _state.Append($"{{\"frame\":{index},\"x\":{position.x:0.##},\"z\":{position.z:0.##},\"busy\":{(Adder.IsBusy ? "true" : "false")},\"progress\":{Adder.Progress:0.###},");
+            var stats = Stackr.Stats;
+            _state.Append($"{{\"frame\":{index},\"x\":{position.x:0.##},\"z\":{position.z:0.##},\"busy\":{(Stackr.IsBusy ? "true" : "false")},\"progress\":{Stackr.Progress:0.###},");
             _state.Append($"\"loads\":{stats?.Loads ?? 0},\"unloads\":{stats?.Unloads ?? 0},\"scenes\":{{{string.Join(",", parts)}}},\"zones\":[{string.Join(",", zones)}]}}\n");
         }
 
@@ -137,7 +137,7 @@ namespace Nekuzaky.Adder.Dev
         private PanelSettings UiPanel(RenderTexture target)
         {
 #if UNITY_EDITOR
-            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<PanelSettings>("Packages/com.nekuzaky.adder/Runtime/UI/AdderPanelSettings.asset");
+            var shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<PanelSettings>("Packages/com.nekuzaky.stackr/Runtime/UI/StackrPanelSettings.asset");
             var panel = Keep(Object.Instantiate(shipped));
 #else
             var panel = Keep(ScriptableObject.CreateInstance<PanelSettings>());
@@ -145,9 +145,9 @@ namespace Nekuzaky.Adder.Dev
             panel.targetTexture = target;
             panel.clearColor = true;
             panel.colorClearValue = Color.clear;
-            var settings = Keep(ScriptableObject.CreateInstance<AdderProjectSettings>());
+            var settings = Keep(ScriptableObject.CreateInstance<StackrProjectSettings>());
             settings.m_panelSettings = panel;
-            AdderProjectSettings.SetInstance(settings);
+            StackrProjectSettings.SetInstance(settings);
             return panel;
         }
 

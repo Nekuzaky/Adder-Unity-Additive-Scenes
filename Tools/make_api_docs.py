@@ -8,16 +8,17 @@ import html
 import os
 import re
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.adder")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.stackr")
 OUTPUT = os.path.join(ROOT, "Documentation~", "api.md")
 
 TYPE = re.compile(r"^(\s*)public\s+((?:static\s+|sealed\s+|abstract\s+|partial\s+|readonly\s+)*)(class|struct|enum|interface)\s+(\w+(?:<\w+>)?)([^{]*)")
 GROUPS = [
-    ("Loading scenes", ["Adder", "SceneSet", "SceneReference", "AdderOperation", "LoadPriority", "SceneState", "AdderSettings"]),
-    ("Components", ["SceneSetLoader", "StreamingZone", "StreamingSource", "LoadingScreen", "LoadingProgress", "SceneEvents", "AdderDebugOverlay"]),
-    ("Transitions", ["AdderTransition", "TransitionOperation"]),
+    ("Loading scenes", ["Stackr", "SceneSet", "SceneReference", "StackrOperation", "SceneGate", "LoadPriority", "SceneState", "StackrSettings"]),
+    ("Components", ["SceneSetLoader", "StreamingZone", "StreamingSource", "StreamingLayer", "LoadingScreen", "LoadingProgress", "SceneEvents", "StackrDebugOverlay"]),
+    ("Transitions", ["StackrTransition", "TransitionOperation"]),
     ("Cross-scene references", ["CrossSceneReference", "CrossSceneReference<T>", "SceneObjectId", "SceneObjects"]),
-    ("Saves, settings and diagnostics", ["AdderState", "AdderProjectSettings", "AdderStats", "AdderEvent", "AdderEventKind"]),
+    ("World state", ["WorldState", "PersistentObject", "IPersistentState"]),
+    ("Saves, settings and diagnostics", ["StackrState", "StackrProjectSettings", "StackrStats", "StackrEvent", "StackrEventKind"]),
     ("Custom loaders", ["ISceneBackend", "ISceneHandle", "IPreloadSceneBackend", "IPreloadHandle", "AddressablesSceneBackend"]),
 ]
 
@@ -115,7 +116,7 @@ def main():
     refresh_examples()
     merged = {}
     paths = glob.glob(os.path.join(ROOT, "Runtime", "**", "*.cs"), recursive=True)
-    for path in sorted(paths, key=lambda path: (os.path.basename(path) != "Adder.cs", path)):
+    for path in sorted(paths, key=lambda path: (os.path.basename(path) != "Stackr.cs", path)):
         for entry in parse(path):
             key = f"{entry['parent']}.{entry['name']}" if entry["parent"] else entry["name"]
             if key in merged:
@@ -125,7 +126,7 @@ def main():
                 merged[key] = entry
 
     out = ["# API reference", "",
-           "Every public type of the `Nekuzaky.Adder` namespace. Generated from the code by `Tools/make_api_docs.py`;",
+           "Every public type of the `Nekuzaky.Stackr` namespace. Generated from the code by `Tools/make_api_docs.py`;",
            "the guides ([Scripting](scripting.md), [Streaming](streaming.md)...) show how they fit together.", ""]
     for title, names in GROUPS:
         out.append(f"- [{title}](#{title.lower().replace(' ', '-').replace(',', '')})")

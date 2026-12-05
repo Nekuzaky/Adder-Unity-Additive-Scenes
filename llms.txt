@@ -1,35 +1,35 @@
-# Adder
+# Stackr
 
-> Adder is a Unity package (Unity 6000.3+, namespace Nekuzaky.Adder) that loads scenes additively in groups called Scene Sets, with reference counting: shared scenes load once, a switch only touches the scenes that differ, unloads run before loads. It streams open worlds with Streaming Zones, Streaming Sources and far proxies, plays fade transitions with a loading screen, preloads levels, references objects across scenes, saves what is loaded, and has an editor window, Adder Studio. Install from https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
+> Stackr is a Unity package (Unity 6000.3+, namespace Nekuzaky.Stackr) that loads scenes additively in groups called Scene Sets, with reference counting: shared scenes load once, a switch only touches the scenes that differ, unloads run before loads. It streams open worlds with Streaming Zones, Streaming Sources and far proxies, plays fade transitions with a loading screen, preloads levels, references objects across scenes, saves what is loaded, and has an editor window, Stackr Studio. Install from https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.stackr
 
 ## Start here
 
-- [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/concepts.md): what additive loading is, Scene Sets, reference counting, persistent and boot sets, streaming, proxies, and a glossary of every term
-- [Installation, update and removal](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/installation.md): requirements, installing from the git URL, samples, updating and removing the package
-- [Getting started](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/getting-started.md): Quick Setup, the first Scene Set, loading it with a component or code, the demo
-- [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md): complete C# scripts: level button with a fade, load on start, room trigger, preloading, loading bar, saves, spawn point, events, zones from code
-- [Tutorial: an open world](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/tutorial-open-world.md): step by step: chunks, sets, Streaming Zones, proxies, a zone budget, editor streaming
+- [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/concepts.md): what additive loading is, Scene Sets, reference counting, persistent and boot sets, streaming, proxies, and a glossary of every term
+- [Installation, update and removal](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/installation.md): requirements, installing from the git URL, samples, updating and removing the package
+- [Getting started](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/getting-started.md): Quick Setup, the first Scene Set, loading it with a component or code, the demo
+- [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md): complete C# scripts: level button with a fade, load on start, room trigger, preloading, loading bar, saves, spawn point, events, zones from code
+- [Tutorial: an open world](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/tutorial-open-world.md): step by step: chunks, sets, Streaming Zones, proxies, a zone budget, editor streaming
 
 ## Guides
 
-- [Scene Sets](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/scene-sets.md): Scene Set fields, sharing scenes, includes, how a set loads
-- [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md): Streaming Zones and Sources, load and unload distances, prediction, far proxies, the zone budget, cost
-- [Transitions and preloading](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/transitions.md): fade transitions, the Loading Screen between fades, preloading and activation
-- [Cross-scene references](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md): CrossSceneReference<T>, Scene Object Id, finding objects in other scenes
-- [Project settings and startup](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/settings.md): Project Settings > Adder, the boot set, light probe merging, Quick Setup, saves
-- [Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/scripting.md): the Adder API: requests, operations, await and coroutines, state, events, settings, Addressables, custom backends
-- [Editor tools](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/editor.md): Adder Studio tabs, the Scene view overlay, Hierarchy labels, inspectors, menus, build checks
-- [Performance and memory](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/performance.md): what Adder does for memory and frame time, and measured costs
-- [Moving from SceneManager](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/migration.md): replacing SceneManager calls with Adder, step by step
+- [Scene Sets](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/scene-sets.md): Scene Set fields, sharing scenes, includes, how a set loads
+- [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md): Streaming Zones and Sources, load and unload distances, prediction, far proxies, the zone budget, cost
+- [Transitions and preloading](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/transitions.md): fade transitions, the Loading Screen between fades, preloading and activation
+- [Cross-scene references](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/cross-scene-references.md): CrossSceneReference<T>, Scene Object Id, finding objects in other scenes
+- [Project settings and startup](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/settings.md): Project Settings > Stackr, the boot set, light probe merging, Quick Setup, saves
+- [Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/scripting.md): the Stackr API: requests, operations, await and coroutines, state, events, settings, Addressables, custom backends
+- [Editor tools](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/editor.md): Stackr Studio tabs, the Scene view overlay, Hierarchy labels, inspectors, menus, build checks
+- [Performance and memory](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/performance.md): what Stackr does for memory and frame time, and measured costs
+- [Moving from SceneManager](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/migration.md): replacing SceneManager calls with Stackr, step by step
 
 ## Reference
 
-- [Components](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/components.md): every component and asset, every field with its default
-- [API reference](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/api.md): every public type and member of the Nekuzaky.Adder namespace
-- [FAQ](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/faq.md): short answers: simple games, Addressables, multiplayer, platforms, licence, cost
-- [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md): scenes not loading in builds, streaming not working, loading screen, lighting, references
+- [Components](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/components.md): every component and asset, every field with its default
+- [API reference](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/api.md): every public type and member of the Nekuzaky.Stackr namespace
+- [FAQ](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/faq.md): short answers: simple games, Addressables, multiplayer, platforms, licence, cost
+- [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/troubleshooting.md): scenes not loading in builds, streaming not working, loading screen, lighting, references
 
 ## Optional
 
-- [Changelog](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/CHANGELOG.md): what changed in each version
+- [Changelog](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/CHANGELOG.md): what changed in each version
 - [README](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/README.md): overview, features, screenshots

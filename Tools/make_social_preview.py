@@ -11,7 +11,7 @@ import resvg_py
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ICONS = os.path.join(ROOT, "Packages", "com.nekuzaky.adder", "Editor", "UI", "Icons")
+ICONS = os.path.join(ROOT, "Tools", "glyphs")
 MEDIA = os.path.join(ROOT, "docs", "media")
 FONTS = "C:/Windows/Fonts"
 
@@ -42,7 +42,7 @@ def background(width, height):
 
 
 def map_strip():
-    """The header of Adder Studio's Map tab above the band where its zones are drawn."""
+    """The header of Stackr Studio's Map tab above the band where its zones are drawn."""
     shot = Image.open(os.path.join(ROOT, "docs", "images", "studio-map.png")).convert("RGB")
     body = shot.crop((0, 90, shot.width, shot.height))
     corner = Image.new("RGB", body.size, body.getpixel((body.width - 4, body.height - 4)))
@@ -82,14 +82,14 @@ def social_preview():
     draw = ImageDraw.Draw(image)
 
     image.alpha_composite(logo(96), (80, 96))
-    draw.text((196, 92), "Adder", font=font("seguisb.ttf", 92), fill=TEXT)
+    draw.text((196, 92), "Stackr", font=font("seguisb.ttf", 92), fill=TEXT)
     draw.text((82, 222), "The additive scene manager", font=font("segoeui.ttf", 36), fill=TEXT)
     draw.text((82, 266), "for Unity", font=font("segoeui.ttf", 36), fill=TEXT)
     features = [
         "Scene Sets with reference counting",
         "Open world streaming with far proxies",
         "Preloading, fades and a loading screen",
-        "Adder Studio: live view, map, audit",
+        "Stackr Studio: live view, map, audit",
     ]
     y = 340
     for feature in features:
@@ -116,9 +116,9 @@ def banner():
     image = background(width, height).convert("RGBA")
     draw = ImageDraw.Draw(image)
     image.alpha_composite(logo(84), (72, 72))
-    draw.text((176, 64), "Adder", font=font("seguisb.ttf", 80), fill=TEXT)
+    draw.text((176, 64), "Stackr", font=font("seguisb.ttf", 80), fill=TEXT)
     draw.text((74, 182), "The additive scene manager for Unity", font=font("segoeui.ttf", 30), fill=TEXT)
-    draw.text((74, 226), "Scene Sets  ·  streaming  ·  proxies  ·  transitions  ·  Adder Studio", font=font("segoeui.ttf", 22), fill=MUTED)
+    draw.text((74, 226), "Scene Sets  ·  streaming  ·  proxies  ·  transitions  ·  Stackr Studio", font=font("segoeui.ttf", 22), fill=MUTED)
 
     live = Image.open(os.path.join(ROOT, "docs", "images", "studio-live.png")).convert("RGB")
     shot = screenshot_image(live.crop((0, 0, live.width, round(live.width * 236 / 520))), 520)

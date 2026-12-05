@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/index.md
+    url: https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/index.md
     about: Scene Sets, streaming, components, scripting and editor tools.
   - name: Security report
     url: https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/security/advisories/new

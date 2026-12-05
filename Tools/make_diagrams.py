@@ -62,7 +62,7 @@ def diagram_sets():
     width, height = 1000, 470
     image = Image.new("RGB", (width * SCALE, height * SCALE), BACKGROUND)
     draw = ImageDraw.Draw(image)
-    text(draw, (40, 30), "Adder.Switch(forest, cave)", 22, TEXT, bold=True)
+    text(draw, (40, 30), "Stackr.Switch(forest, cave)", 22, TEXT, bold=True)
     text(draw, (40, 64), "Only the scenes that differ move. The terrain both levels share stays loaded.", 15, MUTED)
 
     box(draw, (40, 110, 300, 300), (24, 27, 32), BORDER)
@@ -73,7 +73,7 @@ def diagram_sets():
     arrow(draw, (320, 205), (420, 205))
 
     box(draw, (440, 110, 960, 300), (24, 27, 32), BORDER)
-    text(draw, (460, 124), "What Adder does", 15, MUTED, bold=True)
+    text(draw, (460, 124), "What Stackr does", 15, MUTED, bold=True)
     scene(draw, 470, 160, "SC_Terrain", "stays", GREEN)
     scene(draw, 470, 224, "SC_Forest", "unloads first", ORANGE)
     scene(draw, 720, 160, "SC_Cave", "loads", BLUE)

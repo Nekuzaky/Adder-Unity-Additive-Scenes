@@ -1,15 +1,15 @@
-# Adder: the complete documentation
+# Stackr: the complete documentation
 
-Adder is a Unity package (Unity 6000.3+, namespace Nekuzaky.Adder) that loads scenes additively in groups called Scene Sets, with reference counting: shared scenes load once, a switch only touches the scenes that differ, unloads run before loads. It streams open worlds with Streaming Zones, Streaming Sources and far proxies, plays fade transitions with a loading screen, preloads levels, references objects across scenes, saves what is loaded, and has an editor window, Adder Studio. Install from https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
+Stackr is a Unity package (Unity 6000.3+, namespace Nekuzaky.Stackr) that loads scenes additively in groups called Scene Sets, with reference counting: shared scenes load once, a switch only touches the scenes that differ, unloads run before loads. It streams open worlds with Streaming Zones, Streaming Sources and far proxies, plays fade transitions with a loading screen, preloads levels, references objects across scenes, saves what is loaded, and has an editor window, Stackr Studio. Install from https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.stackr
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/concepts.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/concepts.md -->
 
 # Concepts
 
-This page explains the ideas behind Adder in plain words. It assumes you know the basics of the Unity editor: the
+This page explains the ideas behind Stackr in plain words. It assumes you know the basics of the Unity editor: the
 Hierarchy, the Inspector, the Project window and Play Mode. Every term in **bold** is also in the
 [glossary](#glossary) at the end, with a few Unity terms the other pages use.
 
@@ -27,13 +27,13 @@ can live in one scene. Bigger games split their content into many scenes:
 
 Loading a scene **additively** means adding it to the scenes already loaded, instead of replacing them. Unity can do
 it (`SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive)`), but then you have to remember which scenes are
-loaded, who still needs each one, in which order to load and unload them, and when to free memory. Adder does that
+loaded, who still needs each one, in which order to load and unload them, and when to free memory. Stackr does that
 part.
 
 ## Scene Sets: a level is one asset
 
 A **Scene Set** is an asset that lists the scenes of one thing: a level, a room, a chunk of the world, the main menu.
-You load the set, Adder loads its scenes.
+You load the set, Stackr loads its scenes.
 
 
 A set also chooses its **active scene**: the scene Unity uses for the lighting settings (sky, fog, ambient light) and
@@ -52,32 +52,32 @@ adds one person; unloading the set removes one. The room closes when the last pe
 | Unload Forest | Cave | stays loaded |
 | Unload Cave | nobody | unloaded |
 
-This is **reference counting**. It is why `Adder.Switch(forest, cave)` never unloads and reloads the terrain: it is
-held by Cave before Forest lets it go. It also makes Adder safe to call from anywhere: loading a set twice and
+This is **reference counting**. It is why `Stackr.Switch(forest, cave)` never unloads and reloads the terrain: it is
+held by Cave before Forest lets it go. It also makes Stackr safe to call from anywhere: loading a set twice and
 unloading it once leaves it loaded, because someone still holds it.
 
 ## Persistent sets and the boot set
 
 Some scenes must never go: the player, the cameras, the game managers, the UI. Put them in a scene of their own (the
-**boot scene**), make a set for it, and tick **Persistent**. A **persistent** set survives `Adder.SwitchTo(level)`,
-which unloads everything else, and `Adder.UnloadAll()`.
+**boot scene**), make a set for it, and tick **Persistent**. A **persistent** set survives `Stackr.SwitchTo(level)`,
+which unloads everything else, and `Stackr.UnloadAll()`.
 
-The **boot set** is that persistent set, chosen in Project Settings > Adder. It loads as soon as the game starts, and
+The **boot set** is that persistent set, chosen in Project Settings > Stackr. It loads as soon as the game starts, and
 also when you press Play in the editor from any level scene, so you can test a level without opening the boot scene.
 **Quick Setup** makes the boot set for you.
 
 ## Requests and operations
 
-Every call to Adder (`Load`, `Unload`, `Switch`...) is a **request**. A request does not load anything right away: it
-changes the counters, and Adder moves the scenes over the next frames. It returns an **operation** you can wait for:
+Every call to Stackr (`Load`, `Unload`, `Switch`...) is a **request**. A request does not load anything right away: it
+changes the counters, and Stackr moves the scenes over the next frames. It returns an **operation** you can wait for:
 
 ```csharp
-await Adder.Load(level);          // in an async method
-yield return Adder.Load(level);   // in a coroutine
-Adder.Load(level).Completed += _ => Debug.Log("Loaded");
+await Stackr.Load(level);          // in an async method
+yield return Stackr.Load(level);   // in a coroutine
+Stackr.Load(level).Completed += _ => Debug.Log("Loaded");
 ```
 
-Loading takes time because Unity reads the scene from disk and creates its objects. Adder loads a few scenes at a time,
+Loading takes time because Unity reads the scene from disk and creates its objects. Stackr loads a few scenes at a time,
 unloads before loading so two levels are never in memory together, and frees unused memory once per batch.
 
 ## Hiding the change: transitions, loading screen, preloading
@@ -105,18 +105,18 @@ A **zone budget** caps how many zones are loaded at once; the zones closest to a
 
 ## Objects in other scenes
 
-Unity cannot save a reference from an object in one scene to an object in another scene. Adder's
+Unity cannot save a reference from an object in one scene to an object in another scene. Stackr's
 **cross-scene reference** can: drag the object from the other scene into the field, and the reference finds it once its
 scene is loaded.
 
 ## What happens in a frame
 
 1. Streaming checks a few zones against the players and turns them into requests.
-2. Adder starts the unloads that are due, then frees unused memory once, then starts the loads, a few at a time.
+2. Stackr starts the unloads that are due, then frees unused memory once, then starts the loads, a few at a time.
 3. Finished scenes are reported: operations complete, events fire, the active scene is set.
 4. When everything is settled, light probes of the new scenes are merged.
 
-All of it costs a few microseconds per frame. See [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/performance.md).
+All of it costs a few microseconds per frame. See [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/performance.md).
 
 ## Glossary
 
@@ -125,44 +125,44 @@ All of it costs a few microseconds per frame. See [Performance](https://github.c
 | **Active scene** | The scene Unity uses for lighting settings (sky, fog, ambient) and where new objects appear. One at a time. A Scene Set chooses it. |
 | **Activate** | Finish a preload: create the objects of a preloaded set. Almost instant. |
 | **Additive loading** | Adding a scene to the ones already loaded, instead of replacing them. |
-| **Backend** | What actually loads scenes for Adder: Unity's SceneManager by default, Addressables, or your own (`ISceneBackend`). |
+| **Backend** | What actually loads scenes for Stackr: Unity's SceneManager by default, Addressables, or your own (`ISceneBackend`). |
 | **Boot scene** | The scene with what every level needs: player, cameras, managers, UI. |
-| **Boot set** | The persistent set of the boot scene, loaded at start (Project Settings > Adder). |
+| **Boot set** | The persistent set of the boot scene, loaded at start (Project Settings > Stackr). |
 | **Build (scene list)** | The scenes a player build contains (File > Build Profiles). A scene not in it cannot load in the built game. |
 | **Chunk** | A piece of an open world, usually one scene, streamed in and out by a zone. |
-| **Catalog** | The list of every Scene Set of the project, kept by Adder so saves can find sets in a built game. |
-| **Cleanup** | `Resources.UnloadUnusedAssets`: frees textures, meshes and sounds nothing uses any more. Adder runs it once per batch of unloads. |
+| **Catalog** | The list of every Scene Set of the project, kept by Stackr so saves can find sets in a built game. |
+| **Cleanup** | `Resources.UnloadUnusedAssets`: frees textures, meshes and sounds nothing uses any more. Stackr runs it once per batch of unloads. |
 | **Cross-scene reference** | A field pointing to an object in another scene. Resolves while that scene is loaded. |
-| **Development build** | A player build with the **Development Build** option (Build Profiles): debugging tools, the Profiler and Adder's debug overlay work in it. |
-| **Domain reload** | Unity restarting your scripts when entering Play Mode. **Enter Play Mode Options** can skip it to enter Play Mode faster; Adder supports both. |
+| **Development build** | A player build with the **Development Build** option (Build Profiles): debugging tools, the Profiler and Stackr's debug overlay work in it. |
+| **Domain reload** | Unity restarting your scripts when entering Play Mode. **Enter Play Mode Options** can skip it to enter Play Mode faster; Stackr supports both. |
 | **Editor streaming** | Streaming in the editor around the Scene view camera, to edit a big world without opening it all. |
 | **GUID** | The permanent id Unity gives every asset, stored in its `.meta` file. It does not change when the asset is renamed or moved. |
 | **Holder** | A request that keeps a scene loaded: a loaded set, a `LoadScene` call, a preload. See reference counting. |
-| **HLOD** | Hierarchical level of detail: showing a cheap version of far content. Adder's proxies. |
+| **HLOD** | Hierarchical level of detail: showing a cheap version of far content. Stackr's proxies. |
 | **Hysteresis** | The gap between the load and unload distances, so a player on a border does not make a zone load and unload over and over. |
 | **Impostor** | A flat picture or very simple mesh standing for a detailed object seen from afar. |
 | **Include** | A set listed inside another set, loaded with it. A way to share scenes between levels. |
-| **Light probes** | Points storing the light of a scene, used to light moving objects. Adder merges the probes of all loaded scenes. |
+| **Light probes** | Points storing the light of a scene, used to light moving objects. Stackr merges the probes of all loaded scenes. |
 | **Load distance** | How close a player must come to a zone's box for its set to load. |
-| **Loading Screen** | Adder's ready-made screen with a title, a progress bar and tips. |
+| **Loading Screen** | Stackr's ready-made screen with a title, a progress bar and tips. |
 | **Minimum loaded time** | How long a zone keeps its set at least, even if the player leaves at once. |
 | **Operation** | What a request returns: wait for it, read its progress, or subscribe to its end. |
-| **Panel Settings** | A UI Toolkit asset saying how a UI is drawn on screen. Adder ships one for its Loading Screen, fades and overlay. |
+| **Panel Settings** | A UI Toolkit asset saying how a UI is drawn on screen. Stackr ships one for its Loading Screen, fades and overlay. |
 | **Persistent** | A set that `SwitchTo` and `UnloadAll` keep. For the boot set. |
 | **Preload** | Read a set into memory without creating its objects, to show it almost instantly later. |
-| **Profiler** | Unity's tool showing where frame time goes (Window > Analysis > Profiler). Adder's work shows as `Adder.Tick` and `Adder.Streaming`. |
+| **Profiler** | Unity's tool showing where frame time goes (Window > Analysis > Profiler). Stackr's work shows as `Stackr.Tick` and `Stackr.Streaming`. |
 | **Priority** | Which waiting scenes load first: Low, Normal or High. |
 | **Proxy** | A light stand-in set shown for a zone from afar. |
 | **Proxy distance** | How close a player must be for a zone's proxy to show. |
 | **Reference counting** | Counting the holders of each scene and unloading it only when none is left. |
-| **Request** | A call to Adder: load, unload, switch, preload. Never blocks. |
+| **Request** | A call to Stackr: load, unload, switch, preload. Never blocks. |
 | **Scene** | A Unity file (`.unity`) holding objects. |
 | **Scene Object Id** | A component giving an object a stable id, so other scenes can reference it. |
 | **Scene Set** | An asset listing scenes loaded and unloaded together. |
 | **Source (Streaming Source)** | What the world streams around: a player or a camera. |
 | **Switch** | Replace one set with another; the scenes both share stay. `SwitchTo` replaces every non-persistent set. |
 | **Transition** | A fade out, the scene change, a fade in. |
-| **UI Toolkit, uGUI** | Unity's two UI systems. Adder's screens use UI Toolkit; you can use either for your own. |
+| **UI Toolkit, uGUI** | Unity's two UI systems. Stackr's screens use UI Toolkit; you can use either for your own. |
 | **UnityEvent** | A list of functions set in the Inspector (like a button's On Click), called when something happens. |
 | **Unload distance** | How far every player must be from a zone's box for its set to unload. Larger than the load distance. |
 | **Zone (Streaming Zone)** | A box in the world with a set loaded near it. |
@@ -171,7 +171,7 @@ All of it costs a few microseconds per frame. See [Performance](https://github.c
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/installation.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/installation.md -->
 
 # Installation, update and removal
 
@@ -179,92 +179,79 @@ All of it costs a few microseconds per frame. See [Performance](https://github.c
 
 - **Unity 6000.0** (Unity 6) or newer. Tested on 6000.0.78f1 and 6000.3.13f1.
 - Any render pipeline: Built-in, URP or HDRP.
-- Any platform Unity builds for. Adder uses only `SceneManager` (or Addressables) and UI Toolkit, which ship with Unity.
+- Any platform Unity builds for. Stackr uses only `SceneManager` (or Addressables) and UI Toolkit, which ship with Unity.
 - Optional: the **Input System** package (the debug overlay's key uses it when the project does), **Addressables**
   (to load Addressable scenes).
 
 ## Install
 
-1. In Unity, open **Window > Package Manager**.
-2. Click **+** (top left), then **Install package from git URL...**
-3. Paste the URL below and click **Install**.
-
-```
-https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
-```
-
-Unity needs [Git](https://git-scm.com/) installed to read the URL. To get a fixed version instead of the latest, add
-the release tag at the end: `...?path=Packages/com.nekuzaky.adder#v0.5.0`. Releases are listed on the
-[releases page](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/releases).
-
-You can also add the line to `Packages/manifest.json` by hand:
-
-```json
-"com.nekuzaky.adder": "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder#v0.5.0"
-```
+1. Get **Stackr** on the Unity Asset Store with your Unity account.
+2. In Unity, open **Window > Package Manager** and select **My Assets**.
+3. Select **Stackr**, then **Download** and **Install**.
 
 ## Samples
 
-In the Package Manager, select **Adder**, open the **Samples** tab and import:
+In the Package Manager, select **Stackr**, open the **Samples** tab and import:
 
-- **Adder Demo**: a road streamed around a walking player. Open `SC_Boot` and press Play.
-- **Script Examples**: the scripts of [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md).
+- **Stackr Demo**: a road streamed around a walking player. Open `SC_Boot` and press Play.
+- **Script Examples**: the scripts of [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md).
 
 ## First setup
 
-Run **Tools > Adder > Quick Setup...** once. See [Getting started](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/getting-started.md).
+Run **Tools > Stackr > Quick Setup...** once. See [Getting started](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/getting-started.md).
 
 ## Update
 
-- Installed without a tag: in the Package Manager, select Adder and click **Update** (Unity reads the latest commit).
-- Installed with a tag: change the tag in the URL (Package Manager > Adder > **...** > **Change version**, or edit
-  `Packages/manifest.json`).
+In **Window > Package Manager > My Assets**, select Stackr and click **Update**.
 
-Read the [changelog](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/CHANGELOG.md) before updating: it lists what changed in each version, and anything that needs
+Read the [changelog](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/CHANGELOG.md) before updating: it lists what changed in each version, and anything that needs
 a change on your side is under **Changed**.
+
+## Support
+
+Contact the publisher from Stackr's page on the Unity Asset Store.
 
 ## Remove
 
-1. In the Package Manager, select Adder and click **Remove**.
-2. Delete what Adder created in your project, if you no longer want it:
-   - `Assets/Settings/Resources/AdderProjectSettings.asset` (Project Settings > Adder);
+1. In the Package Manager, select Stackr and click **Remove**.
+2. Delete what Stackr created in your project, if you no longer want it:
+   - `Assets/Settings/Resources/StackrProjectSettings.asset` (Project Settings > Stackr);
    - your Scene Set and Transition assets;
-   - the Adder components in your scenes (Scene Set Loader, Streaming Zone and Source, Loading Screen, Scene Events,
-     Scene Object Id, Adder Debug Overlay). Once the package is gone they show as **Missing Script**: remove them from
+   - the Stackr components in your scenes (Scene Set Loader, Streaming Zone and Source, Loading Screen, Scene Events,
+     Scene Object Id, Stackr Debug Overlay). Once the package is gone they show as **Missing Script**: remove them from
      the objects.
-3. Replace the calls to `Adder` in your scripts with `SceneManager` calls.
+3. Replace the calls to `Stackr` in your scripts with `SceneManager` calls.
 
-Your scenes themselves are untouched: Adder never modifies scene files.
+Your scenes themselves are untouched: Stackr never modifies scene files.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/getting-started.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/getting-started.md -->
 
 # Getting started
 
-New to additive scenes? Read [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/concepts.md) first: five minutes, no prior knowledge needed.
+New to additive scenes? Read [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/concepts.md) first: five minutes, no prior knowledge needed.
 
 ## Install
 
 Requires **Unity 6000.0** (Unity 6) or newer. Works with the Built-in Render Pipeline, URP and HDRP.
 
-**Window > Package Manager > + > Install package from git URL...** and paste:
-
-```
-https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder
-```
-
-Add `#v0.5.0` (or any release tag) at the end of the URL to pin a version. More options, updating and removing:
-[Installation](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/installation.md).
+In **Window > Package Manager > My Assets**, download and import **Stackr**. Updating and removing:
+[Installation](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/installation.md).
 
 ## Set up the project
 
-**Tools > Adder > Quick Setup...** does everything in one window:
+After the import, the **Welcome** window opens (also in **Tools > Stackr > Welcome**). It lists what is already done
+in the project and has a button for each first step below: Quick Setup, importing the build's scenes as Scene Sets,
+splitting a large scene into streamed cells, opening the demo, Stackr Studio and this documentation. Tick **Don't
+show again** to stop it opening when the project opens.
+
+**Tools > Stackr > Quick Setup...** does everything in one window:
 
 1. Pick your **boot scene**: the scene with what every level needs (the player, the cameras, the managers, the UI).
    If your game has a single scene for now, pick it: you can move things later.
-2. Click **Set Up Adder**. Adder creates its settings, makes the boot scene a persistent **boot set** that loads at
+2. Click **Set Up Stackr**. Stackr creates its settings, makes the boot scene a persistent **boot set** that loads at
    start (even when you press Play from a level scene), adds a Loading Screen, a default fade, and puts every scene
    of every set in the build.
 
@@ -274,27 +261,27 @@ Add `#v0.5.0` (or any release tag) at the end of the URL to pin a version. More 
    `SC_Forest_Lighting` and `SC_Forest_Gameplay`. One scene is fine too. To move objects from one scene to another,
    open both and drag the objects between them in the Hierarchy.
 2. Open them together: double-click the first scene in the Project window, then right-click each other scene >
-   **Open Scene Additive**. Then **Tools > Adder > Create Scene Set From Open Scenes**. You get a Scene Set asset that
-   lists them (or **Assets > Create > Adder > Scene Set** and drag the scenes in).
+   **Open Scene Additive**. Then **Tools > Stackr > Create Scene Set From Open Scenes**. You get a Scene Set asset that
+   lists them (or **Assets > Create > Stackr > Scene Set** and drag the scenes in).
 3. Select the new Scene Set asset and, in its Inspector, choose the **Active Scene**: the one that holds the lighting
    settings, where new objects are created.
 4. Load it from the boot scene: open it, create an empty GameObject (**GameObject > Create Empty**), click **Add
-   Component > Adder > Scene Set Loader**, and drag the set onto its **Scene Set** field. It loads on start. (From code:
-   `Adder.Load(set)`, see [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md).)
-5. Press Play. If the level's scenes are already open in the editor, Adder adopts them instead of loading them again,
+   Component > Stackr > Scene Set Loader**, and drag the set onto its **Scene Set** field. It loads on start. (From code:
+   `Stackr.Load(set)`, see [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md).)
+5. Press Play. If the level's scenes are already open in the editor, Stackr adopts them instead of loading them again,
    and the boot set comes with them.
-6. Open **Tools > Adder > Adder Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) to see every set, what is loaded, and
+6. Open **Tools > Stackr > Stackr Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) to see every set, what is loaded, and
    what to fix.
 
 In the editor, scenes load even if they are not in the build's scene list. The Scene Set inspector and the Audit tab
-of Adder Studio show the ones missing with an **Add To Build** button, and Adder warns before every build.
+of Stackr Studio show the ones missing with an **Add To Build** button, and Stackr warns before every build.
 
 ## From code
 
-Give your script `SceneSet` fields, drag the sets onto them in the Inspector, and call Adder:
+Give your script `SceneSet` fields, drag the sets onto them in the Inspector, and call Stackr:
 
 ```csharp
-using Nekuzaky.Adder;
+using Nekuzaky.Stackr;
 using UnityEngine;
 
 public class GameFlow : MonoBehaviour
@@ -302,54 +289,54 @@ public class GameFlow : MonoBehaviour
     public SceneSet m_forest;
     public SceneSet m_cave;
     public SceneSet m_mainMenu;
-    public AdderTransition m_fade;
+    public StackrTransition m_fade;
 
     public async void EnterCave()
     {
-        await Adder.Switch(m_forest, m_cave);           // only the scenes that differ move
+        await Stackr.Switch(m_forest, m_cave);           // only the scenes that differ move
     }
 
     public async void BackToMenu()
     {
-        await Adder.SwitchTo(m_mainMenu, m_fade);       // fade out, replace everything except persistent sets, fade in
+        await Stackr.SwitchTo(m_mainMenu, m_fade);       // fade out, replace everything except persistent sets, fade in
     }
 }
 ```
 
-More complete scripts: [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md).
+More complete scripts: [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md).
 
 ## The demo
 
-Import **Adder Demo** from the Package Manager (Adder > Samples) and open `SC_Boot`. A persistent Core set holds the
+Import **Stackr Demo** from the Package Manager (Stackr > Samples) and open `SC_Boot`. A persistent Core set holds the
 road and the light and comes up behind the Loading Screen; five chunks stream in and out as the player walks, each
 shown from afar by a light proxy. Press **F3** for the debug overlay, and open the Live, Streaming and Map tabs of
-Adder Studio to watch it in detail.
+Stackr Studio to watch it in detail. After a run, the Profile tab lists every scene that loaded, slowest first.
 
 
 ## Next
 
-- [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/concepts.md): the ideas and a glossary.
-- [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md): complete scripts for common tasks.
-- [Scene Sets](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/scene-sets.md): split levels, share scenes between them.
-- [Open world tutorial](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/tutorial-open-world.md): stream a world with zones, proxies and a budget.
-- [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md): what to check when something does not load.
+- [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/concepts.md): the ideas and a glossary.
+- [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md): complete scripts for common tasks.
+- [Scene Sets](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/scene-sets.md): split levels, share scenes between them.
+- [Open world tutorial](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/tutorial-open-world.md): stream a world with zones, proxies and a budget.
+- [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/troubleshooting.md): what to check when something does not load.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/examples.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/examples.md -->
 
 # Examples
 
 Complete scripts for the most common tasks. Each one compiles as it is: they ship as the **Script Examples** sample
-(Package Manager > Adder > Samples > Script Examples > Import) and are compiled by Adder's tests.
+(Package Manager > Stackr > Samples > Script Examples > Import) and are compiled by Stackr's tests.
 
 Every script uses `SceneSet` fields: drag Scene Set assets onto them in the Inspector. To make a Scene Set, open the
-scenes of a level and use **Tools > Adder > Create Scene Set From Open Scenes**.
+scenes of a level and use **Tools > Stackr > Create Scene Set From Open Scenes**.
 
-> **About `async`.** `await Adder.Load(set)` only works inside a method marked `async`. In an `async` method, await
-> every Adder request (or store it in a variable): C# warns about requests left neither awaited nor stored (CS4014).
-> In a coroutine, use `yield return Adder.Load(set)` instead.
+> **About `async`.** `await Stackr.Load(set)` only works inside a method marked `async`. In an `async` method, await
+> every Stackr request (or store it in a variable): C# warns about requests left neither awaited nor stored (CS4014).
+> In a coroutine, use `yield return Stackr.Load(set)` instead.
 
 ## Contents
 
@@ -367,7 +354,7 @@ scenes of a level and use **Tools > Adder > Create Scene Set From Open Scenes**.
 
 1. Create a UI button (or any object), add the `LevelButton` script.
 2. Drag the level's Scene Set onto **Level**. Optionally drag a Transition asset onto **Fade** (Assets > Create >
-   Adder > Transition); empty uses the default fade.
+   Stackr > Transition); empty uses the default fade.
 3. Select the button, find **On Click ()** in its Inspector, click **+**, drag the object holding `LevelButton` into
    the empty slot, then pick **LevelButton > Play** in the function menu.
 
@@ -378,7 +365,7 @@ with Timing **Manual**, Mode **Replace** and a Transition, and call its `Load()`
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class LevelButton : MonoBehaviour
     {
@@ -389,8 +376,8 @@ namespace Nekuzaky.Adder.Examples
         public SceneSet m_level;
 
         [Space(10), Header("Transition")]
-        [Tooltip("The fade to play. Empty: the Default Transition of Project Settings > Adder.")]
-        public AdderTransition m_fade;
+        [Tooltip("The fade to play. Empty: the Default Transition of Project Settings > Stackr.")]
+        public StackrTransition m_fade;
 
         #endregion
 
@@ -399,7 +386,7 @@ namespace Nekuzaky.Adder.Examples
 
         public async void Play()
         {
-            await Adder.SwitchTo(m_level, m_fade);
+            await Stackr.SwitchTo(m_level, m_fade);
             Debug.Log($"{m_level.name} is ready.");
         }
 
@@ -418,7 +405,7 @@ scene could not be loaded (most often: not in the build's scene list).
 using System.Collections;
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class LoadOnStart : MonoBehaviour
     {
@@ -435,7 +422,7 @@ namespace Nekuzaky.Adder.Examples
 
         private IEnumerator Start()
         {
-            var operation = Adder.Load(m_level);
+            var operation = Stackr.Load(m_level);
             while (!operation.IsDone)
             {
                 Debug.Log($"Loading {m_level.name}: {operation.Progress:P0}");
@@ -466,7 +453,7 @@ not unload it when they leave: use this script when the room must go away again.
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     [RequireComponent(typeof(Collider))]
     public sealed class RoomTrigger : MonoBehaviour
@@ -489,12 +476,12 @@ namespace Nekuzaky.Adder.Examples
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag(m_playerTag)) Adder.Load(m_room);
+            if (other.CompareTag(m_playerTag)) Stackr.Load(m_room);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (other.CompareTag(m_playerTag) && Adder.IsLoaded(m_room)) Adder.Unload(m_room);
+            if (other.CompareTag(m_playerTag) && Stackr.IsLoaded(m_room)) Stackr.Unload(m_room);
         }
 
         #endregion
@@ -512,7 +499,7 @@ opens. Preload one area at a time: while a preload waits, Unity queues other sce
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class DoorPreloader : MonoBehaviour
     {
@@ -532,18 +519,18 @@ namespace Nekuzaky.Adder.Examples
 
         public void PlayerApproaches()
         {
-            if (!Adder.IsLoaded(m_nextArea) && !Adder.IsPreloaded(m_nextArea)) Adder.Preload(m_nextArea);
+            if (!Stackr.IsLoaded(m_nextArea) && !Stackr.IsPreloaded(m_nextArea)) Stackr.Preload(m_nextArea);
         }
 
         public void PlayerWalksAway()
         {
-            if (Adder.IsPreloaded(m_nextArea)) Adder.CancelPreload(m_nextArea);
+            if (Stackr.IsPreloaded(m_nextArea)) Stackr.CancelPreload(m_nextArea);
         }
 
         public async void OpenDoor()
         {
-            await Adder.Activate(m_nextArea);
-            await Adder.Unload(m_currentArea);
+            await Stackr.Activate(m_nextArea);
+            await Stackr.Unload(m_currentArea);
         }
 
         #endregion
@@ -553,8 +540,8 @@ namespace Nekuzaky.Adder.Examples
 
 ## A loading bar of your own
 
-A UI Toolkit progress bar that shows while Adder is busy. Add a **UI Document** component to an object of the boot
-scene, set its **Panel Settings** (Adder ships one: `Packages/Adder/Runtime/UI/AdderPanelSettings`), and add this
+A UI Toolkit progress bar that shows while Stackr is busy. Add a **UI Document** component to an object of the boot
+scene, set its **Panel Settings** (Stackr ships one: `Packages/Stackr/Runtime/UI/StackrPanelSettings`), and add this
 script. For a ready-made screen with a title and tips, use the **Loading
 Screen** component instead; to drive a uGUI slider without code, use **Loading Progress**.
 
@@ -563,7 +550,7 @@ Screen** component instead; to drive a uGUI slider without code, use **Loading P
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     [RequireComponent(typeof(UIDocument))]
     public sealed class LoadingBar : MonoBehaviour
@@ -594,19 +581,19 @@ namespace Nekuzaky.Adder.Examples
             root.style.alignItems = Align.Center;
             root.style.justifyContent = Justify.Center;
             root.Add(_bar);
-            Adder.BusyChanged += OnBusyChanged;
-            OnBusyChanged(Adder.IsBusy);
+            Stackr.BusyChanged += OnBusyChanged;
+            OnBusyChanged(Stackr.IsBusy);
         }
 
         private void OnDisable()
         {
-            Adder.BusyChanged -= OnBusyChanged;
+            Stackr.BusyChanged -= OnBusyChanged;
             _bar?.RemoveFromHierarchy();
         }
 
         private void Update()
         {
-            if (Adder.IsBusy) _bar.value = Adder.Progress;
+            if (Stackr.IsBusy) _bar.value = Stackr.Progress;
         }
 
         #endregion
@@ -625,13 +612,13 @@ namespace Nekuzaky.Adder.Examples
 
 `CaptureState` records which sets and scenes are loaded; `RestoreState` loads what the save lists and unloads the
 rest, moving only what differs. Persistent sets are left out: they are always loaded. Sets are found by id, so this
-works in a built game as long as Project Settings > Adder exists (it keeps the catalog of sets).
+works in a built game as long as Project Settings > Stackr exists (it keeps the catalog of sets).
 
 <!-- example SaveSlot.cs -->
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class SaveSlot : MonoBehaviour
     {
@@ -639,7 +626,7 @@ namespace Nekuzaky.Adder.Examples
 
         [Header("Slot")]
         [Tooltip("The PlayerPrefs key the loaded scenes are saved under.")]
-        public string m_key = "adder.save";
+        public string m_key = "stackr.save";
 
         #endregion
 
@@ -648,14 +635,14 @@ namespace Nekuzaky.Adder.Examples
 
         public void Save()
         {
-            PlayerPrefs.SetString(m_key, Adder.CaptureState().ToJson());
+            PlayerPrefs.SetString(m_key, Stackr.CaptureState().ToJson());
             PlayerPrefs.Save();
         }
 
         public async void Load()
         {
             if (!PlayerPrefs.HasKey(m_key)) return;
-            await Adder.RestoreState(AdderState.FromJson(PlayerPrefs.GetString(m_key)));
+            await Stackr.RestoreState(StackrState.FromJson(PlayerPrefs.GetString(m_key)));
             Debug.Log("The saved world is back.");
         }
 
@@ -667,14 +654,14 @@ namespace Nekuzaky.Adder.Examples
 ## Put the player on the level's spawn point
 
 The player lives in the boot scene, the spawn point in the level scene. Open both scenes, add the script to the
-player, and drag the spawn point from the level scene onto **Spawn Point**: Adder gives it a **Scene Object Id**. When
+player, and drag the spawn point from the level scene onto **Spawn Point**: Stackr gives it a **Scene Object Id**. When
 the level loads, the player moves there.
 
 <!-- example SpawnAtLevelStart.cs -->
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class SpawnAtLevelStart : MonoBehaviour
     {
@@ -705,7 +692,7 @@ namespace Nekuzaky.Adder.Examples
 
 ## React when sets load and unload
 
-Adder's events are static: subscribe in `OnEnable`, unsubscribe in `OnDisable`. `SceneUnloading` fires while the
+Stackr's events are static: subscribe in `OnEnable`, unsubscribe in `OnDisable`. `SceneUnloading` fires while the
 scene's objects still exist, to save their state. The **Scene Events** component does the same without code, for the
 scene it is in.
 
@@ -713,7 +700,7 @@ scene it is in.
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class SceneSetLogger : MonoBehaviour
     {
@@ -721,16 +708,16 @@ namespace Nekuzaky.Adder.Examples
 
         private void OnEnable()
         {
-            Adder.SetLoaded += OnSetLoaded;
-            Adder.SetUnloaded += OnSetUnloaded;
-            Adder.SceneUnloading += OnSceneUnloading;
+            Stackr.SetLoaded += OnSetLoaded;
+            Stackr.SetUnloaded += OnSetUnloaded;
+            Stackr.SceneUnloading += OnSceneUnloading;
         }
 
         private void OnDisable()
         {
-            Adder.SetLoaded -= OnSetLoaded;
-            Adder.SetUnloaded -= OnSetUnloaded;
-            Adder.SceneUnloading -= OnSceneUnloading;
+            Stackr.SetLoaded -= OnSetLoaded;
+            Stackr.SetUnloaded -= OnSetUnloaded;
+            Stackr.SceneUnloading -= OnSceneUnloading;
         }
 
         #endregion
@@ -752,13 +739,13 @@ namespace Nekuzaky.Adder.Examples
 ## Create a streaming zone from code
 
 Zones are ordinary components: add them at runtime for procedural worlds. The values below fit chunks of about 40
-metres; see [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md) for how to choose them.
+metres; see [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md) for how to choose them.
 
 <!-- example ZoneFromCode.cs -->
 ```csharp
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Examples
+namespace Nekuzaky.Stackr.Examples
 {
     public sealed class ZoneFromCode : MonoBehaviour
     {
@@ -795,13 +782,13 @@ namespace Nekuzaky.Adder.Examples
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/tutorial-open-world.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/tutorial-open-world.md -->
 
 # Tutorial: an open world
 
 This tutorial streams a world made of chunks around the player, with far proxies so the horizon is never empty and a
-budget so memory stays bounded. The **Adder Demo** sample is the finished result. The words used here are explained in
-[Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/concepts.md).
+budget so memory stays bounded. The **Stackr Demo** sample is the finished result. The words used here are explained in
+[Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/concepts.md).
 
 ## 1. Split the world
 
@@ -815,9 +802,9 @@ small objects, and replace each group of buildings with one simple box of the sa
 
 ## 2. Make the sets
 
-1. Select the chunk scenes in the Project window, then right-click > **Create > Adder > One Scene Set Per Selected
+1. Select the chunk scenes in the Project window, then right-click > **Create > Stackr > One Scene Set Per Selected
    Scene**: one set per scene (`SO_Chunk_0`...). Do the same for the proxies.
-2. Make a set for the core scene, tick **Persistent**, and set it as the **Boot Set** in Project Settings > Adder (or
+2. Make a set for the core scene, tick **Persistent**, and set it as the **Boot Set** in Project Settings > Stackr (or
    run **Quick Setup**).
 3. Give the proxy sets a **Low** priority: the chunks around the player load first.
 
@@ -827,7 +814,7 @@ Zones must live in a scene that is always loaded, so they can load the chunks: t
 
 1. Open the core scene (double-click it), and make sure it is the active scene (right-click it in the Hierarchy >
    **Set Active Scene**).
-2. Select the chunk sets in the Project window, then **Tools > Adder > Create Streaming Zones For Selected Sets**.
+2. Select the chunk sets in the Project window, then **Tools > Stackr > Create Streaming Zones For Selected Sets**.
    Each set gets a Streaming Zone in the active scene, its box fitted to the chunk's renderers and colliders.
 3. Save the core scene.
 
@@ -851,53 +838,53 @@ when any source comes close. **Lookahead** (1 s) loads ahead of fast players; **
 
 ## 5. Bound the memory
 
-In **Edit > Project Settings > Adder**, unfold **Scheduling**, and under its **Streaming** header set **Max Streamed
+In **Edit > Project Settings > Stackr**, unfold **Scheduling**, and under its **Streaming** header set **Max Streamed
 Zones** to the most chunks you want in memory at once, for example 9. The zones closest to a player win; the others
 fall back to their proxy.
 
 ## 6. Watch it run
 
-Press Play, then open **Adder Studio**:
+Press Play, then open **Stackr Studio**:
 
 - **Map**: the world from above. Green zones are loaded, purple zones show their proxy, white dots are the players.
 - **Streaming**: every zone, its state and its distance to the closest player.
 - **Live**: every scene, its load time, the last events.
 
-Add an **Adder Debug Overlay** to the boot scene to see the same in a development build (F3).
+Add an **Stackr Debug Overlay** to the boot scene to see the same in a development build (F3).
 
 ## 7. Edit the world
 
-The **Adder** overlay sits in a corner of the Scene view (if hidden: hover the Scene view, open the Overlays menu
-with its shortcut, **`** by default, set in **Edit > Shortcuts > Overlays**, and tick **Adder**). Turn on **Editor streaming** there: the chunks around the Scene view camera open
+The **Stackr** overlay sits in a corner of the Scene view (if hidden: hover the Scene view, open the Overlays menu
+with its shortcut, **`** by default, set in **Edit > Shortcuts > Overlays**, and tick **Stackr**). Turn on **Editor streaming** there: the chunks around the Scene view camera open
 and close as you fly through the world, so you can edit a large world without opening it all.
 
 ## Going further
 
 - Share scenes between chunks (a terrain under four chunks): Scene Sets **Includes** load it once.
-- Light probes of the chunks are merged automatically after each batch of loads (Project Settings > Adder).
-- See [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md) for every option and [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/performance.md) for the costs.
+- Light probes of the chunks are merged automatically after each batch of loads (Project Settings > Stackr).
+- See [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md) for every option and [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/performance.md) for the costs.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/scene-sets.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/scene-sets.md -->
 
 # Scene Sets
 
-A **Scene Set** is a list of scenes loaded and unloaded together. Create one with **Assets > Create > Adder > Scene
-Set** or from the open scenes (**Tools > Adder > Create Scene Set From Open Scenes**).
+A **Scene Set** is a list of scenes loaded and unloaded together. Create one with **Assets > Create > Stackr > Scene
+Set** or from the open scenes (**Tools > Stackr > Create Scene Set From Open Scenes**).
 
 | Field | What it does |
 |---|---|
 | Scenes | The scenes of the set, loaded in this order. References survive renames and moves: they store the scene's GUID, the permanent id Unity gives every asset. |
 | Active Scene | The scene made active once the set is loaded: its lighting settings apply and `Instantiate` puts new objects in it. In the Inspector it is a menu of the set's scenes; **(keep the current active scene)** leaves the active scene as it is (-1 from code). |
 | Includes | Other sets loaded with this one, before its own scenes: a shared terrain, the level's audio, a lighting set. Includes can include sets too; cycles are ignored. |
-| Persistent | Persistent sets survive `Adder.SwitchTo` and `Adder.UnloadAll()` (only `UnloadAll(includePersistent: true)` removes them). Use it for the core scene with the player, managers, audio and UI. |
-| Priority | When several scenes wait, high priority ones load first. A request can override it: `Adder.Load(set, LoadPriority.High)`. |
+| Persistent | Persistent sets survive `Stackr.SwitchTo` and `Stackr.UnloadAll()` (only `UnloadAll(includePersistent: true)` removes them). Use it for the core scene with the player, managers, audio and UI. |
+| Priority | When several scenes wait, high priority ones load first. A request can override it: `Stackr.Load(set, LoadPriority.High)`. |
 
 ## Sharing scenes
 
-Several sets can list the same scene. Adder counts how many loaded sets hold every scene and only unloads it when
+Several sets can list the same scene. Stackr counts how many loaded sets hold every scene and only unloads it when
 the last one lets it go. A typical layout:
 
 ```
@@ -906,7 +893,7 @@ SO_Forest                  SC_Terrain, SC_Forest, SC_Forest_Lighting
 SO_Cave                    SC_Terrain, SC_Cave,   SC_Cave_Lighting
 ```
 
-`Adder.Switch(forest, cave)` keeps `SC_Terrain` loaded: its objects are not destroyed and created again, and no
+`Stackr.Switch(forest, cave)` keeps `SC_Terrain` loaded: its objects are not destroyed and created again, and no
 time is spent loading it.
 
 The same with **Includes**: make `SO_Terrain` a set of its own and include it in `SO_Forest` and `SO_Cave`. Each level
@@ -917,12 +904,12 @@ its load took, even if its includes were edited in between.
 
 1. The request takes the new scenes and releases the old ones. A scene in both does not move.
 2. Scenes no set needs any more unload first (if **Unload Before Load** is on, the default; it and the next settings
-   are in Project Settings > Adder > Scheduling).
+   are in Project Settings > Stackr > Scheduling).
 3. Once they are gone, `Resources.UnloadUnusedAssets` runs once for the whole batch.
 4. The new scenes load, at most **Max Concurrent Loads** at a time, in the order of the set.
 5. The set's active scene becomes active and the operation completes.
 
-Unity cannot unload its last loaded scene. If a switch would empty the world, Adder loads the new set first and
+Unity cannot unload its last loaded scene. If a switch would empty the world, Stackr loads the new set first and
 unloads the old one right after.
 
 ## In the editor
@@ -934,7 +921,7 @@ switches and unloads it.
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/streaming.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/streaming.md -->
 
 # Streaming
 
@@ -983,31 +970,90 @@ the full set stays until the proxy is loaded. The proxy unloads past Proxy Dista
 and unload distances, the same hysteresis as the zone. In Play Mode the Map shows zones on their proxy in purple and
 the Streaming tab says **Proxy**; the Scene view draws the proxy distance in purple.
 
+### Generating proxies
+
+**Tools > Stackr > Generate Far Proxies For Selected Sets** builds the proxy for you. For each selected set it opens the
+scenes, keeps the meshes at least 2 m across (the lowest level of a LOD Group), merges them into one mesh per
+material, and saves a proxy scene `SC_<Name>_Proxy`, its set `SO_<Name>_Proxy` (low priority) and the meshes next to
+the set. The zones of the open scenes that load the set get it as their proxy. Running it again replaces the proxy.
+**Split Scene Into Cells** does the same for every cell with **Generate far proxies**.
+
+The merged meshes are then simplified: vertices closer than 1 m are welded into one and the triangles that collapse
+disappear, which keeps the silhouette and drops most of the detail nobody sees from afar. The Console reports the
+vertex count before and after. For finer control, add LOD Groups with a light last level, or edit the proxy scene by
+hand.
+
 Proxies are ordinary Scene Sets: give them a low priority so the full sets around the player load first, and share a
 scene between several proxies (a far terrain) if you like.
 
+## Streaming layers
+
+A **Streaming Layer** (Create > Stackr > Streaming Layer) holds load, unload and proxy distances and a minimum loaded
+time. Zones with a layer use the layer's values instead of their own, so one asset tunes every zone of a kind: terrain
+from 400 m, buildings from 150 m, props from 50 m.
+
+## Failed loads
+
+When a zone's set fails to load, the zone lets it go and tries again **Retry Delay** seconds later (5 by default, 0:
+never) while a source is still in range. `Stackr.SceneFailed` reports every failure.
+
+## Memory budget
+
+**Memory Budget MB** in Project Settings > Stackr > Streaming caps what Unity may allocate (0: no limit). Twice a
+second Stackr compares it with `Profiler.GetTotalAllocatedMemoryLong`; above it, the farthest zone goes, and zones
+farther than the ones loaded stay out until memory falls under 90 % of the budget. A zone a source stands in always
+stays. `Stackr.IsOverMemoryBudget` tells whether streaming is holding back.
+
 ## Zone budget
 
-`Adder.Settings.m_maxStreamedZones` (Project Settings > Adder > Scheduling, 0 by default: no limit) bounds how many
+`Stackr.Settings.m_maxStreamedZones` (Project Settings > Stackr > Scheduling, 0 by default: no limit) bounds how many
 zones hold their set at once. Past it, the zones closest to a source win: a closer zone takes the place of the
 farthest one, which gives its set up at once (its proxy comes in if it has one), and a zone farther than every zone in
 range waits. Memory stays bounded however the player moves, even with very long load distances or several players.
 
 ## Editor streaming
 
-The **Editor streaming** toggle of the Adder overlay (Scene view) does the same in Edit Mode around the Scene view
+The **Editor streaming** toggle of the Stackr overlay (Scene view) does the same in Edit Mode around the Scene view
 camera: fly through the world and the sets near you open, the far ones close. It only closes scenes it opened, never a
 scene with unsaved changes, the active scene, or a scene that holds Streaming Zones.
 
+## Splitting a scene into cells
+
+**Tools > Stackr > Split Scene Into Cells...** cuts the active scene into a grid on the ground plane (X and Z). The
+scene itself is never changed. In the output folder you get:
+
+- one scene per cell, with its Scene Set;
+- a copy of your scene, the **core**, with a persistent set and one Streaming Zone per cell, sized to its content.
+
+**Preview** lists what each cell gets, what stays in the core and why, and the references that would break.
+
+| Stays in the core | |
+|---|---|
+| Cameras, audio listeners, canvases, event systems, volumes, directional lights | and Stackr's own components |
+| Objects tagged `Player`, `MainCamera` or `GameController` | |
+| Objects with no renderer, collider, terrain, light or sound | managers, empty markers |
+| Objects wider or deeper than two cells | large grounds, skies |
+| What you selected, with **Keep the selected objects in the core** | |
+
+**Open empty parent objects** splits the children of an object that only groups others and is larger than a cell; each
+cell gets parents with the same names and transforms. Prefab instances always move whole.
+
+Unity cannot keep a plain reference from one scene to another, so Stackr refuses to split when one would break. Keep
+those objects in the core, use a [cross-scene reference](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/cross-scene-references.md), or tick **Split even if references
+break**. Baked lighting and navigation need to be baked again.
+
+Then add a **Streaming Source** to your player if the core has none, and make the core set the boot set in Project
+Settings > Stackr to start from any scene.
+
 ## Generating zones
 
-Select Scene Sets in the Project window, then **Tools > Adder > Create Streaming Zones For Selected Sets**: each gets a
+Select Scene Sets in the Project window, then **Tools > Stackr > Create Streaming Zones For Selected Sets**: each gets a
 zone in the active scene, its box fitted to the renderers and colliders of the set's scenes (opened for a moment if
 needed), with distances that scale with its size.
 
 ## Cost
 
-Zones are checked in turn, **Zones Per Frame** at a time (16 by default, in `Adder.Settings`), with plain box
+Zones are checked in turn, **Zones Per Frame** at a time (16 by default, in `Stackr.Settings`), with plain box
 distances: no colliders, no physics queries, no allocation. With 1000 zones and the default 16 zones per frame, a zone
 is checked every 63 frames, about once a second at 60 fps. Raise **Zones Per Frame** if the player moves faster than
 that.
@@ -1023,39 +1069,52 @@ warns about it in Play Mode.
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/transitions.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/transitions.md -->
 
 # Transitions and preloading
 
 ## Transitions
 
-A transition hides a scene change: the screen fades to a colour, the scenes change behind it (with the Loading Screen
-if you want), then the screen fades back.
+A transition hides a scene change: the screen is covered (a fade, a wipe or a closing circle), the scenes change
+behind it (with the Loading Screen if you want), then the screen is uncovered.
 
-Create one with **Assets > Create > Adder > Transition**:
+Create one with **Assets > Create > Stackr > Transition**:
 
 | Field | Default | What it does |
 |---|---|---|
-| Color | black | The colour the screen fades to. |
-| Fade Out Duration, Fade In Duration | 0.35 s | In unscaled seconds (they keep running when the game is paused). |
-| Smooth | on | Ease in and out instead of a linear fade. |
-| Show Loading Screen | on | Between the fades, show the enabled Loading Screen (fade out, reveal the screen, wait, cover it, fade in). Without one, the screen stays the fade colour. |
-| Minimum Duration | 0.2 s | Stay covered at least this long. |
+| Style | Fade | **Fade**: the whole screen fades to the colour. **Wipe**: the colour slides across the screen, then slides away the same way. **Circle**: a circle closes on the centre of the screen, then opens again. |
+| Direction | Right | For a wipe: the way the colour moves (Left, Right, Up, Down). Right comes in from the left edge and leaves by the right one. |
+| Color | black | The colour that covers the screen. |
+| Image | none | A picture shown at the centre of the cover, a logo for instance. It fades in with the cover. |
+| Image Size | 0.3 | The largest share of the screen the image may take; it keeps its aspect. |
+| Content | none | A UXML (Visual Tree Asset) drawn over the cover, for a spinner or your own layout. |
+| Fade Out Duration, Fade In Duration | 0.35 s | Time to cover and to uncover the screen, whatever the style. In unscaled seconds (they keep running when the game is paused). |
+| Smooth | on | Ease in and out instead of a linear motion. |
+| Show Loading Screen | on | While covered, show the enabled Loading Screen (cover, reveal the screen, wait, cover it, uncover). Without one, the screen stays covered. |
+| Minimum Duration | 0.2 s | Stay covered at least this long. The Loading Screen stays up all that time, even if its own minimum is shorter. |
 | Pause Time | off | `Time.timeScale = 0` while the screen is covered. |
 
-Use it from a **Scene Set Loader** (its Transition field), or from code:
+Existing transitions keep the Fade style. Use one from a **Scene Set Loader** (its Transition field), or from code:
 
 ```csharp
-await Adder.SwitchTo(level, fade);                       // fade, switch, fade back
-await Adder.Load(arena, fade);
-await Adder.Transition(fade, () => Adder.Switch(a, b));  // any request
+var fade = StackrTransition.Fade(0.35f, 0.35f, Color.black);
+var wipe = StackrTransition.Wipe(StackrTransition.WipeDirection.Left, 0.4f, 0.4f);
+var iris = StackrTransition.Circle(close: 0.5f, open: 0.5f, color: Color.white);
+
+await Stackr.SwitchTo(level, fade);                       // cover, switch, uncover
+await Stackr.Load(arena, wipe);
+await Stackr.Transition(iris, () => Stackr.Switch(a, b));  // any request
 ```
 
-A null transition uses the Default Transition of Project Settings > Adder, or a 0.35 s black fade. Transitions play
-one after the other. The fade draws on the Panel Settings of Project Settings > Adder, above the Loading Screen.
+A null transition uses the Default Transition of Project Settings > Stackr, or a 0.35 s black fade. Transitions play
+one after the other. They draw on the Panel Settings of Project Settings > Stackr, above the Loading Screen, and block
+clicks while they play.
 
-`TransitionOperation` tells where it is (`CurrentPhase`, `Cover` from 0 to 1), gives the scene request once it started
-(`Request`), and can be yielded or awaited.
+If the Loading Screen has **Wait For Input** on, the transition waits for the key press before covering the screen
+again. See [Loading Screen](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/components.md#loading-screen).
+
+`TransitionOperation` tells where it is (`CurrentPhase`, `Cover` from 0 to 1 for every style), gives the scene request
+once it started (`Request`), and can be yielded or awaited.
 
 ## Preloading
 
@@ -1063,10 +1122,10 @@ Preloading reads a set's scenes into memory without creating their objects. Acti
 the next level while the player reads a menu, the room behind a door they are about to open.
 
 ```csharp
-Adder.Preload(nextLevel);                 // in the background
+Stackr.Preload(nextLevel);                 // in the background
 ...
-await Adder.SwitchTo(nextLevel);          // or Adder.Activate(nextLevel): only the activation is left
-Adder.CancelPreload(nextLevel);           // changed your mind
+await Stackr.SwitchTo(nextLevel);          // or Stackr.Activate(nextLevel): only the activation is left
+Stackr.CancelPreload(nextLevel);           // changed your mind
 ```
 
 What to know:
@@ -1074,15 +1133,15 @@ What to know:
 - While a preload waits for activation, **Unity queues every other scene load behind it**. Preload one set at a time,
   shortly before you need it, and activate or cancel it soon.
 - Unity cannot cancel a load: cancelling a preload activates its scenes, then unloads them.
-- `Adder.SwitchTo` keeps preloads (you are probably preloading what comes next); `Adder.UnloadAll` drops them.
+- `Stackr.SwitchTo` keeps preloads (you are probably preloading what comes next); `Stackr.UnloadAll` drops them.
 - In the editor, a scene that is not in the build's scene list cannot be held before activation: it loads fully, and
-  Adder says so once. Add it to the build to preview preloading.
-- A preloaded scene shows as **Preloaded** in Adder Studio, and its state is `SceneState.Ready`.
+  Stackr says so once. Add it to the build to preview preloading.
+- A preloaded scene shows as **Preloaded** in Stackr Studio, and its state is `SceneState.Ready`.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/cross-scene-references.md -->
 
 # Cross-scene references
 
@@ -1090,7 +1149,7 @@ Unity cannot save a reference from an object in one scene to an object in anothe
 scene is saved. With additive scenes you need it all the time (a lever in the gameplay scene opening a door in the
 geometry scene, a spawn point in a level used by the player in the boot scene).
 
-Adder's `CrossSceneReference<T>` does it:
+Stackr's `CrossSceneReference<T>` does it:
 
 ```csharp
 public class Lever : MonoBehaviour
@@ -1104,7 +1163,7 @@ public class Lever : MonoBehaviour
 }
 ```
 
-In the inspector it is an object field. Open both scenes, then drag the door from the other scene into it. Adder adds
+In the inspector it is an object field. Open both scenes, then drag the door from the other scene into it. Stackr adds
 a **Scene Object Id** component to the door (a stable id saved with its scene) and stores that id and the door's scene
 in the field. While the door's scene is closed, the field says which scene it is in, with a button to open it.
 
@@ -1131,28 +1190,28 @@ the original. Removing the component, or calling `Regenerate()`, breaks the refe
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/settings.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/settings.md -->
 
 # Project settings and startup
 
-**Edit > Project Settings > Adder** (or the gear in Adder Studio). The first time, click **Create Adder Settings**: the
-asset goes to `Assets/Settings/Resources/AdderProjectSettings.asset`, in a Resources folder so players read it too.
+**Edit > Project Settings > Stackr** (or the gear in Stackr Studio). The first time, click **Create Stackr Settings**: the
+asset goes to `Assets/Settings/Resources/StackrProjectSettings.asset`, in a Resources folder so players read it too.
 
 | Setting | What it does |
 |---|---|
-| Scheduling | The defaults of `Adder.Settings` when the game starts: loads in flight, unload before load, asset cleanup, loading priority, zones per frame, zone budget, light probe merging. |
+| Scheduling | The defaults of `Stackr.Settings` when the game starts: loads in flight, unload before load, asset cleanup, loading priority, zones per frame, zone budget, light probe merging. |
 | Boot Set | The persistent set with the player, cameras, managers and UI. |
 | Load Boot Set On Start | Loads the boot set right after the first scene, in players and in Play Mode. |
-| Panel Settings | The UI Toolkit panel transitions draw their fade on, and Loading Screens use when they have none. Adder's own is assigned when the settings are created. |
-| Default Transition | Used when a request asks for a transition without giving one (`Adder.SwitchTo(set, transition: null)`). |
-| Catalog | Every Scene Set of the project, kept up to date by the editor and before every build, so saves and `Adder.Find` can resolve sets in a player. |
+| Panel Settings | The UI Toolkit panel transitions draw their fade on, and Loading Screens use when they have none. Stackr's own is assigned when the settings are created. |
+| Default Transition | Used when a request asks for a transition without giving one (`Stackr.SwitchTo(set, transition: null)`). |
+| Catalog | Every Scene Set of the project, kept up to date by the editor and before every build, so saves and `Stackr.Find` can resolve sets in a player. |
 
 ## Light probes
 
 Unity only uses the light probes of the first scene until the probes of additive scenes are merged with
 `LightProbes.TetrahedralizeAsync`. **Merge Light Probes** (on by default) does it for you: when scenes with probes come
-or go, Adder merges them once the batch of loads and unloads is over, so a level of ten scenes is merged once, not ten
-times. The Live tab of Adder Studio logs every merge.
+or go, Stackr merges them once the batch of loads and unloads is over, so a level of ten scenes is merged once, not ten
+times. The Live tab of Stackr Studio logs every merge.
 
 ## Editor (this computer)
 
@@ -1168,7 +1227,7 @@ loaded twice.
 
 ## Quick Setup
 
-**Tools > Adder > Quick Setup...** (or the wand in Adder Studio) does it all in one click:
+**Tools > Stackr > Quick Setup...** (or the wand in Stackr Studio) does it all in one click:
 
 1. creates the settings;
 2. makes the chosen boot scene a persistent, high priority boot set loaded on start;
@@ -1181,8 +1240,8 @@ Every step is skipped if it is already done, so it is safe to run again.
 ## Saves
 
 ```csharp
-string json = Adder.CaptureState().ToJson();          // which sets and scenes are loaded
-Adder.RestoreState(AdderState.FromJson(json));         // load what the save lists, unload the rest
+string json = Stackr.CaptureState().ToJson();          // which sets and scenes are loaded
+Stackr.RestoreState(StackrState.FromJson(json));         // load what the save lists, unload the rest
 ```
 
 Persistent sets are left out of the state (they are loaded at start). Restoring only moves the scenes that differ: a
@@ -1192,61 +1251,64 @@ a player find them.
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/scripting.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/scripting.md -->
 
 # Scripting
 
-Everything is in the `Nekuzaky.Adder` namespace, through the static `Adder` class. Add `using Nekuzaky.Adder;` at the
+Everything is in the `Nekuzaky.Stackr` namespace, through the static `Stackr` class. Add `using Nekuzaky.Stackr;` at the
 top of your scripts. In the snippets below, `level`, `menu` and `set` are `SceneSet` fields of your script, assigned
-in the Inspector; complete scripts are in [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/examples.md). Every member is listed in the
-[API reference](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/api.md).
+in the Inspector; complete scripts are in [Examples](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/examples.md). Every member is listed in the
+[API reference](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/api.md).
 
 ## Requests
 
 ```csharp
-AdderOperation Adder.Load(SceneSet set);
-AdderOperation Adder.Unload(SceneSet set);
-AdderOperation Adder.Switch(SceneSet from, SceneSet to);
-AdderOperation Adder.SwitchTo(SceneSet to);              // every non-persistent set goes, `to` comes
-AdderOperation Adder.UnloadAll(bool includePersistent = false);
-AdderOperation Adder.LoadScene(string path);              // one scene, reference counted with the sets
-AdderOperation Adder.UnloadScene(string path);
+StackrOperation Stackr.Load(SceneSet set);
+StackrOperation Stackr.Unload(SceneSet set);
+StackrOperation Stackr.Switch(SceneSet from, SceneSet to);
+StackrOperation Stackr.SwitchTo(SceneSet to);              // every non-persistent set goes, `to` comes
+StackrOperation Stackr.UnloadAll(bool includePersistent = false);
+StackrOperation Stackr.LoadScene(string path);              // one scene, reference counted with the sets
+StackrOperation Stackr.UnloadScene(string path);
 
-AdderOperation Adder.Load(SceneSet set, LoadPriority priority);   // High loads before the others
-AdderOperation Adder.Preload(SceneSet set);                         // into memory, not activated
-AdderOperation Adder.Activate(SceneSet set);                        // finish a preload (or load)
-AdderOperation Adder.CancelPreload(SceneSet set);
+StackrOperation Stackr.Load(SceneSet set, LoadPriority priority);   // High loads before the others
+StackrOperation Stackr.Preload(SceneSet set);                         // into memory, not activated
+StackrOperation Stackr.Activate(SceneSet set);                        // finish a preload (or load)
+StackrOperation Stackr.CancelPreload(SceneSet set);
 
-TransitionOperation Adder.SwitchTo(SceneSet to, AdderTransition transition);
-TransitionOperation Adder.Load(SceneSet set, AdderTransition transition);
-TransitionOperation Adder.Transition(AdderTransition transition, Func<AdderOperation> request);
+TransitionOperation Stackr.SwitchTo(SceneSet to, StackrTransition transition);
+TransitionOperation Stackr.Load(SceneSet set, StackrTransition transition);
+TransitionOperation Stackr.Transition(StackrTransition transition, Func<StackrOperation> request);
 ```
 
-See [Transitions and preloading](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/transitions.md).
+See [Transitions and preloading](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/transitions.md).
 
-Requests never block and never load anything themselves: they change how many holders each scene has, and Adder
+Requests never block and never load anything themselves: they change how many holders each scene has, and Stackr
 moves the scenes on the next frames. So you can call them freely, in any order:
 
 - loading a set twice and unloading it once keeps it loaded;
 - loading then unloading a set in the same frame does nothing at all;
 - unloading a set that is still loading unloads it once the load is over.
 
-Unloading a set that was never loaded through Adder logs a warning and changes nothing, so it cannot take scenes
+Unloading a set that was never loaded through Stackr logs a warning and changes nothing, so it cannot take scenes
 away from another set.
+
+What a Streaming Zone or a Scene Set Loader (Additive mode) holds belongs to that component: `Unload`, `SwitchTo`,
+`UnloadAll` and saves leave it alone. It goes when the zone or the loader gives it back.
 
 ## Operations
 
-A `AdderOperation` is done when every scene it asked for reached its goal, or when a later request changed that goal.
+A `StackrOperation` is done when every scene it asked for reached its goal, or when a later request changed that goal.
 
 ```csharp
 // async / await (continues on the main thread)
-await Adder.Load(level);
+await Stackr.Load(level);
 
 // Coroutine
-yield return Adder.Load(level);
+yield return Stackr.Load(level);
 
 // Callback (runs right away if the operation is already done)
-Adder.Switch(menu, level).Completed += operation =>
+Stackr.Switch(menu, level).Completed += operation =>
 {
     if (operation.HasFailed) Debug.LogError("A scene of the level could not be loaded.");
 };
@@ -1257,35 +1319,71 @@ slider.value = operation.Progress;
 // How long it took, in seconds
 Debug.Log($"Level ready in {operation.Duration:0.00} s");
 
+// What failed
+foreach (var path in operation.FailedScenes) Debug.LogError($"Missing: {path}");
+Stackr.SceneFailed += path => Debug.LogError($"Could not load {path}");
+
 // The built-in loading screen, only for this request
-LoadingScreen.Track(Adder.SwitchTo(level));
+LoadingScreen.Track(Stackr.SwitchTo(level));
+```
+
+## Waiting for your own work
+
+A level that builds itself (procedural content, a warm-up, a download) can hold its load back: the request is not
+done, and a transition stays covered, until the gate is released.
+
+```csharp
+void Awake() => _gate = Stackr.DelayReady(gameObject.scene);
+void OnBuilt() => _gate.Release();
+```
+
+The other way round, `Stackr.DelayUnload(scene)` from `Stackr.SceneUnloading` keeps a scene until you are done (an
+async save, a music fade). Gates on scenes Stackr does not track are already open.
+
+## Awaitable, cancellation and timeouts
+
+```csharp
+await Stackr.Load(level).AsAwaitable(destroyCancellationToken);   // stops waiting if this object is destroyed
+await Stackr.Load(level).WithTimeout(10f);                        // TimeoutException after 10 s
+```
+
+Cancelling stops the wait, not the load: unload the set to undo it.
+
+## Loaded content
+
+```csharp
+var boss = Stackr.FindInSet<Boss>(level);         // first one, inactive objects included
+Stackr.FindAllInSet(level, enemies);                // List<Enemy>
+Stackr.GetScenes(level, scenes);                    // List<Scene>, the loaded scenes of the set
+Stackr.GetRootObjects(level, roots);                // List<GameObject>
+Stackr.MoveToSet(Instantiate(pickup), level);       // unloads with the level
 ```
 
 ## State and events
 
 ```csharp
-bool Adder.IsBusy;                    // a scene moves, or unused assets are being released
-float Adder.Progress;                 // average of the requests in flight, 1 when idle
-bool Adder.IsLoaded(SceneSet set);                     // requested (its scenes may still be loading)
-bool Adder.IsReady(SceneSet set);                      // every scene of the set and its includes is in
-bool Adder.IsPreloaded(SceneSet set);
-bool Adder.IsTransitioning;
-void Adder.GetLoadedSets(List<SceneSet> result);
-SceneSet Adder.Find(string idOrName);                   // sets in memory, then the catalog
-SceneState Adder.GetState(string path);
-void Adder.GetScenes(List<(string path, SceneState state, int references)> result);
+bool Stackr.IsBusy;                    // a scene moves, or unused assets are being released
+float Stackr.Progress;                 // average of the requests in flight, 1 when idle
+bool Stackr.IsLoaded(SceneSet set);                     // requested (its scenes may still be loading)
+bool Stackr.IsReady(SceneSet set);                      // every scene of the set and its includes is in
+bool Stackr.IsPreloaded(SceneSet set);
+bool Stackr.IsTransitioning;
+void Stackr.GetLoadedSets(List<SceneSet> result);
+SceneSet Stackr.Find(string idOrName);                   // sets in memory, then the catalog
+SceneState Stackr.GetState(string path);
+void Stackr.GetScenes(List<(string path, SceneState state, int references)> result);
 
-AdderStats Adder.Stats;                // loads, unloads, failures, durations, recent events (null before the first request)
+StackrStats Stackr.Stats;                // loads, unloads, failures, durations, recent events (null before the first request)
 
-event Action<string> Adder.SceneLoaded;
-event Action<string> Adder.SceneUnloading;              // right before an unload, objects still there
-event Action<SceneSet> Adder.SetLoaded;                 // every scene of the set (and includes) is loaded
-event Action<SceneSet> Adder.SetUnloaded;
-event Action<string> Adder.SceneUnloaded;
-event Action<bool> Adder.BusyChanged;
+event Action<string> Stackr.SceneLoaded;
+event Action<string> Stackr.SceneUnloading;              // right before an unload, objects still there
+event Action<SceneSet> Stackr.SetLoaded;                 // every scene of the set (and includes) is loaded
+event Action<SceneSet> Stackr.SetUnloaded;
+event Action<string> Stackr.SceneUnloaded;
+event Action<bool> Stackr.BusyChanged;
 ```
 
-`Adder.Stats` is what the Live tab of Adder Studio shows: counters (`Loads`, `Unloads`, `Failures`, `Cleanups`,
+`Stackr.Stats` is what the Live tab of Stackr Studio shows: counters (`Loads`, `Unloads`, `Failures`, `Cleanups`,
 `PeakLoaded`), durations in milliseconds (`AverageLoadMilliseconds`, `LastRequestMilliseconds`,
 `LastCleanupMilliseconds`), `LightProbeMerges` and `CopyLog(list)` for the last 64 events, newest first. Recording
 allocates nothing.
@@ -1293,39 +1391,42 @@ allocates nothing.
 ## Settings
 
 ```csharp
-Adder.Settings.m_maxConcurrentLoads = 2;                 // scene loads in flight at once
-Adder.Settings.m_unloadBeforeLoad = true;                // old level out before the new one comes in
-Adder.Settings.m_unloadUnusedAssets = true;              // one Resources.UnloadUnusedAssets per batch of unloads
-Adder.Settings.m_loadingPriority = ThreadPriority.High;  // while busy, restored afterwards
-Adder.Settings.m_zonesPerFrame = 16;                     // streaming checks per frame
-Adder.Settings.m_maxStreamedZones = 0;                   // zones holding their set at once, 0: no limit
-Adder.Settings.m_mergeLightProbes = true;                // merge the probes of additive scenes after each batch
+Stackr.Settings.m_maxConcurrentLoads = 2;                 // scene loads in flight at once
+Stackr.Settings.m_unloadBeforeLoad = true;                // old level out before the new one comes in
+Stackr.Settings.m_unloadUnusedAssets = true;              // one Resources.UnloadUnusedAssets per batch of unloads
+Stackr.Settings.m_loadingPriority = ThreadPriority.High;  // while busy, restored afterwards
+Stackr.Settings.m_zonesPerFrame = 16;                     // streaming checks per frame
+Stackr.Settings.m_maxStreamedZones = 0;                   // zones holding their set at once, 0: no limit
+Stackr.Settings.m_mergeLightProbes = true;                // merge the probes of additive scenes after each batch
 ```
 
 ## Scene Sets from code
 
 ```csharp
 var set = SceneSet.Create("Arena", "Assets/Arena/SC_Arena.unity", "Assets/Arena/SC_Arena_Lighting.unity");
-yield return Adder.Load(set);
+yield return Stackr.Load(set);
 ```
 
 ## Saves
 
+A saved state lists the sets and scenes your code (or a loader in Replace mode) asked for, and the active scene. A set
+made by `SceneSet.Create` is found again by its name.
+
 ```csharp
-string json = Adder.CaptureState().ToJson();
-Adder.RestoreState(AdderState.FromJson(json));
+string json = Stackr.CaptureState().ToJson();
+Stackr.RestoreState(StackrState.FromJson(json));
 ```
 
-See [Project settings and startup](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/settings.md).
+See [Project settings and startup](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/settings.md).
 
 ## Addressables
 
-Adder ships an Addressables backend, compiled when the Addressables package is installed. Mark your scenes
+Stackr ships an Addressables backend, compiled when the Addressables package is installed. Mark your scenes
 Addressable (their default address is their path, which is what Scene Sets use) and install it before the first
 request:
 
 ```csharp
-Adder.SetBackend(new AddressablesSceneBackend());
+Stackr.SetBackend(new AddressablesSceneBackend());
 ```
 
 Scenes that are not Addressable still load from the build's scene list (`m_fallbackToBuildScenes`). Preloading works
@@ -1334,7 +1435,7 @@ with real Addressable content: report anything odd.
 
 ## Custom backends: asset bundles, your own loader
 
-Adder loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode, and Adder ships the
+Stackr loads through an `ISceneBackend`. The default one uses `SceneManager` in additive mode, and Stackr ships the
 Addressables one above. For anything else (asset bundles, a custom streaming system), implement the interface and
 install it before the first request:
 
@@ -1349,55 +1450,76 @@ public sealed class BundleSceneBackend : ISceneBackend
     public ISceneHandle UnloadUnusedAssets() => ...;  // Resources.UnloadUnusedAssets(), or null to skip
 }
 
-Adder.SetBackend(new BundleSceneBackend());
+Stackr.SetBackend(new BundleSceneBackend());
 ```
 
 `ISceneHandle` wraps your asynchronous work: `IsDone` and `Progress`. With a custom backend, the path of a scene
 reference is just a key, passed to your backend as it is.
 
 To support preloading, implement `IPreloadSceneBackend` instead: it adds `Preload(key)`, returning an
-`IPreloadHandle` that stops before activation (`IsReady`) until Adder calls `Activate()`. A backend with only
+`IPreloadHandle` that stops before activation (`IsReady`) until Stackr calls `Activate()`. A backend with only
 `ISceneBackend` still works, but preloads then load fully.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/editor.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/editor.md -->
 
 # Editor tools
 
-## Adder Studio
+## Stackr Studio
 
-**Tools > Adder > Adder Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) or **Window > Adder Studio**. Double-clicking a Scene Set opens it
+**Tools > Stackr > Stackr Studio** (`Ctrl+Alt+S`, `Cmd+Alt+S` on macOS) or **Window > Stackr Studio**. Double-clicking a Scene Set opens it
 there too. The header shows whether the editor is in Edit Mode, in Play Mode, or loading (with the progress), and
 links to the documentation and the repository.
 
 ### Scene Sets
 
-Every Scene Set of the project on the left, with a search field. A pin marks persistent sets, a warning sign marks
-sets with a problem, and a chip shows which sets are open (Edit Mode) or loaded (Play Mode). At the bottom: create a
-set from the open scenes, and add the scenes of every set to the build.
+Every Scene Set of the project on the left, with a search field. Each row shows its number of scenes ("3 scenes"),
+a pin for persistent sets, a warning sign for sets with a problem (the tooltip says how many, the Checks of the set
+list them), and a chip for the sets open (Edit Mode) or loaded (Play Mode). At the bottom: create a set from the open
+scenes, create an empty set (**New Empty Set**, in the folder selected in the Project window, or Assets), and add the
+scenes of every set to the build.
+
+- **Drop scenes on the list** to create one set per scene, next to each scene (like **One Scene Set Per Selected
+  Scene**).
+- **Right-click a set** for **Rename** (in place: Enter confirms, Escape cancels), **Duplicate**, **Delete...** (asks
+  first, then moves the asset to the trash), **Update From Open Scenes**, **Ping** and **Show in Explorer** (**Reveal
+  in Finder** on macOS).
 
 On the right, the selected set:
 
-- **Open**, **Open Additive** and **Close** in Edit Mode; **Load**, **Switch To** and **Unload** in Play Mode.
+- **Open**, **Open Additive**, **Close** and **Update From Open Scenes** in Edit Mode; **Load**, **Switch To** and
+  **Unload** in Play Mode.
 - Its scenes, with a **Build** button next to a scene missing from the build and, in Play Mode, the scene's state.
 - The active scene as a menu, and the persistent flag.
 - **Checks**: empty slots, deleted scenes, scenes listed twice, scenes missing from the build, with one-click fixes.
 - **Shared scenes**: the scenes this set shares with other sets, which stay loaded when switching between them.
 
+**Drop scene assets on the list of scenes** (one or several, from the Project window) to add them at the end of the
+set. Scenes already in the set are skipped; Undo removes them again. The Scene Set inspector accepts drops too.
+
+**Update From Open Scenes** replaces the set's own scenes with the scenes open in the editor that are saved, in the
+Hierarchy's order. Scenes the set's includes already load are left out, and the includes are kept. The active scene of
+the editor becomes the set's active scene (or "keep the current active scene" if it belongs to an include). Undo
+reverts it.
+
 ### Live
 
-In Play Mode: how many scenes Adder tracks, how many are loaded and moving, the number of loads and unloads, the
+In Play Mode: how many scenes Stackr tracks, how many are loaded and moving, the number of loads and unloads, the
 average load time, the duration of the last request and of the last `Resources.UnloadUnusedAssets`, and the progress
 of the requests in flight. Below, every tracked scene with its state and how many sets hold it, and the last 64
-events (loads, unloads, failures, cleanups) with how long each took.
+events (loads, unloads, failures, cleanups) with how long each took, and the number of failed loads. A menu above
+the events filters them: all, without cleanups (hides asset cleanups and light probe merges), loads, unloads or
+failures. Click a scene, in either table, to select and ping its scene asset.
 
 ### Streaming
 
 Every Streaming Zone with its set, whether it is in range, the distance to the closest source and its load and unload
 distances, and every Streaming Source with its position. In Edit Mode it lists the zones of the open scenes. It also
-shows how many frames a full check of all zones takes with the current **Zones Per Frame**.
+shows how many frames a full check of all zones takes with the current **Zones Per Frame**. The distances shown are
+the ones in use: a zone's Streaming Layer's when it has one. Click a zone to select it and frame its box in the Scene
+view; in Play Mode, click a source to select it.
 
 ### Map
 
@@ -1409,52 +1531,119 @@ in Edit Mode). Click a zone to select it and frame it in the Scene view.
 
 ### Audit
 
-Everything that would break a player build or waste time, in plain words, with fixes: sets with problems, scenes
-missing from the build (**Add All To Build**), zones without a set and open scenes with zones but no source, and the
-scenes shared between sets. The tab shows how many problems there are.
+Everything that would break a player build or waste time, in plain words, with fixes:
+
+- sets with problems (**Show** opens the set);
+- a missing boot set: the project settings load a boot set on start, but none is assigned (**Quick Setup...**);
+- scenes missing from the build (**Add All To Build**);
+- Streaming Zones without a set, and open scenes with zones but no source (**Select**);
+- Scene Set Loaders without a set in the open scenes (**Select**);
+- objects of the open scenes sharing a Scene Object Id, which cross-scene references could resolve to the wrong
+  object (**New Ids** keeps the id of the first and gives the others a new one; Undo reverts it);
+- the scenes shared between sets (for information).
+
+The tab's badge counts the problem rows shown (scenes missing from the build count as one row; information rows are
+not counted).
+
+### Profile
+
+Every scene Stackr loaded during Play Mode, slowest first, with how many times it loaded, its average, last and
+longest load time, its average unload time (the tooltip gives the number of unloads and the last one), and the memory
+allocated while it loaded. The three slowest rows are highlighted; a scene that failed to load is shown in red, with
+the number of failures in its tooltip. Click a row to select and ping the scene asset.
+
+The header totals the session: scenes, loads, average load time, unloads, failed loads and asset cleanups
+(`Resources.UnloadUnusedAssets`). **Copy as CSV** puts the table on the clipboard (one row per scene, times in
+milliseconds, invariant number format) for a spreadsheet or a bug report; **Clear** empties it.
+
+The profile is recorded in the editor from Stackr's event log whether the Studio is open or not. It is reset when
+Play Mode starts and kept after Play Mode ends, so the last session can be read at rest; recompiling scripts clears
+it. Times are the ones Stackr measures, from the request to the end of the load or unload, so a scene waiting behind
+others in the queue counts its wait. **Allocated** is an estimate: the change of
+`Profiler.GetTotalAllocatedMemoryLong` between the start of the request and the frame the scene finished loading,
+shared between the scenes that finished in the same frame. It includes anything else the game allocated meanwhile
+and can be negative when memory was released. Measure a player build with the Unity Profiler for exact figures.
+
+## Welcome window
+
+**Tools > Stackr > Welcome** opens a practical guide to the first steps, with one button each:
+
+- **Quick Setup**: opens Quick Setup (settings, boot set, Loading Screen, build list).
+- **Import my build scenes**: runs **Tools > Stackr > Import Build Scenes...**.
+- **Split the open scene into cells**: opens **Split Scene Into Cells...** (Edit Mode only).
+- **Open the demo**: opens `SC_Boot` of the imported Stackr Demo sample. If the sample is not imported, it explains
+  where to import it (**Window > Package Manager > Stackr > Samples**) and can open the Package Manager.
+- **Open Stackr Studio** and **Read the documentation**.
+
+At the top, a checklist reads the project: whether the Stackr settings exist, whether a boot set is assigned, how many
+Scene Sets exist and how many Streaming Zones are in the open scenes. Steps already done get a green mark.
+
+The window opens by itself once per editor session after Stackr is imported, until **Don't show again** is ticked
+(saved per project on this computer). It never opens in batch mode or Play Mode.
 
 ## Scene view overlay
 
-The **Adder** overlay of the Scene view (on by default; if hidden, hover the Scene view and open the Overlays menu
-with its shortcut, **`** by default, set in **Edit > Shortcuts > Overlays**, then tick **Adder**):
+The **Stackr** overlay of the Scene view (on by default; if hidden, hover the Scene view and open the Overlays menu
+with its shortcut, **`** by default, set in **Edit > Shortcuts > Overlays**, then tick **Stackr**):
 
 - a menu of every Scene Set with **Open** and **Add** buttons;
 - the sets open right now, each with a close button;
 - **Show all zones**: draw every Streaming Zone's box and distances, not only the selected one;
-- **Editor streaming**: open and close sets around the Scene view camera (see [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md));
-- a button to Adder Studio.
+- **Editor streaming**: open and close sets around the Scene view camera (see [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md));
+- a button to Stackr Studio.
 
 ## Hierarchy
 
 Every scene row of the Hierarchy shows, on its right, the Scene Sets that contain the scene, and its state in Play
-Mode. Turn it off in Project Settings > Adder (Show Sets In Hierarchy).
+Mode. Turn it off in Project Settings > Stackr (Show Sets In Hierarchy).
 
 ## Workflows
 
 | Where | What it does |
 |---|---|
-| Tools > Adder > Quick Setup... | Settings, boot set, Loading Screen, default transition and build list in one click. |
-| Project window > Create > Adder > Scene Set From Selected Scenes | A set listing the selected scenes. |
-| Project window > Create > Adder > One Scene Set Per Selected Scene | A set for each selected scene: the chunks of an open world. |
-| Tools > Adder > Create Streaming Zones For Selected Sets | A zone per selected set, fitted to its content. |
-| Tools > Adder > Create Scene Set From Open Scenes | A set listing the open scenes, with the active scene selected. |
-| Edit > Project Settings > Adder | The project settings. |
+| Tools > Stackr > Quick Setup... | Settings, boot set, Loading Screen, default transition and build list in one click. |
+| Project window > Create > Stackr > Scene Set From Selected Scenes | A set listing the selected scenes. |
+| Project window > Create > Stackr > One Scene Set Per Selected Scene | A set for each selected scene: the chunks of an open world. |
+| Tools > Stackr > Create Streaming Zones For Selected Sets | A zone per selected set, fitted to its content. |
+| Tools > Stackr > Split Scene Into Cells... | [A scene cut into a grid](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md#splitting-a-scene-into-cells) with its sets and zones. |
+| Tools > Stackr > Create Scene Set From Open Scenes | A set listing the open scenes, with the active scene selected. |
+| Tools > Stackr > Import Build Scenes... | A set for each enabled build scene no set uses yet. |
+| Drop scenes on a set's scene list | Adds them to the set, without duplicates. |
+| Drop scenes on the Studio's list of sets | A set for each dropped scene. |
+| Update From Open Scenes (set actions, Studio right-click menu) | The set's own scenes become the open saved scenes. |
+| Edit > Project Settings > Stackr | The project settings. |
+
+### Importing the build's scenes
+
+**Tools > Stackr > Import Build Scenes...** is the quickest start for a project that already lists its scenes in
+**File > Build Profiles** (Build Settings). It finds every enabled scene of the build's scene list that no Scene Set
+uses yet, asks for a folder inside Assets, and creates one set per scene there (`SC_Forest.unity` gives
+`SO_Forest.asset`). If the first scene of the build got a new set, it then offers to make it the persistent boot set
+of the project settings (creating the settings if needed), loaded when the game starts. It reports what it created
+in a dialog and in the Console, and selects the new sets. Asset creation cannot be undone with Undo (delete the
+assets); the boot set change can.
 
 ## Inspectors
 
-Every Adder component has its own icon and an inspector that starts with a card saying what it does, then its fields
+Every Stackr component has its own icon and an inspector that starts with a card saying what it does, then its fields
 and, in Play Mode, a live status line:
 
-- **Scene Set Loader**: whether its set is loaded or loading. Warns about a missing set, or a trigger timing without a
-  trigger collider (**Add Trigger** fixes it).
-- **Streaming Zone**: in range or not, and the distance to the closest source. Drag the box handles in the Scene view;
-  **Fit To Open Set** sizes the box to the set's renderers.
+- **Scene Set Loader**: whether its set is loaded or loading. Under the set: **Open**, **Add** (open additively) and
+  **Show in Studio** (**Load** and **Unload** in Play Mode). Trigger Tag only shows when the timing is On Trigger
+  Enter. Warns about a missing set, or a trigger timing without a trigger collider (**Add Trigger** fixes it).
+- **Streaming Zone**: in range or not, and the distance to the closest source. The same **Open**, **Add** and **Show in
+  Studio** buttons under the set. With a Streaming Layer, the zone's own distances are greyed out: the layer's apply.
+  Drag the box handles in the Scene view; **Fit To Set** sizes the box to the set's renderers, opening the set's
+  closed scenes for the measure and closing them again.
 - **Streaming Source**: how many zones are in range.
-- **Loading Progress**: whether Adder is busy, with the progress.
-- **Loading Screen**: visible or hidden, with the progress; fixes a missing panel.
+- **Loading Progress**: whether Stackr is busy, with the progress.
+- **Loading Screen**: visible or hidden, with the progress, or "waiting for a key" when Wait For Input holds it after
+  loading; fixes a missing panel. Continue Text only shows when Wait For Input is on, and a note warns when Wait For
+  Input is combined with Trigger = Every Load (every streaming load would wait for a key).
 - **Scene Events**: which sets contain the scene.
 - **Scene Object Id**: the id, with a copy button.
-- **Transition**: what it does, in one sentence.
+- **Transition**: what it does, in one sentence, naming its style ("Wipe right in 0.4 s", "Circle closes in 0.5 s")
+  and its image. Direction only shows for the Wipe style.
 
 The **Scene Set** inspector is the same panel as the Sets tab of the Studio, with the Open / Load buttons.
 
@@ -1467,37 +1656,40 @@ scene list: players could not load it. In Play Mode, a chip shows the scene's st
 
 | Menu | What it does |
 |---|---|
-| Tools > Adder > Adder Studio | Opens the Studio. |
-| Tools > Adder > Quick Setup... | Sets the project up. |
-| Tools > Adder > Create Streaming Zones For Selected Sets | A zone per selected set. |
-| Tools > Adder > Add Scene Sets To Build | Adds every scene of every set to the build's scene list. |
-| Tools > Adder > Create Scene Set From Open Scenes | Saves the open scenes as a new set, with the active scene selected. |
-| Tools > Adder > Documentation | Opens this documentation. |
+| Tools > Stackr > Stackr Studio | Opens the Studio. |
+| Tools > Stackr > Quick Setup... | Sets the project up. |
+| Tools > Stackr > Create Streaming Zones For Selected Sets | A zone per selected set. |
+| Tools > Stackr > Split Scene Into Cells... | Cuts the active scene into streamed cells. |
+| Tools > Stackr > Add Scene Sets To Build | Adds every scene of every set to the build's scene list. |
+| Tools > Stackr > Create Scene Set From Open Scenes | Saves the open scenes as a new set, with the active scene selected. |
+| Tools > Stackr > Import Build Scenes... | Creates a set for each enabled build scene without one, and offers the boot set. |
+| Tools > Stackr > Documentation | Opens this documentation. |
+| Tools > Stackr > Welcome | Opens the welcome window and its first steps. |
 
 ## Builds
 
-Before every player build Adder refreshes the scene paths stored in sets (in case scenes were moved outside the
+Before every player build Stackr refreshes the scene paths stored in sets (in case scenes were moved outside the
 editor) and warns about scenes a set uses that the build does not include.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/performance.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/performance.md -->
 
 # Performance and memory
 
-Adder's job is to make additive loading cheap and predictable. What it does:
+Stackr's job is to make additive loading cheap and predictable. What it does:
 
 - **Shared scenes never reload.** Scenes are reference counted across sets and single-scene requests. Switching from
   one set to another only unloads and loads the scenes that differ.
 - **One level in memory at a time.** Unloads finish before loads start (`m_unloadBeforeLoad`), so the peak is the
   larger of the two levels, not their sum.
-- **One asset cleanup per batch.** `Resources.UnloadUnusedAssets` is slow (it walks every object). Adder runs it once
+- **One asset cleanup per batch.** `Resources.UnloadUnusedAssets` is slow (it walks every object). Stackr runs it once
   after a batch of unloads, between the unloads and the loads of a switch, instead of once per scene, and never while
   a scene is still moving.
 - **Bounded loading.** At most `m_maxConcurrentLoads` scenes load at once: Unity integrates scenes on the main thread
   one by one, so more requests in flight only add hitches.
-- **Loading priority on demand.** `m_loadingPriority` changes `Application.backgroundLoadingPriority` only while Adder
+- **Loading priority on demand.** `m_loadingPriority` changes `Application.backgroundLoadingPriority` only while Stackr
   is busy and restores it after.
 - **Allocation free.** Once running, the per-frame update allocates nothing, idle or while scenes load, and streaming
   checks allocate nothing (checked by `PerformanceTests`). A request allocates its operation, once.
@@ -1506,7 +1698,7 @@ Adder's job is to make additive loading cheap and predictable. What it does:
 - **No physics.** Streaming does not use colliders or triggers, so it adds nothing to the physics step.
 - **Priorities.** The zone the player stands in, and high priority sets, load before the rest.
 - **Preloading.** Read the next level while the player is busy, activate it in a fraction of the time.
-- **Profiler markers.** `Adder.Tick` and `Adder.Streaming` show in the Unity Profiler, so you see Adder's cost next
+- **Profiler markers.** `Stackr.Tick` and `Stackr.Streaming` show in the Unity Profiler, so you see Stackr's cost next
   to the rest of the frame.
 
 - **A bounded budget.** With a zone budget, an admission looks only at the zones in range, not at the whole world.
@@ -1516,7 +1708,7 @@ Adder's job is to make additive loading cheap and predictable. What it does:
 ## Measured
 
 `BenchmarkTests` (in the editor, where code runs slower than in a player) and `Tools/Smoke.ps1` (the demo built for
-Windows, at 60 fps) measure Adder and fail if it gets several times slower.
+Windows, at 60 fps) measure Stackr and fail if it gets several times slower.
 
 | Situation | Mean | 99th percentile |
 |---|---|---|
@@ -1524,16 +1716,16 @@ Windows, at 60 fps) measure Adder and fail if it gets several times slower.
 | Same, the scheduler | 4 µs | 8 µs |
 | Same, zone budget of 32 | 16 µs | 23 µs |
 | Worst case of the budget: every one of 1000 zones wants in, 64 checks per frame | 40 µs | 67 µs |
-| Built demo, `Adder.Tick` (Profiler marker) | 5 µs | 25 µs |
-| Built demo, `Adder.Streaming` (Profiler marker) | 10 µs | 29 µs |
+| Built demo, `Stackr.Tick` (Profiler marker) | 5 µs | 25 µs |
+| Built demo, `Stackr.Streaming` (Profiler marker) | 10 µs | 29 µs |
 
 At 60 fps a frame lasts 16 667 µs: streaming a 1000-zone world takes about 0.1 % of it. In the built demo, nothing
-Adder does takes more than 0.5 ms after the first frames (code compiled on first use, behind the loading screen).
+Stackr does takes more than 0.5 ms after the first frames (code compiled on first use, behind the loading screen).
 
 Streaming with proxies and a budget allocates nothing once the zones are stable; each request that loads or unloads a
 set allocates its operation.
 
-What Adder cannot remove is Unity's own work when a scene comes in: integrating it on the main thread and running its
+What Stackr cannot remove is Unity's own work when a scene comes in: integrating it on the main thread and running its
 `Awake` and `OnEnable`. Keep chunks small, preload what comes next, and move heavy start-up code out of `Awake`.
 
 ## Tips
@@ -1547,57 +1739,57 @@ What Adder cannot remove is Unity's own work when a scene comes in: integrating 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/migration.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/migration.md -->
 
 # Moving from SceneManager
 
-If your project loads scenes with `SceneManager`, you can switch to Adder one piece at a time: both work side by
-side. Adder only touches the scenes its sets and requests list.
+If your project loads scenes with `SceneManager`, you can switch to Stackr one piece at a time: both work side by
+side. Stackr only touches the scenes its sets and requests list.
 
-## The same calls, with Adder
+## The same calls, with Stackr
 
-| With SceneManager | With Adder |
+| With SceneManager | With Stackr |
 |---|---|
-| `SceneManager.LoadScene("Level")` (replaces everything) | `Adder.SwitchTo(level)`: replaces every non-persistent set |
-| `SceneManager.LoadSceneAsync("Level", LoadSceneMode.Additive)` | `Adder.Load(level)` |
-| `SceneManager.UnloadSceneAsync("Level")` | `Adder.Unload(level)` |
-| Load B, then unload A, keeping what both share by hand | `Adder.Switch(a, b)` |
-| `asyncOperation.allowSceneActivation = false` | `Adder.Preload(level)`, then `Adder.Activate(level)` |
+| `SceneManager.LoadScene("Level")` (replaces everything) | `Stackr.SwitchTo(level)`: replaces every non-persistent set |
+| `SceneManager.LoadSceneAsync("Level", LoadSceneMode.Additive)` | `Stackr.Load(level)` |
+| `SceneManager.UnloadSceneAsync("Level")` | `Stackr.Unload(level)` |
+| Load B, then unload A, keeping what both share by hand | `Stackr.Switch(a, b)` |
+| `asyncOperation.allowSceneActivation = false` | `Stackr.Preload(level)`, then `Stackr.Activate(level)` |
 | `SceneManager.SetActiveScene(...)` after loading | The set's **Active Scene** field |
-| `asyncOperation.progress` | `operation.Progress` (0 to 1, per request) or `Adder.Progress` (all requests) |
+| `asyncOperation.progress` | `operation.Progress` (0 to 1, per request) or `Stackr.Progress` (all requests) |
 | `Resources.UnloadUnusedAssets()` after unloading | Automatic, once per batch |
-| `SceneManager.sceneLoaded` | `Adder.SceneLoaded`, or `Adder.SetLoaded` for a whole set |
+| `SceneManager.sceneLoaded` | `Stackr.SceneLoaded`, or `Stackr.SetLoaded` for a whole set |
 | `DontDestroyOnLoad` on your managers | A persistent boot set |
 
 ## Step by step
 
-1. **Run Quick Setup** (Tools > Adder > Quick Setup...). Pick the scene with your player, cameras, managers and UI as
+1. **Run Quick Setup** (Tools > Stackr > Quick Setup...). Pick the scene with your player, cameras, managers and UI as
    the boot scene. Objects you kept alive with `DontDestroyOnLoad` can move there.
-2. **Make a Scene Set per level.** Open the level's scenes, **Tools > Adder > Create Scene Set From Open Scenes**. A
+2. **Make a Scene Set per level.** Open the level's scenes, **Tools > Stackr > Create Scene Set From Open Scenes**. A
    level made of one scene is a set with one scene: that is fine.
 3. **Replace the loading calls**, using the table above. Give your scripts a `public SceneSet m_level;` field instead of
    a scene name, and drag the set onto it: a renamed or moved scene keeps working.
 4. **Remove the bookkeeping**: lists of loaded scenes, "is it already loaded?" checks, manual `UnloadUnusedAssets`,
-   code that reloads the shared scenes. Adder does it.
-5. **Check the Audit** of Adder Studio: it lists the scenes missing from the build and fixes them.
+   code that reloads the shared scenes. Stackr does it.
+5. **Check the Audit** of Stackr Studio: it lists the scenes missing from the build and fixes them.
 
 ## Things to know
 
-- Adder never touches a scene you loaded with `SceneManager` and that no Adder set or request lists.
-- If an Adder set lists a scene that is already loaded, Adder adopts it: it is not loaded twice, and from then on it
+- Stackr never touches a scene you loaded with `SceneManager` and that no Stackr set or request lists.
+- If an Stackr set lists a scene that is already loaded, Stackr adopts it: it is not loaded twice, and from then on it
   unloads like the set's other scenes, when the last set holding it is released.
-- Unity cannot unload its last scene. Adder keeps the old set until the new one is in, so a switch never leaves the
+- Unity cannot unload its last scene. Stackr keeps the old set until the new one is in, so a switch never leaves the
   game empty.
-- If code reacted to `SceneManager.sceneLoaded` for every scene, it keeps working: Adder loads through `SceneManager`.
+- If code reacted to `SceneManager.sceneLoaded` for every scene, it keeps working: Stackr loads through `SceneManager`.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/components.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/components.md -->
 
 # Components
 
-All components are under **Add Component > Adder**.
+All components are under **Add Component > Stackr**.
 
 ## Scene Set Loader
 
@@ -1609,10 +1801,10 @@ Loads a Scene Set without code.
 | Scene Set | none | The set to load. |
 | Timing | On Start | **On Start**, **On Enable**, **On Trigger Enter** (a collider with the tag enters this object's trigger) or **Manual** (call `Load()` from a button or a UnityEvent). |
 | Trigger Tag | `Player` | For On Trigger Enter: only colliders with this tag. Empty: any collider. |
-| Mode | Additive | **Additive** adds the set. **Replace** calls `Adder.SwitchTo`: every non-persistent set goes, this one comes. |
-| Unload On Disable | off | Releases the set when the component is disabled or destroyed. |
+| Mode | Additive | **Additive** adds the set. **Replace** calls `Stackr.SwitchTo`: every non-persistent set goes, this one comes. |
+| Unload On Disable | off | Releases the set when the component is disabled or destroyed (Additive mode only). |
 | Show Loading Screen | off | Shows the Loading Screen until the set is loaded (a Loading Screen component must be enabled). |
-| Transition | none | Fades out, loads, fades back in. The transition decides whether the Loading Screen shows. See [Transitions](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/transitions.md). |
+| Transition | none | Fades out, loads, fades back in. The transition decides whether the Loading Screen shows. See [Transitions](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/transitions.md). |
 | On Loaded | | Called when the set is loaded. |
 
 **On Trigger Enter** needs a Collider with **Is Trigger** on this object (the inspector's **Add Trigger** button adds
@@ -1622,7 +1814,7 @@ when one of the two objects has one.
 ## Streaming Zone
 
 Loads a Scene Set while a Streaming Source is near a box, and shows its proxy from afar. Put it in a scene that is
-always loaded (the boot or core scene). See [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md).
+always loaded (the boot or core scene). See [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md).
 
 | Field | Default | What it does |
 |---|---|---|
@@ -1651,29 +1843,37 @@ random tip. Put it on an object at the root of your boot scene: it survives scen
 
 | Field | Default | What it does |
 |---|---|---|
-| Panel Settings | Adder's | The UI Toolkit panel it draws on. Adder's own panel is assigned when you add the component. |
+| Panel Settings | Stackr's | The UI Toolkit panel it draws on. Stackr's own panel is assigned when you add the component. |
 | Title | `Loading` | The text above the bar. |
 | Tips | none | One tip is picked at random every time the screen appears. |
+| Tip Interval | 0 s | Shows another tip every this many unscaled seconds while the screen is up. 0: one tip per load. |
 | Background, Accent | dark grey, green | Colours of the screen and of the bar. |
-| Trigger | Tracked Requests | **Tracked Requests**: only requests passed to `LoadingScreen.Track` or loaded by a Scene Set Loader with Show Loading Screen, so streaming never brings it up. **Every Load**: whenever Adder is busy. |
+| Background Image | none | A picture behind the screen, scaled to fill it (cropped to keep its aspect). |
+| Trigger | Tracked Requests | **Tracked Requests**: only requests passed to `LoadingScreen.Track` or loaded by a Scene Set Loader with Show Loading Screen, so streaming never brings it up. **Every Load**: whenever Stackr is busy. |
 | Minimum Duration | 0.5 s | Keeps the screen at least this long, so a fast load does not flash it. The bar always fills before the screen hides. |
 | Fade Duration | 0.25 s | Fade in and out time, in unscaled seconds. |
+| Wait For Input | off | Once loading is over, keeps the screen until a key, a click, a touch or a gamepad button is pressed (with the Input System or the old Input Manager, whichever the project uses). A transition that shows the screen waits too. With Every Load, every load waits. |
+| Continue Text | `Press any key to continue` | Shown under the bar while waiting for the key press. |
 | Dont Destroy On Load | on | Keeps the screen alive when scenes are unloaded. Needs the object at the root of its scene. |
 
 ```csharp
-LoadingScreen.Track(Adder.SwitchTo(level));
+LoadingScreen.Track(Stackr.SwitchTo(level));
+if (LoadingScreen.Current.IsWaitingForInput) { ... }   // loading is over, the screen waits for a key
 ```
 
+Shown by a transition, the screen stays up until the transition covers it again, even when the transition's minimum
+duration is longer than the screen's.
 
-## Adder Debug Overlay
 
-What Adder is doing, over the game, for development builds and consoles where Adder Studio is not there: busy or idle,
+## Stackr Debug Overlay
+
+What Stackr is doing, over the game, for development builds and consoles where Stackr Studio is not there: busy or idle,
 every scene and its state, the streaming zones in range or on their proxy, the counters and the memory in use. Put it
 on an object at the root of your boot scene.
 
 | Field | Default | What it does |
 |---|---|---|
-| Panel Settings | Adder's | The UI Toolkit panel it draws on. Adder's own panel is assigned when you add the component. |
+| Panel Settings | Stackr's | The UI Toolkit panel it draws on. Stackr's own panel is assigned when you add the component. |
 | Visible | on | Shown when the game starts. |
 | Corner | Top Left | The corner of the screen it sits in. |
 | Toggle Key | F3 | Shows and hides it (with the Input System or the old Input Manager, whichever the project uses). |
@@ -1683,7 +1883,7 @@ on an object at the root of your boot scene.
 | Dont Destroy On Load | on | Keeps the overlay alive when scenes are unloaded. Needs the object at the root of its scene. |
 
 ```csharp
-FindAnyObjectByType<AdderDebugOverlay>().Visible = true;
+FindAnyObjectByType<StackrDebugOverlay>().Visible = true;
 ```
 
 ## Scene Events
@@ -1692,13 +1892,13 @@ Unity Events for the scene the component is in:
 
 | Event | When |
 |---|---|
-| On Set Loaded | Adder finished loading a set that contains this scene: every scene of the set is there, cross-scene references resolve. |
-| On Scene Unloading | Right before Adder unloads this scene. Its objects still exist: save their state, stop sounds. |
+| On Set Loaded | Stackr finished loading a set that contains this scene: every scene of the set is there, cross-scene references resolve. |
+| On Scene Unloading | Right before Stackr unloads this scene. Its objects still exist: save their state, stop sounds. |
 
 ## Scene Object Id
 
 A stable id on an object, so other scenes can reference it. Added for you by cross-scene reference fields. See
-[Cross-scene references](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/cross-scene-references.md).
+[Cross-scene references](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/cross-scene-references.md).
 
 ## Loading Progress
 
@@ -1706,77 +1906,92 @@ Connects your own loading screen without code.
 
 | Field | Default | What it does |
 |---|---|---|
-| On Started | | Adder started loading or unloading: show the loading screen. |
+| On Started | | Stackr started loading or unloading: show the loading screen. |
 | On Progress | | Every frame while busy, with the progress from 0 to 1: connect a uGUI Slider's value or an Image's fill amount. |
 | On Finished | | Everything is settled: hide the loading screen. |
 | Minimum Duration | 0.25 s | Keeps the screen at least this long, so a fast load does not flash it. |
 
-For a loading screen that hides the switch, set `Adder.Settings.m_loadingPriority` to `High` first: Unity then
+For a loading screen that hides the switch, set `Stackr.Settings.m_loadingPriority` to `High` first: Unity then
 gives loading more time per frame.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/api.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/api.md -->
 
 # API reference
 
-Every public type of the `Nekuzaky.Adder` namespace. Generated from the code by `Tools/make_api_docs.py`;
-the guides ([Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/scripting.md), [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/streaming.md)...) show how they fit together.
+Every public type of the `Nekuzaky.Stackr` namespace. Generated from the code by `Tools/make_api_docs.py`;
+the guides ([Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/scripting.md), [Streaming](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/streaming.md)...) show how they fit together.
 
 - [Loading scenes](#loading-scenes)
 - [Components](#components)
 - [Transitions](#transitions)
 - [Cross-scene references](#cross-scene-references)
+- [World state](#world-state)
 - [Saves, settings and diagnostics](#saves-settings-and-diagnostics)
 - [Custom loaders](#custom-loaders)
 
 ## Loading scenes
 
-### Adder
+### Stackr
 
-Additive scene loading. Every scene is reference counted: sets that share a scene load it once, switching between two sets only touches the scenes that differ, and unloads run before loads. await Adder.Load(forest); Adder.Switch(forest, cave).Completed += _ => Debug.Log("In the cave");
+Additive scene loading. Every scene is reference counted: sets that share a scene load it once, switching between two sets only touches the scenes that differ, and unloads run before loads. await Stackr.Load(forest); Stackr.Switch(forest, cave).Completed += _ => Debug.Log("In the cave");
 
 ```csharp
-public static partial class Adder
+public static partial class Stackr
 ```
 
 | Member | Description |
 |---|---|
-| `public static AdderSettings Settings` | Scheduling options. Changes apply from the next frame. Defaults come from Project Settings > Adder. |
+| `public static StackrSettings Settings` | Scheduling options. Changes apply from the next frame. Defaults come from Project Settings > Stackr. |
 | `public static bool IsBusy` | True while a scene loads or unloads, or unused assets are released. |
 | `public static float Progress` | Average progress of the requests in flight, 1 when idle. Drive a loading bar with it. |
-| `public static AdderStats Stats` | Counters and the recent event log. Null until the first request. |
-| `public static event Action<string> SceneLoaded` | Raised with the scene's path when Adder finished loading it. |
-| `public static event Action<string> SceneUnloading` | Raised with the scene's path right before Adder unloads it: its objects still exist. |
-| `public static event Action<string> SceneUnloaded` | Raised with the scene's path when Adder finished unloading it. |
+| `public static StackrStats Stats` | Counters and the recent event log. Null until the first request. |
+| `public static event Action<string> SceneLoaded` | Raised with the scene's path when Stackr finished loading it. |
+| `public static event Action<string> SceneUnloading` | Raised with the scene's path right before Stackr unloads it: its objects still exist. |
+| `public static event Action<string> SceneUnloaded` | Raised with the scene's path when Stackr finished unloading it. |
 | `public static event Action<SceneSet> SetLoaded` | Raised when a load or switch request completes: every scene of the set (and its includes) is loaded. |
 | `public static event Action<SceneSet> SetUnloaded` | Raised when an unload request completes and nothing holds the set any more. |
-| `public static event Action<bool> BusyChanged` | Raised when Adder starts working (true) and when everything is settled (false). |
-| `public static AdderOperation Load(SceneSet set)` | Loads every scene of the set (includes first) that is not loaded yet, then makes its active scene active. |
-| `public static AdderOperation Load(SceneSet set, LoadPriority priority)` | Loads the set with a priority other than its own: high priority scenes load before the others. |
-| `public static AdderOperation Unload(SceneSet set)` | Unloads the scenes of the set that no other loaded set uses. |
-| `public static AdderOperation Switch(SceneSet from, SceneSet to)` | Replaces `from` with `to`. Scenes in both sets stay loaded. |
-| `public static AdderOperation SwitchTo(SceneSet to)` | Unloads every set and scene loaded through Adder, except persistent sets and preloads, and loads `to`. |
-| `public static AdderOperation UnloadAll(bool includePersistent = false)` | Unloads every set, scene and preload of Adder. Persistent sets stay unless `includePersistent`. |
-| `public static AdderOperation Preload(SceneSet set)` | Loads the set into memory without creating its objects, so `Activate` shows it almost at once: the next level behind a menu, the room behind a door. While a preload waits, Unity queues other scene loads behind it: preload one set at a time, shortly before you need it. |
-| `public static AdderOperation Activate(SceneSet set)` | Loads a set for real. If it was preloaded, only the activation is left. |
-| `public static AdderOperation CancelPreload(SceneSet set)` | Drops a preload. Unity cannot cancel a load, so its scenes are activated then unloaded. |
-| `public static AdderOperation LoadScene(string path)` | Loads one scene by path, reference counted like the scenes of a set. |
-| `public static AdderOperation UnloadScene(string path)` | Releases one scene loaded with `LoadScene`. |
-| `public static bool IsLoaded(SceneSet set)` | True if the set was loaded through Adder and not unloaded since (its scenes may still be loading). |
-| `public static bool IsReady(SceneSet set)` | True if the set is loaded through Adder and every one of its scenes (includes too) is in. |
+| `public static event Action<bool> BusyChanged` | Raised when Stackr starts working (true) and when everything is settled (false). |
+| `public static event Action<string> SceneFailed` | Raised when a scene cannot be loaded (missing, not in the build, or the backend failed). Gives its path. |
+| `public static StackrOperation Load(SceneSet set)` | Loads every scene of the set (includes first) that is not loaded yet, then makes its active scene active. |
+| `public static StackrOperation Load(SceneSet set, LoadPriority priority)` | Loads the set with a priority other than its own: high priority scenes load before the others. |
+| `public static StackrOperation Unload(SceneSet set)` | Unloads the scenes of the set that no other loaded set uses. |
+| `public static StackrOperation Switch(SceneSet from, SceneSet to)` | Replaces `from` with `to`. Scenes in both sets stay loaded. |
+| `public static StackrOperation SwitchTo(SceneSet to)` | Unloads every set and scene loaded through Stackr, except persistent sets and preloads, and loads `to`. What Streaming Zones and Scene Set Loaders hold stays theirs. |
+| `public static StackrOperation UnloadAll(bool includePersistent = false)` | Unloads every set, scene and preload of Stackr. Persistent sets stay unless `includePersistent`. |
+| `public static StackrOperation Preload(SceneSet set)` | Loads the set into memory without creating its objects, so `Activate` shows it almost at once: the next level behind a menu, the room behind a door. While a preload waits, Unity queues other scene loads behind it: preload one set at a time, shortly before you need it. |
+| `public static StackrOperation Activate(SceneSet set)` | Loads a set for real. If it was preloaded, only the activation is left. |
+| `public static StackrOperation CancelPreload(SceneSet set)` | Drops a preload. Unity cannot cancel a load, so its scenes are activated then unloaded. |
+| `public static StackrOperation LoadScene(string path)` | Loads one scene by path, reference counted like the scenes of a set. |
+| `public static StackrOperation UnloadScene(string path)` | Releases one scene loaded with `LoadScene`. |
+| `public static bool IsLoaded(SceneSet set)` | True if the set was loaded through Stackr and not unloaded since (its scenes may still be loading). |
+| `public static bool IsReady(SceneSet set)` | True if the set is loaded through Stackr and every one of its scenes (includes too) is in. |
 | `public static bool IsPreloaded(SceneSet set)` | True if the set is preloaded (or being preloaded) and not activated yet. |
-| `public static SceneState GetState(string path)` | The state of a scene, as Adder tracks it. Scenes Adder never touched report `Unloaded`. |
-| `public static void GetScenes(List<(string path, SceneState state, int references)> result)` | Every scene Adder tracks, with its state and how many requests hold it. |
-| `public static void GetLoadedSets(List<SceneSet> result)` | Every set loaded through Adder. |
+| `public static SceneState GetState(string path)` | The state of a scene, as Stackr tracks it. Scenes Stackr never touched report `Unloaded`. |
+| `public static void GetScenes(List<(string path, SceneState state, int references)> result)` | Every scene Stackr tracks, with its state and how many requests hold it. |
+| `public static void GetLoadedSets(List<SceneSet> result)` | Every set loaded through Stackr. |
 | `public static void SetBackend(ISceneBackend backend)` | Replaces the scene loader, for Addressables or asset bundles. Call it before the first request. |
-| `public static AdderState CaptureState(bool includePersistent = false)` | Captures the loaded sets and scenes, for a save file. Persistent sets are left out unless `includePersistent`: they are loaded at start anyway. |
-| `public static AdderOperation RestoreState(AdderState state)` | Makes the loaded sets and scenes match a saved state: what the save does not list is unloaded (except persistent sets), what it lists is loaded, and what both share does not move. Unknown set ids are reported and skipped. |
-| `public static SceneSet Find(string idOrName)` | Finds a Scene Set by id or by name: sets in memory first, then the catalog of Project Settings > Adder. |
-| `public static TransitionOperation SwitchTo(SceneSet to, AdderTransition transition)` | Fades out, replaces every non-persistent set with `to` (showing the Loading Screen if the transition asks for it), then fades back in. A null transition uses the default of Project Settings > Adder. |
-| `public static TransitionOperation Load(SceneSet set, AdderTransition transition)` | Fades out, loads the set, then fades back in. |
-| `public static TransitionOperation Transition(AdderTransition transition, Func<AdderOperation> request)` | Wraps any request in a transition: `request` runs once the screen is covered. |
+| `public static bool IsOverMemoryBudget` | True while streaming holds zones back because memory is over the budget of the settings. |
+| `public static SceneGate DelayReady(Scene scene)` | Keeps the requests that load `scene` from finishing, and transitions covered, until the gate is released: call it in `Awake` to finish a procedural build, a warm-up or a download first. |
+| `public static SceneGate DelayUnload(Scene scene)` | Keeps `scene` loaded once Stackr wants it gone, until the gate is released: call it from `SceneUnloading` to save, fade the music out or send a last message first. |
+| `public static Awaitable<StackrOperation> AsAwaitable(this StackrOperation operation, CancellationToken token = default)` | The operation as a Unity `Awaitable{T}`. Cancelling `token` stops the wait (with an `OperationCanceledException`), not the load: unload the set to undo it. |
+| `public static async Awaitable<StackrOperation> WithTimeout(this StackrOperation operation, float seconds, CancellationToken token = default)` | Waits for the operation, giving up after `seconds` of real time with a `TimeoutException`. The load goes on. |
+| `public static void GetScenes(SceneSet set, List<Scene> result)` | The loaded scenes of the set (includes first). Scenes still loading are left out. |
+| `public static void GetRootObjects(SceneSet set, List<GameObject> result)` | The root objects of every loaded scene of the set. |
+| `public static T FindInSet<T>(SceneSet set) where T : Component` | The first component of type in the loaded scenes of the set, inactive objects included. Null if none. |
+| `public static void FindAllInSet<T>(SceneSet set, List<T> result) where T : Component` | Every component of type in the loaded scenes of the set, inactive objects included. |
+| `public static bool MoveToSet(GameObject target, SceneSet set)` | Moves a root object into the set's active scene (or its first loaded scene), so it unloads with the set. Returns false if no scene of the set is loaded. |
+| `public static WorldState WorldState` | What changed in the world and survives streaming: the state of every `PersistentObject` whose scene was unloaded, the objects destroyed during play, and your own values by key. In memory only: write it to a save file with `CaptureWorldState`. |
+| `public static string CaptureWorldState()` | Stores the state of every `PersistentObject` in the loaded scenes, then returns the whole world state as JSON, for a save file next to `StackrState`. |
+| `public static void RestoreWorldState(string json)` | Replaces the world state with one written by `CaptureWorldState` and applies it to the persistent objects of the loaded scenes at once; scenes loaded later pick it up as they load. Call it before `RestoreState`: an object destroyed by the previous state cannot come back once its scene loaded. |
+| `public static StackrState CaptureState(bool includePersistent = false)` | Captures the loaded sets and scenes, for a save file. Persistent sets are left out unless `includePersistent`: they are loaded at start anyway. |
+| `public static StackrOperation RestoreState(StackrState state)` | Makes the loaded sets and scenes match a saved state: what the save does not list is unloaded (except persistent sets), what it lists is loaded, and what both share does not move. Unknown set ids are reported and skipped. |
+| `public static SceneSet Find(string idOrName)` | Finds a Scene Set by id or by name: sets in memory first, then the catalog of Project Settings > Stackr. |
+| `public static TransitionOperation SwitchTo(SceneSet to, StackrTransition transition)` | Fades out, replaces every non-persistent set with `to` (showing the Loading Screen if the transition asks for it), then fades back in. A null transition uses the default of Project Settings > Stackr. |
+| `public static TransitionOperation Load(SceneSet set, StackrTransition transition)` | Fades out, loads the set, then fades back in. |
+| `public static TransitionOperation Transition(StackrTransition transition, Func<StackrOperation> request)` | Wraps any request in a transition: `request` runs once the screen is covered. |
 | `public static bool IsTransitioning` | True while a transition plays. |
 
 ### SceneSet
@@ -1793,7 +2008,7 @@ public sealed class SceneSet : ScriptableObject
 | `public SceneReference[] m_scenes` | The scenes of the set. They load in this order, and scenes shared with another loaded set are never loaded twice. |
 | `public int m_activeScene` | Index of the scene made active once the set is loaded (lighting, new objects). -1 keeps the current active scene. |
 | `public SceneSet[] m_includes` | Other sets loaded with this one, before its own scenes: a shared terrain, the level's audio, a lighting set. Shared includes load once. |
-| `public bool m_persistent` | Persistent sets (a core scene with the player, managers and UI) are kept loaded by Adder.SwitchTo and Adder.UnloadAll. |
+| `public bool m_persistent` | Persistent sets (a core scene with the player, managers and UI) are kept loaded by Stackr.SwitchTo and Stackr.UnloadAll. |
 | `public LoadPriority m_priority` | Scenes of high priority sets load before the others when several wait. |
 | `public int Count` | Number of scene slots in the set. |
 | `public string Id` | A stable identifier, used to save which sets are loaded. Survives renames. |
@@ -1802,14 +2017,14 @@ public sealed class SceneSet : ScriptableObject
 | `public bool Contains(string path)` | True if the set lists the scene at `path` (its includes not counted). |
 | `public void CollectScenes(List<string> result)` | Every scene path the set loads, includes first (deepest first), without duplicates. Include cycles are ignored and at most `MaxIncludes` sets are visited. |
 | `public List<SceneSet> CollectSets()` | This set and every set it includes, directly or not, in discovery order. |
-| `public static SceneSet Create(string name, params string[] scenePaths)` | Builds a set at runtime, for scenes chosen by code. |
+| `public static SceneSet Create(string name, params string[] scenePaths)` | Builds a set at runtime, for scenes chosen by code. Its name is its id, so saves find it again. |
 
 ### SceneReference
 
 A reference to a scene asset that survives renames and moves. The editor stores the scene's GUID and keeps its path up to date; players use the path, refreshed before every build.
 
 ```csharp
-public sealed class SceneReference : IEquatable<SceneReference>
+public sealed class SceneReference : IEquatable<SceneReference>, ISerializationCallbackReceiver
 ```
 
 | Member | Description |
@@ -1824,12 +2039,12 @@ public sealed class SceneReference : IEquatable<SceneReference>
 | `public bool Equals(SceneReference other)` | True if both point to the same scene path. |
 | `public static implicit operator string(SceneReference reference)` | The scene's path, so a reference can be passed where a path is expected. |
 
-### AdderOperation
+### StackrOperation
 
-A request made to Adder: load, unload, preload or switch scene sets. Yield it in a coroutine, `await` it, subscribe to `Completed`, or poll `Progress` for a loading bar.
+A request made to Stackr: load, unload, preload or switch scene sets. Yield it in a coroutine, `await` it, subscribe to `Completed`, or poll `Progress` for a loading bar.
 
 ```csharp
-public sealed class AdderOperation : CustomYieldInstruction
+public sealed class StackrOperation : CustomYieldInstruction
 ```
 
 | Member | Description |
@@ -1837,10 +2052,25 @@ public sealed class AdderOperation : CustomYieldInstruction
 | `public bool IsDone` | True once every scene of the request reached its goal, or a later request changed that goal. |
 | `public float Duration` | Seconds from the request to its completion (or until now while it runs). |
 | `public bool HasFailed` | True if a scene could not be loaded (missing, or not in the build). |
+| `public IReadOnlyList<string> FailedScenes` | The scenes that could not be loaded, once the operation is done. |
 | `public float Progress` | From 0 to 1. |
 | `public SceneSet Set` | The set this request loads (or preloads), if any. |
 | `public SceneSet ReleasedSet` | The set this request unloads, if any. |
-| `public event Action<AdderOperation> Completed` | Raised once, when the operation is done. Subscribing to a done operation calls the handler right away. |
+| `public event Action<StackrOperation> Completed` | Raised once, when the operation is done. Subscribing to a done operation calls the handler right away. |
+
+### SceneGate
+
+Holds a scene back: its load does not count as done (and transitions stay covered) until every ready gate is released, and it does not unload until every unload gate is released. Get one from `DelayReady` or `DelayUnload`; release it once, with `Release` or `using`.
+
+```csharp
+public sealed class SceneGate : IDisposable
+```
+
+| Member | Description |
+|---|---|
+| `public bool IsReleased` | True once released (or if the scene was not tracked by Stackr). |
+| `public void Release()` | Lets the scene go on. Calling it again does nothing. |
+| `public void Dispose()` | Same as `Release`. |
 
 ### LoadPriority
 
@@ -1858,7 +2088,7 @@ public enum LoadPriority
 
 ### SceneState
 
-Where a scene is in its life, as Adder sees it.
+Where a scene is in its life, as Stackr sees it.
 
 ```csharp
 public enum SceneState
@@ -1872,12 +2102,12 @@ public enum SceneState
 | `Loaded` | In memory, its objects created. |
 | `Unloading` | Being unloaded. |
 
-### AdderSettings
+### StackrSettings
 
-How Adder schedules loads and unloads. Change them through `Settings`.
+How Stackr schedules loads and unloads. Change them through `Settings`.
 
 ```csharp
-public sealed class AdderSettings
+public sealed class StackrSettings
 ```
 
 | Member | Description |
@@ -1885,9 +2115,10 @@ public sealed class AdderSettings
 | `public int m_maxConcurrentLoads` | Scene loads in flight at the same time. Unity integrates scenes one by one on the main thread, so more than 2 rarely helps. |
 | `public bool m_unloadBeforeLoad` | Wait for unloads to finish before loading new scenes, so the old and the new level are never in memory together. |
 | `public bool m_unloadUnusedAssets` | Release textures, meshes and clips nothing uses any more once a batch of unloads is over (one pass, not one per scene). |
-| `public ThreadPriority m_loadingPriority` | Application.backgroundLoadingPriority while Adder is busy. High loads faster but costs more frame time: use it behind a loading screen. |
+| `public ThreadPriority m_loadingPriority` | Application.backgroundLoadingPriority while Stackr is busy. High loads faster but costs more frame time: use it behind a loading screen. |
 | `public int m_zonesPerFrame` | Streaming Zones checked per frame. Zones are checked in turn, so the cost stays flat however many there are. |
 | `public int m_maxStreamedZones` | Most Streaming Zones holding their set at once (0: no limit). Past it, the zones closest to a source win: memory stays bounded however the player moves. |
+| `public int m_memoryBudgetMB` | Memory Unity may use before streaming gives back the farthest zones, in MB (0: no limit). Zones a source stands in always stay. Checked twice a second. |
 | `public bool m_mergeLightProbes` | Merge the light probes of the loaded scenes once a batch of loads and unloads is over (LightProbes.TetrahedralizeAsync). Without it, moving objects are lit by the probes of the first scene only. |
 
 ## Components
@@ -1908,9 +2139,9 @@ public sealed class SceneSetLoader : MonoBehaviour
 | `public Mode m_mode` | Add the set to what is loaded, or replace every non-persistent set with it. |
 | `public bool m_unloadOnDisable` | Unload the set when this component is disabled or destroyed (Additive mode). |
 | `public bool m_showLoadingScreen` | Show the Loading Screen (a Loading Screen component must be enabled) until the set is loaded. |
-| `public AdderTransition m_transition` | Fade out, load, fade back in. Empty: no transition. The transition's own option decides whether the Loading Screen shows. |
+| `public StackrTransition m_transition` | Fade out, load, fade back in. Empty: no transition. The transition's own option decides whether the Loading Screen shows. |
 | `public UnityEvent m_onLoaded` | Raised once every scene of the set is loaded. |
-| `public AdderOperation Operation` | The request in flight or done, null before the first load (and until the screen is covered with a transition). |
+| `public StackrOperation Operation` | The request in flight or done, null before the first load (and until the screen is covered with a transition). |
 | `public TransitionOperation Transition` | The transition in flight or done, when the loader uses one. |
 | `public void Load()` | Loads the set (once: calling it again while the set is held does nothing). |
 | `public void Unload()` | Releases the set loaded by this component. |
@@ -1935,14 +2166,20 @@ public sealed class StreamingZone : MonoBehaviour
 | `public float m_loadDistance` | The set loads when a source comes this close to the box (0: only inside it). |
 | `public float m_unloadDistance` | The set unloads when every source is farther than this from the box. Keep it above the load distance. |
 | `public float m_minimumLoadedTime` | Keep the set loaded at least this long, in seconds, even if the source leaves at once: no load and unload over and over. |
+| `public StreamingLayer m_layer` | Optional shared distances. When set, the layer's distances replace the four above. |
+| `public float m_retryDelay` | After a load fails, try again this many seconds later while a source is in range. 0: never again. |
 | `public SceneSet m_proxySet` | Optional light stand-in of the zone (low detail meshes, impostors) shown from afar: loaded while a source is within Proxy Distance and the zone itself is not. |
 | `public float m_proxyDistance` | The proxy loads when a source comes this close to the box, and unloads past it plus the gap between the load and unload distances. At least the unload distance. |
 | `public UnityEvent m_onLoaded` | Raised once the zone's set is loaded. |
 | `public UnityEvent m_onUnloaded` | Raised when the zone gives its set back. |
-| `public static bool ShowAllGizmos` | Draw every zone's gizmos, not only the selected ones (the Adder overlay of the Scene view). |
+| `public static bool ShowAllGizmos` | Draw every zone's gizmos, not only the selected ones (the Stackr overlay of the Scene view). |
 | `public bool IsInRange` | True while a source is in range: the zone wants its set (see `HoldsSet`). |
 | `public bool HoldsSet` | True while the zone holds a load of its set (it may wait for its proxy to come in before releasing it). |
 | `public bool HoldsProxy` | True while the zone holds a load of its proxy set. |
+| `public float LoadDistance` | The load distance in use: the layer's if the zone has one, its own otherwise. |
+| `public float UnloadDistance` | The unload distance in use. |
+| `public float ProxyDistance` | The proxy distance in use. |
+| `public float MinimumLoadedTime` | The minimum loaded time in use, in seconds. |
 | `public Bounds WorldBounds` | The box in world space, including rotation and scale. |
 
 ### StreamingSource
@@ -1961,9 +2198,24 @@ public sealed class StreamingSource : MonoBehaviour
 | `public Vector3 Velocity` | Smoothed velocity, in metres per second. |
 | `public Vector3 PredictedPosition` | Where the source will be after `m_lookahead` seconds. |
 
+### StreamingLayer
+
+Distances shared by many Streaming Zones: terrain loads from far, props from near. A zone with a layer uses the layer's distances instead of its own, so changing the layer retunes every zone on it.
+
+```csharp
+public sealed class StreamingLayer : ScriptableObject
+```
+
+| Member | Description |
+|---|---|
+| `public float m_loadDistance` | Zones load when a source comes this close to their box. |
+| `public float m_unloadDistance` | Zones unload when every source is farther than this. Keep it above the load distance. |
+| `public float m_proxyDistance` | Far proxies load within this distance. At least the unload distance. |
+| `public float m_minimumLoadedTime` | Zones stay loaded at least this long, in seconds. |
+
 ### LoadingScreen
 
-A ready-made loading screen, drawn with UI Toolkit: a title, a progress bar, the percentage and a tip. It shows for the requests given to `Track` (or a Scene Set Loader with Show Loading Screen), so streaming in the background never brings it up. It fades in and out and stays a minimum time.
+A ready-made loading screen, drawn with UI Toolkit: a title, a progress bar, the percentage and a tip. It shows for the requests given to `Track` (or a Scene Set Loader with Show Loading Screen), so streaming in the background never brings it up. It fades in and out, stays a minimum time, and can wait for a key press once loading is over.
 
 ```csharp
 public sealed class LoadingScreen : MonoBehaviour
@@ -1971,27 +2223,32 @@ public sealed class LoadingScreen : MonoBehaviour
 
 | Member | Description |
 |---|---|
-| `public PanelSettings m_panelSettings` | UI Toolkit panel the screen is drawn on. Adder's default panel is assigned when the component is added. |
+| `public PanelSettings m_panelSettings` | UI Toolkit panel the screen is drawn on. Stackr's default panel is assigned when the component is added. |
 | `public string m_title` | The text above the bar. |
 | `public string[] m_tips` | One of these is shown under the bar, picked at random every time the screen appears. |
+| `public float m_tipInterval` | Show another tip every this many unscaled seconds while the screen is up. 0: one tip per load. |
 | `public Color m_background` | The colour of the screen. |
+| `public Texture2D m_backgroundImage` | Optional picture behind the screen, scaled to fill it (cropped to keep its aspect). |
 | `public Color m_accent` | The colour of the progress bar. |
 | `public Trigger m_trigger` | Which requests show the screen. |
 | `public float m_minimumDuration` | Keep the screen at least this long, in unscaled seconds, so a fast load does not flash it. |
 | `public float m_fadeDuration` | Fade in and out time, in unscaled seconds. |
+| `public bool m_waitForInput` | Once loading is over, keep the screen until a key, a click, a touch or a gamepad button is pressed. Transitions wait too. |
+| `public string m_continueText` | The text shown once loading is over, while waiting for a key press. |
 | `public bool m_dontDestroyOnLoad` | Keep this object (and the screen) alive when scenes are unloaded. Needs the object to be at the root of its scene. |
 | `public bool IsVisible` | True while the screen is visible, fading in or out. |
 | `public float Progress` | The progress shown, from 0 to 1. |
+| `public bool IsWaitingForInput` | True once loading is over while the screen waits for a key press (Wait For Input). |
 | `public static LoadingScreen Current` | The enabled loading screen, if any. |
-| `public static AdderOperation Track(AdderOperation operation)` | Shows the current loading screen until `operation` is done. Returns the operation. |
-| `public void Show(AdderOperation operation)` | Shows this screen until `operation` is done. |
+| `public static StackrOperation Track(StackrOperation operation)` | Shows the current loading screen until `operation` is done. Returns the operation. |
+| `public void Show(StackrOperation operation)` | Shows this screen until `operation` is done. |
 | `public void HideImmediately()` | Hides the screen at once, without fading (a transition covers it first). |
 
 **LoadingScreen.Trigger** (enum):  `TrackedRequests`, `EveryLoad`
 
 ### LoadingProgress
 
-Connects a loading screen to Adder without code: shows it while scenes load, fills a bar with the progress, hides it once everything is settled.
+Connects a loading screen to Stackr without code: shows it while scenes load, fills a bar with the progress, hides it once everything is settled.
 
 ```csharp
 public sealed class LoadingProgress : MonoBehaviour
@@ -1999,14 +2256,14 @@ public sealed class LoadingProgress : MonoBehaviour
 
 | Member | Description |
 |---|---|
-| `public UnityEvent m_onStarted` | Called when Adder starts loading or unloading. Show the loading screen here. |
+| `public UnityEvent m_onStarted` | Called when Stackr starts loading or unloading. Show the loading screen here. |
 | `public ProgressEvent m_onProgress` | Called every frame while busy, with the progress from 0 to 1. Connect a Slider or an Image fill amount. |
 | `public UnityEvent m_onFinished` | Called once every scene is settled. Hide the loading screen here. |
 | `public float m_minimumDuration` | Keep the screen at least this long, in unscaled seconds, so a fast load does not flash it. |
 
 ### SceneEvents
 
-Unity Events for the scene this object is in: when Adder finished loading a set that contains it (every scene of the set is there, cross-scene references resolve), and right before Adder unloads it (its objects still exist: save their state, stop sounds).
+Unity Events for the scene this object is in: when Stackr finished loading a set that contains it (every scene of the set is there, cross-scene references resolve), and right before Stackr unloads it (its objects still exist: save their state, stop sounds).
 
 ```csharp
 public sealed class SceneEvents : MonoBehaviour
@@ -2014,20 +2271,20 @@ public sealed class SceneEvents : MonoBehaviour
 
 | Member | Description |
 |---|---|
-| `public UnityEvent m_onSetLoaded` | Adder finished loading a set that contains this scene: every scene of the set is loaded. |
-| `public UnityEvent m_onSceneUnloading` | Adder is about to unload this scene. Its objects still exist. |
+| `public UnityEvent m_onSetLoaded` | Stackr finished loading a set that contains this scene: every scene of the set is loaded. |
+| `public UnityEvent m_onSceneUnloading` | Stackr is about to unload this scene. Its objects still exist. |
 
-### AdderDebugOverlay
+### StackrDebugOverlay
 
-A small panel over the game with what Adder is doing: the scenes and their states, the streaming zones, the counters and the memory in use. For development builds and consoles, where Adder Studio is not there. Toggle it with a key or `Visible`.
+A small panel over the game with what Stackr is doing: the scenes and their states, the streaming zones, the counters and the memory in use. For development builds and consoles, where Stackr Studio is not there. Toggle it with a key or `Visible`.
 
 ```csharp
-public sealed class AdderDebugOverlay : MonoBehaviour
+public sealed class StackrDebugOverlay : MonoBehaviour
 ```
 
 | Member | Description |
 |---|---|
-| `public PanelSettings m_panelSettings` | UI Toolkit panel the overlay is drawn on. Adder's default panel is assigned when the component is added. |
+| `public PanelSettings m_panelSettings` | UI Toolkit panel the overlay is drawn on. Stackr's default panel is assigned when the component is added. |
 | `public bool m_visible` | Shown when the game starts. The toggle key shows and hides it afterwards. |
 | `public Corner m_corner` | The corner of the screen the overlay sits in. |
 | `public ToggleKey m_toggleKey` | Key that shows and hides the overlay. |
@@ -2039,31 +2296,42 @@ public sealed class AdderDebugOverlay : MonoBehaviour
 | `public string Text` | The text shown, refreshed every `m_refreshInterval` seconds while visible. |
 | `public void Refresh()` | Rebuilds the text now. |
 
-**AdderDebugOverlay.Corner** (enum):  `TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`
+**StackrDebugOverlay.Corner** (enum):  `TopLeft`, `TopRight`, `BottomLeft`, `BottomRight`
 
-**AdderDebugOverlay.ToggleKey** (enum):  `None`, `F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12`, `BackQuote`
+**StackrDebugOverlay.ToggleKey** (enum):  `None`, `F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12`, `BackQuote`
 
 ## Transitions
 
-### AdderTransition
+### StackrTransition
 
-How a scene change looks: fade to a colour, optionally show the Loading Screen while the scenes load, then fade back. Create one with Assets > Create > Adder > Transition, or `Fade` from code.
+How a scene change looks: cover the screen (a fade, a wipe or a closing circle), optionally show the Loading Screen while the scenes load, then uncover it. Create one with Assets > Create > Stackr > Transition, or `Fade`, `Wipe` and `Circle` from code.
 
 ```csharp
-public sealed class AdderTransition : ScriptableObject
+public sealed class StackrTransition : ScriptableObject
 ```
 
 | Member | Description |
 |---|---|
-| `public Color m_color` | The colour the screen fades to. |
-| `public float m_fadeOutDuration` | Seconds to fade out (to the colour), in unscaled time. |
-| `public float m_fadeInDuration` | Seconds to fade back in, in unscaled time. |
-| `public bool m_smooth` | Smooth the fades (ease in and out) instead of a linear fade. |
-| `public bool m_showLoadingScreen` | Show the enabled Loading Screen between the fades. Without one, the screen stays the fade colour. |
+| `public Style m_style` | How the screen is covered: a fade, a wipe or a closing circle. |
+| `public WipeDirection m_direction` | For a wipe: the way the colour moves across the screen. |
+| `public Color m_color` | The colour that covers the screen. |
+| `public Texture2D m_image` | Optional picture shown at the centre of the cover, a logo for instance. |
+| `public float m_imageSize` | The largest share of the screen the picture may take, keeping its aspect. |
+| `public VisualTreeAsset m_content` | Optional UXML drawn over the cover, for a spinner or a custom layout. |
+| `public float m_fadeOutDuration` | Seconds to cover the screen, in unscaled time. |
+| `public float m_fadeInDuration` | Seconds to uncover the screen, in unscaled time. |
+| `public bool m_smooth` | Smooth the motion (ease in and out) instead of a linear one. |
+| `public bool m_showLoadingScreen` | Show the enabled Loading Screen while covered. Without one, the screen stays covered. |
 | `public float m_minimumDuration` | Stay covered at least this long, in unscaled seconds, even if the scenes load faster. |
 | `public bool m_pauseTime` | Pause the game (Time.timeScale = 0) while the screen is covered. |
-| `public static AdderTransition Fade(float fadeOut = 0.35f, float fadeIn = 0.35f, Color? color = null, bool showLoadingScreen = true)` | A fade made by code. |
-| `public float Ease(float t)` | Eased fade amount for a linear `t` between 0 and 1. |
+| `public static StackrTransition Fade(float fadeOut = 0.35f, float fadeIn = 0.35f, Color? color = null, bool showLoadingScreen = true)` | A fade made by code. |
+| `public static StackrTransition Wipe(WipeDirection direction = WipeDirection.Right, float wipeOut = 0.4f, float wipeIn = 0.4f, Color? color = null, bool showLoadingScreen = true)` | A wipe made by code: the colour slides across the screen towards `direction`, then slides away. |
+| `public static StackrTransition Circle(float close = 0.5f, float open = 0.5f, Color? color = null, bool showLoadingScreen = true)` | A circle made by code: it closes on the centre of the screen, then opens again. |
+| `public float Ease(float t)` | Eased cover amount for a linear `t` between 0 and 1. |
+
+**StackrTransition.Style** (enum):  `Fade`, `Wipe`, `Circle`
+
+**StackrTransition.WipeDirection** (enum):  `Left`, `Right`, `Up`, `Down`
 
 ### TransitionOperation
 
@@ -2077,10 +2345,10 @@ public sealed class TransitionOperation : CustomYieldInstruction
 |---|---|
 | `public Phase CurrentPhase` | Where the transition is: fading out, changing the scenes, fading in, done. |
 | `public bool IsDone` | True once the screen is uncovered again. |
-| `public AdderOperation Request` | The scene request, null until the screen is covered. |
-| `public AdderTransition Transition` | The transition asset played. |
+| `public StackrOperation Request` | The scene request, null until the screen is covered. |
+| `public StackrTransition Transition` | The transition asset played. |
 | `public float Progress` | Progress of the scene request, from 0 to 1 (1 once it is done, while fading back in). |
-| `public float Cover` | How covered the screen is, from 0 (game visible) to 1 (fade colour). |
+| `public float Cover` | How covered the screen is, from 0 (game visible) to 1 (fully covered), whatever the style. |
 | `public event Action<TransitionOperation> Completed` | Raised once the transition is over. Subscribing to a finished transition calls the handler right away. |
 
 **TransitionOperation.Phase** (enum):  `Waiting`, `FadingOut`, `Loading`, `RevealingScreen`, `CoveringScreen`, `FadingIn`, `Done`
@@ -2092,7 +2360,7 @@ public sealed class TransitionOperation : CustomYieldInstruction
 A reference to an object that may live in another scene. Unity cannot serialize those, so the reference stores the target's `SceneObjectId` and resolves it while the target's scene is loaded. In the inspector it is an object field: drag any object from any open scene. public CrossSceneReference<Door> m_exitDoor; if (m_exitDoor.TryGet(out var door)) door.Open(); m_exitDoor.WhenAvailable(door => door.Open());
 
 ```csharp
-public class CrossSceneReference
+public class CrossSceneReference : ISerializationCallbackReceiver
 ```
 
 | Member | Description |
@@ -2153,50 +2421,115 @@ public static class SceneObjects
 | `public static bool TryGet(string id, out SceneObjectId found)` | Finds the object with the id `id` in the loaded scenes. Returns false if none has it. |
 | `public static void WhenAvailable(string id, Action<GameObject> callback)` | Calls `callback` with the object now if it is available, or as soon as it is. |
 
+## World state
+
+### WorldState
+
+What changed in the world, kept in memory while scenes stream in and out: the state of every `PersistentObject` whose scene was unloaded, the objects destroyed during play, and your own values by key. Reach it with `WorldState`. Stackr.WorldState.Set("quest.bridge", new BridgeQuest { m_step = 2 }); if (Stackr.WorldState.TryGet<BridgeQuest>("quest.bridge", out var quest)) Debug.Log(quest.m_step);
+
+```csharp
+public sealed class WorldState
+```
+
+| Member | Description |
+|---|---|
+| `public int Count` | The number of values stored with `Set(string, string)`. |
+| `public int ObjectCount` | The number of persistent objects whose state is remembered. |
+| `public int DestroyedCount` | The number of objects remembered as destroyed. |
+| `public event Action Changed` | Raised when the content changes (a value, an object's state, a destroyed object, a clear or a load). |
+| `public void Set(string key, string value)` | Stores a text value under `key`, replacing the previous one. A null value removes it. |
+| `public void Set<T>(string key, T value)` | Stores a [Serializable] class or struct under `key`, as JSON (JsonUtility). |
+| `public string Get(string key)` | The text value stored under `key`, or null. |
+| `public T Get<T>(string key, T fallback)` | The value stored under `key`, or `fallback` if there is none. |
+| `public bool TryGet(string key, out string value)` | Finds the text value stored under `key`. |
+| `public bool TryGet<T>(string key, out T value)` | Reads the value stored under `key` with `Set{T}(string, T)`. |
+| `public bool Has(string key)` | True if a value is stored under `key`. |
+| `public bool Remove(string key)` | Removes the value stored under `key`. Returns false if there was none. |
+| `public bool IsDestroyed(string objectId)` | True if the object with this Scene Object Id was destroyed during play and stays destroyed. |
+| `public bool HasObject(string objectId)` | True if the state of the object with this Scene Object Id is remembered. |
+| `public void MarkDestroyed(string objectId)` | Remembers the object with this Scene Object Id as destroyed: it is destroyed again each time its scene loads. |
+| `public bool Forget(string objectId)` | Forgets what is remembered about the object with this Scene Object Id (its state, or that it was destroyed): it comes back as the scene has it the next time its scene loads. |
+| `public void Clear()` | Forgets everything: values, object states and destroyed objects. |
+| `public void GetKeys(List<string> result)` | Every key stored with `Set(string, string)`. |
+| `public string ToJson()` | The whole state as JSON, for a save file. |
+| `public void FromJson(string json)` | Replaces the whole state with one written by `ToJson`. Null or empty clears it. |
+
+### PersistentObject
+
+Keeps this object as the player left it when its scene streams out and back in: active or not, where it is, destroyed or not, and the state of every `IPersistentState` on it. No code needed for opened doors (moved or hidden), picked-up items (hidden or destroyed) and killed enemies (destroyed).
+
+```csharp
+public sealed class PersistentObject : MonoBehaviour
+```
+
+| Member | Description |
+|---|---|
+| `public bool m_saveActive` | Remember whether the object is active (picked-up items, opened gates you hide). |
+| `public bool m_saveTransform` | Remember the local position, rotation and scale (pushed crates, swung doors). |
+| `public bool m_rememberDestroyed` | When the object is destroyed during play, destroy it again each time its scene loads. |
+| `public bool m_saveComponents` | Capture and restore every component on this object that implements `IPersistentState`. |
+| `public string Id` | The Scene Object Id the state is stored under. |
+| `public void Capture()` | Stores the object's state now, without waiting for its scene to unload. |
+| `public void Forget()` | Forgets what is remembered about this object: it comes back as the scene has it next time. |
+
+### IPersistentState
+
+Implement it on a MonoBehaviour next to a `PersistentObject` to keep your own state while its scene streams out and back in: a door's open state, a chest's content, an enemy's health. `CaptureState` runs right before the scene unloads; `RestoreState` runs when the scene loads again, after Awake and before Start. public string CaptureState() => JsonUtility.ToJson(new DoorState { m_open = _open }); public void RestoreState(string state) => SetOpen(JsonUtility.FromJson<DoorState>(state).m_open);
+
+```csharp
+public interface IPersistentState
+```
+
+| Member | Description |
+|---|---|
+| `string CaptureState()` | Returns the state to keep, as text (JSON with JsonUtility is a good fit). Null keeps nothing. |
+| `void RestoreState(string state)` | Applies a state returned by `CaptureState`. |
+
 ## Saves, settings and diagnostics
 
-### AdderState
+### StackrState
 
 Which sets and scenes are loaded, to write in a save file and restore later.
 
 ```csharp
-public sealed class AdderState
+public sealed class StackrState
 ```
 
 | Member | Description |
 |---|---|
 | `public string[] m_sets` | Ids of the loaded sets (`Id`). |
 | `public string[] m_scenes` | Paths of the single scenes loaded with `LoadScene`. |
+| `public string m_activeScene` | Path of the active scene when the state was captured. |
 | `public string ToJson()` | The state as JSON, for a save file. |
-| `public static AdderState FromJson(string json)` | Reads a state written by `ToJson`. |
+| `public static StackrState FromJson(string json)` | Reads a state written by `ToJson`. |
 
-### AdderProjectSettings
+### StackrProjectSettings
 
-Project-wide Adder settings, edited in Project Settings > Adder and stored in a Resources folder so players read them too: scheduling defaults, the boot set loaded at start, the panel transitions draw on, and the catalog of every Scene Set (so saves can find sets by id in a build).
+Project-wide Stackr settings, edited in Project Settings > Stackr and stored in a Resources folder so players read them too: scheduling defaults, the boot set loaded at start, the panel transitions draw on, and the catalog of every Scene Set (so saves can find sets by id in a build).
 
 ```csharp
-public sealed class AdderProjectSettings : ScriptableObject
+public sealed class StackrProjectSettings : ScriptableObject
 ```
 
 | Member | Description |
 |---|---|
 | `public const string ResourceName` | The name the settings asset is loaded by, from a Resources folder. |
 | `public const string DefaultAssetPath` | Where the editor creates the settings asset. |
-| `public AdderSettings m_scheduling` | Defaults of Adder.Settings when the game starts. |
+| `public StackrSettings m_scheduling` | Defaults of Stackr.Settings when the game starts. |
 | `public SceneSet m_bootSet` | The persistent set with the player, cameras, managers and UI. Loaded when the game starts if Load Boot Set On Start is on. |
 | `public bool m_loadBootSetOnStart` | Load the boot set when the game starts, in players and in Play Mode. Press Play from any level scene: the boot set comes with it. |
 | `public PanelSettings m_panelSettings` | UI Toolkit panel used by transitions (fades) and by default by Loading Screens. |
-| `public AdderTransition m_defaultTransition` | Transition used by Scene Set Loaders and Adder.SwitchTo(set, transition: null) when they ask for the default one. |
-| `public SceneSet[] m_catalog` | Every Scene Set of the project, kept up to date by the editor. Lets Adder.Find and saves resolve sets in a build. |
-| `public static AdderProjectSettings Instance` | The settings asset, or null if the project has none (Project Settings > Adder creates it). |
-| `public static AdderSettings CreateRuntimeSettings()` | A copy of the project's scheduling defaults, or the built-in defaults. |
+| `public StackrTransition m_defaultTransition` | Transition used by Scene Set Loaders and Stackr.SwitchTo(set, transition: null) when they ask for the default one. |
+| `public SceneSet[] m_catalog` | Every Scene Set of the project, kept up to date by the editor. Lets Stackr.Find and saves resolve sets in a build. |
+| `public static StackrProjectSettings Instance` | The settings asset, or null if the project has none (Project Settings > Stackr creates it). |
+| `public static StackrSettings CreateRuntimeSettings()` | A copy of the project's scheduling defaults, or the built-in defaults. |
 
-### AdderStats
+### StackrStats
 
-Counters and the recent event log of the scheduler, shown in the Live tab of Adder Studio. Recording allocates nothing: the log is a fixed ring of `LogCapacity` entries.
+Counters and the recent event log of the scheduler, shown in the Live tab of Stackr Studio. Recording allocates nothing: the log is a fixed ring of `LogCapacity` entries.
 
 ```csharp
-public sealed class AdderStats
+public sealed class StackrStats
 ```
 
 | Member | Description |
@@ -2207,35 +2540,35 @@ public sealed class AdderStats
 | `public int Failures` | Scenes that could not be loaded. |
 | `public int Cleanups` | Times unused assets were released. |
 | `public int LightProbeMerges` | Light probe merges started (`m_mergeLightProbes`). |
-| `public int PeakLoaded` | Most scenes held loaded through Adder at the same time. |
+| `public int PeakLoaded` | Most scenes held loaded through Stackr at the same time. |
 | `public float LastLoadMilliseconds` | Duration of the last scene load, in milliseconds. |
 | `public float AverageLoadMilliseconds` | Average duration of a scene load, in milliseconds. |
 | `public float LastRequestMilliseconds` | Duration of the last completed request (load, unload or switch), in milliseconds. |
 | `public float LastCleanupMilliseconds` | Duration of the last `Resources.UnloadUnusedAssets`, in milliseconds. |
-| `public void CopyLog(List<AdderEvent> result)` | Copies the log, newest first. |
+| `public void CopyLog(List<StackrEvent> result)` | Copies the log, newest first. |
 
-### AdderEvent
+### StackrEvent
 
 One entry of the event log: a scene loaded or unloaded, a failure, an asset cleanup.
 
 ```csharp
-public readonly struct AdderEvent
+public readonly struct StackrEvent
 ```
 
 | Member | Description |
 |---|---|
 | `public readonly double m_time` | When it finished, in `Time.realtimeSinceStartupAsDouble` seconds. |
-| `public readonly AdderEventKind m_kind` | What happened. |
+| `public readonly StackrEventKind m_kind` | What happened. |
 | `public readonly string m_path` | The scene's path, null for a cleanup or a light probe merge. |
 | `public readonly float m_milliseconds` | How long it took, in milliseconds. |
-| `public AdderEvent(double time, AdderEventKind kind, string path, float milliseconds)` | An entry of the log. |
+| `public StackrEvent(double time, StackrEventKind kind, string path, float milliseconds)` | An entry of the log. |
 
-### AdderEventKind
+### StackrEventKind
 
 What happened to a scene, for the event log.
 
 ```csharp
-public enum AdderEventKind
+public enum StackrEventKind
 ```
 
 | Member | Description |
@@ -2250,7 +2583,7 @@ public enum AdderEventKind
 
 ### ISceneBackend
 
-What Adder uses to load and unload scenes. The default backend wraps `SceneManager`; implement this to load scenes from Addressables or asset bundles, and install it with `SetBackend`.
+What Stackr uses to load and unload scenes. The default backend wraps `SceneManager`; implement this to load scenes from Addressables or asset bundles, and install it with `SetBackend`.
 
 ```csharp
 public interface ISceneBackend
@@ -2258,7 +2591,7 @@ public interface ISceneBackend
 
 | Member | Description |
 |---|---|
-| `int LoadedSceneCount` | Scenes loaded right now, all sources included. Adder never unloads the last one. |
+| `int LoadedSceneCount` | Scenes loaded right now, all sources included. Stackr never unloads the last one. |
 | `bool IsLoaded(string path)` | True if the scene is loaded. |
 | `ISceneHandle Load(string path)` | Starts loading a scene additively. Returns null if the scene cannot be loaded. |
 | `ISceneHandle Unload(string path)` | Starts unloading a scene. Returns null if the scene is not loaded. |
@@ -2305,7 +2638,7 @@ public interface IPreloadHandle : ISceneHandle
 
 ### AddressablesSceneBackend
 
-Loads scenes from Addressables. Mark your scenes Addressable (their default address is their path, which is what Scene Sets use), then install the backend before the first request: Adder.SetBackend(new AddressablesSceneBackend()); Scenes that are not Addressable still load from the build's scene list.
+Loads scenes from Addressables. Mark your scenes Addressable (their default address is their path, which is what Scene Sets use), then install the backend before the first request: Stackr.SetBackend(new AddressablesSceneBackend()); Scenes that are not Addressable still load from the build's scene list.
 
 ```csharp
 public sealed class AddressablesSceneBackend : IPreloadSceneBackend
@@ -2325,14 +2658,14 @@ public sealed class AddressablesSceneBackend : IPreloadSceneBackend
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/faq.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/faq.md -->
 
 # FAQ
 
-## Do I need Adder for a simple game (a menu and a few levels)?
+## Do I need Stackr for a simple game (a menu and a few levels)?
 
 Not strictly, but it still helps: a persistent boot set keeps the player and the UI between levels without
-`DontDestroyOnLoad`, `Adder.SwitchTo(level, fade)` changes level behind a fade in one line, and pressing Play from any
+`DontDestroyOnLoad`, `Stackr.SwitchTo(level, fade)` changes level behind a fade in one line, and pressing Play from any
 level scene brings the boot set with it. Each level can be a set with a single scene.
 
 ## Do I have to split my levels into several scenes?
@@ -2343,26 +2676,26 @@ levels (a terrain, a lighting setup), or an open world streamed in pieces.
 ## What is the difference between a scene and a Scene Set?
 
 A scene is a Unity file with objects. A Scene Set is an asset listing scenes loaded together, plus which one is active.
-Adder loads sets; the [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/concepts.md) page explains why.
+Stackr loads sets; the [Concepts](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/concepts.md) page explains why.
 
 ## Can two sets use the same scene?
 
-Yes, that is what Adder is for. The scene loads once and stays while any loaded set uses it.
+Yes, that is what Stackr is for. The scene loads once and stays while any loaded set uses it.
 
-## Does Adder work with Addressables? Asset bundles?
+## Does Stackr work with Addressables? Asset bundles?
 
-Addressables: yes, with the backend Adder ships (`Adder.SetBackend(new AddressablesSceneBackend())`), see
-[Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/scripting.md#addressables). Asset bundles or your own loader: implement `ISceneBackend`.
+Addressables: yes, with the backend Stackr ships (`Stackr.SetBackend(new AddressablesSceneBackend())`), see
+[Scripting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/scripting.md#addressables). Asset bundles or your own loader: implement `ISceneBackend`.
 
 ## Does it work with multiplayer?
 
-Adder loads scenes on the machine it runs on. Each player can be a Streaming Source (split screen, or the local
+Stackr loads scenes on the machine it runs on. Each player can be a Streaming Source (split screen, or the local
 players). For networked games, load the same sets on every machine through your networking library's messages;
-Adder does not synchronise scenes over the network itself.
+Stackr does not synchronise scenes over the network itself.
 
 ## Does it work on consoles, mobile and the web?
 
-Adder only uses Unity's `SceneManager` and UI Toolkit, available on every platform. The demo is tested as a Windows
+Stackr only uses Unity's `SceneManager` and UI Toolkit, available on every platform. The demo is tested as a Windows
 build; other platforms are not tested yet.
 
 ## Do baked lightmaps, NavMesh and occlusion culling work across additive scenes?
@@ -2370,15 +2703,15 @@ build; other platforms are not tested yet.
 These are Unity features stored per scene, and they work when scenes are loaded additively:
 
 - **Lightmaps**: open the scenes of a set together and bake (Window > Rendering > Lighting > Generate Lighting); each
-  scene keeps its part. Adder merges the light probes of the loaded scenes for you.
+  scene keeps its part. Stackr merges the light probes of the loaded scenes for you.
 - **NavMesh** (AI Navigation package): bake a NavMesh Surface per scene; the surfaces of loaded scenes are used
   together. Connect neighbouring chunks with NavMesh Links.
 - **Occlusion culling**: bake with all the scenes that are visible together open at once.
 
 ## What if my code calls `SceneManager.LoadScene` in Single mode?
 
-It unloads every scene, Adder's too. Adder notices, and loads again the scenes its sets still hold. Use
-`Adder.SwitchTo(level)` instead: it keeps persistent sets and only moves what differs.
+It unloads every scene, Stackr's too. Stackr notices, and loads again the scenes its sets still hold. Use
+`Stackr.SwitchTo(level)` instead: it keeps persistent sets and only moves what differs.
 
 ## Is it free?
 
@@ -2388,42 +2721,37 @@ stays with copies of the code (the `LICENSE.md` file of the package).
 ## How much does it cost per frame?
 
 A few microseconds: about 5 µs for the scheduler and 10 µs for streaming in the built demo, about 16 µs for a world of
-1000 zones. See [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/performance.md).
+1000 zones. See [Performance](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/performance.md).
 
 ## Why does my scene load in the editor but not in the built game?
 
-It is not in the build's scene list. See [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md).
+It is not in the build's scene list. See [Troubleshooting](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/Packages/com.nekuzaky.stackr/Documentation~/troubleshooting.md).
 
 ## Can I load scenes without Scene Sets?
 
-Yes: `Adder.LoadScene(path)` and `Adder.UnloadScene(path)`, reference counted like the scenes of sets.
+Yes: `Stackr.LoadScene(path)` and `Stackr.UnloadScene(path)`, reference counted like the scenes of sets.
 
 ## How do I know when a level is ready?
 
-`await Adder.Load(level)`, `yield return Adder.Load(level)`, the operation's `Completed` event, `Adder.SetLoaded`, or
+`await Stackr.Load(level)`, `yield return Stackr.Load(level)`, the operation's `Completed` event, `Stackr.SetLoaded`, or
 the **Scene Events** component in the level.
 
 ## Can I see what is loaded while playing?
 
-In the editor: **Adder Studio** (`Ctrl+Alt+S`), Live and Map tabs. In a development build: the **Adder Debug Overlay**
+In the editor: **Stackr Studio** (`Ctrl+Alt+S`), Live and Map tabs. In a development build: the **Stackr Debug Overlay**
 component, toggled with F3.
-
-## Can an AI assistant read this documentation?
-
-Yes. [`llms.txt`](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/llms.txt) at the root of the repository lists every page, and
-[`llms-full.txt`](https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/llms-full.txt) holds the whole documentation in one file to give to an assistant.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/Documentation~/troubleshooting.md -->
+<!-- Packages/com.nekuzaky.stackr/Documentation~/troubleshooting.md -->
 
 # Troubleshooting
 
 ## A scene loads in the editor but not in the player
 
-The scene is not in the build. Open Adder Studio > **Audit** and click **Add All To Build**, or use **Add To Build**
-in the Scene Set inspector. Adder warns about it before every build.
+The scene is not in the build. Open Stackr Studio > **Audit** and click **Add All To Build**, or use **Add To Build**
+in the Scene Set inspector. Stackr warns about it before every build.
 
 ## Nothing streams in
 
@@ -2442,8 +2770,8 @@ in the Scene Set inspector. Adder warns about it before every build.
 
 ## C# warns "Because this call is not awaited" (CS4014)
 
-Inside an `async` method, await every Adder request (`await Adder.Unload(set);`) or keep it in a variable
-(`var operation = Adder.Unload(set);`). Outside `async` methods, calling `Adder.Unload(set);` alone is fine.
+Inside an `async` method, await every Stackr request (`await Stackr.Unload(set);`) or keep it in a variable
+(`var operation = Stackr.Unload(set);`). Outside `async` methods, calling `Stackr.Unload(set);` alone is fine.
 
 ## A chunk loads and unloads over and over
 
@@ -2452,13 +2780,13 @@ Raise the gap between **Load Distance** and **Unload Distance**, and the **Minim
 ## The Loading Screen does not show
 
 It shows for requests given to `LoadingScreen.Track`, Scene Set Loaders with **Show Loading Screen**, and transitions
-with the option, so streaming never brings it up. Set **Trigger** to **Every Load** to show it whenever Adder is busy.
-It also needs **Panel Settings** (the inspector offers Adder's own).
+with the option, so streaming never brings it up. Set **Trigger** to **Every Load** to show it whenever Stackr is busy.
+It also needs **Panel Settings** (the inspector offers Stackr's own).
 
 ## Objects in additive scenes are lit wrong
 
 - Lighting settings (skybox, ambient, fog) come from the **active scene**: set the set's **Active Scene**.
-- Moving objects use light probes: leave **Merge Light Probes** on in Project Settings > Adder.
+- Moving objects use light probes: leave **Merge Light Probes** on in Project Settings > Stackr.
 
 ## The demo is pink
 
@@ -2475,36 +2803,132 @@ accept that the editor loads it fully (players behave correctly).
 The scene that holds the object is not loaded yet. Use `reference.WhenAvailable(callback)` instead of reading
 `Value` at start, and check the object has a **Scene Object Id**.
 
-## `await Adder.Load` never returns
+## `await Stackr.Load` never returns
 
-Awaiting continues in Adder's update: it needs Play Mode (or a player). In Edit Mode tools, use the operation's
+Awaiting continues in Stackr's update: it needs Play Mode (or a player). In Edit Mode tools, use the operation's
 `Completed` event or open the scenes with the editor menus.
 
 ## Play Mode without domain reload
 
-Adder resets itself when Play Mode starts, so **Enter Play Mode Options** with domain reload off are supported. Your
-own static handlers on `Adder` events must be removed when Play Mode ends, like any static event.
+Stackr resets itself when Play Mode starts, so **Enter Play Mode Options** with domain reload off are supported. Your
+own static handlers on `Stackr` events must be removed when Play Mode ends, like any static event.
 
 ## Errors about ScriptableSingleton or persistent objects on reload
 
 "ScriptableSingleton already exists" and "You may not pass in objects that are already persistent" come from Unity's
-overlay system on Unity 6, not from Adder. Deleting `Library/Build Profiles` sometimes clears them.
+overlay system on Unity 6, not from Stackr. Deleting `Library/Build Profiles` sometimes clears them.
 
 
 ---
 
-<!-- Packages/com.nekuzaky.adder/CHANGELOG.md -->
+<!-- Packages/com.nekuzaky.stackr/CHANGELOG.md -->
 
 # Changelog
 
 All notable changes to this package are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0-pre.1] - 2026-12-05
+
+### Added (performance and control)
+
+- **Memory budget** for streaming: past it, the farthest zones go and far ones stay out.
+- Far proxies are **simplified** (vertices closer than 1 m welded): far fewer vertices for the same silhouette.
+- **Scene gates**: `Stackr.DelayReady(scene)` holds a load (and its transition) until your scene is ready,
+  `Stackr.DelayUnload(scene)` holds an unload until you are done.
+- `AsAwaitable(token)` and `WithTimeout(seconds)` on requests.
+
+### Changed
+
+- **Adder is now Stackr.** The package is `com.nekuzaky.stackr`, the namespace `Nekuzaky.Stackr`, the static class
+  `Stackr` (`Stackr.Load(set)`), the menus **Tools > Stackr** and **Create > Stackr**, and every type that started
+  with `Adder` starts with `Stackr`. Script GUIDs are unchanged, so components and assets in your scenes keep working;
+  update your `using` lines and calls, and rename `Resources/AdderProjectSettings.asset` to
+  `StackrProjectSettings.asset`.
+
+### Added
+
+- **Far proxies generated for you**: Tools > Stackr > Generate Far Proxies For Selected Sets merges the meshes of a set
+  (2 m and larger, lowest LOD) into one mesh per material, in a proxy scene and set assigned to the zones that load it.
+  Split Scene Into Cells can do it for every cell.
+- **Streaming Layers**: shared load, unload and proxy distances for many zones.
+- Failed loads: `StackrOperation.FailedScenes`, the `Stackr.SceneFailed` event, and zones that try again after
+  **Retry Delay**.
+- Loaded content: `Stackr.GetScenes`, `GetRootObjects`, `FindInSet`, `FindAllInSet` and `MoveToSet`.
+- Transitions: **Wipe** and **Circle** styles besides Fade, an image or UXML content on the cover.
+- Loading Screen: **Wait For Input** ("press any key"), a background image, and tips that rotate.
+- Editor: drag scenes onto a set or onto Stackr Studio, Update From Open Scenes, Open and Add buttons in the Loader and
+  Zone inspectors, clickable rows in the Streaming and Live tabs with an event filter, a context menu and New Empty
+  Set in the Sets list, three new Audit checks, and Tools > Stackr > Import Build Scenes...
+
+### Fixed
+
+- A transition held by the Loading Screen could show the world before covering it again.
+- Fit To Set opens a closed set to measure it.
+
+## [0.7.0] - 2026-12-05
+
+### Added
+
+- **Tools > Stackr > Split Scene Into Cells...**: cuts a scene into a grid of scenes with their Scene Sets and Streaming
+  Zones, with a preview, a list of the references that would break, and the original scene left untouched.
+
+## [0.6.0] - 2026-12-04
+
+### Changed
+
+- What a Streaming Zone or an additive Scene Set Loader holds now belongs to it: `Unload`, `SwitchTo`, `UnloadAll`
+  and saves no longer take it away. A loader in Replace mode no longer unloads on disable.
+- `SwitchTo` and `RestoreState` leave exactly one reference on the sets they load.
+- A set made by `SceneSet.Create` has its name as id.
+- Saves record the active scene.
+- Stackr no longer links to web pages: documentation opens from the package, and the repository and support buttons
+  are gone.
+
+### Fixed
+
+- Addressables: the first loads failed when Addressables was not initialized yet. Tested with Addressables 2.9.1 in
+  the editor and in a Windows player.
+- Zones and trigger loaders left empty after `SwitchTo`, `UnloadAll` or a restore.
+- Set events missing or doubled after `SwitchTo`, `UnloadAll`, `RestoreState` and `Preload`.
+- A zone or loader given another set while holding one now releases the old one. A loader disabled during a fade out no
+  longer loads, and `On Loaded` is not raised on failure.
+- Scene Set ids are saved in the asset, and a duplicated set gets its own.
+- Scene and cross-scene references follow moved scenes in builds.
+- The Loading Screen and the debug overlay come back after their object is reactivated, and a second Loading Screen no
+  longer leaves none when disabled.
+- Pending cross-scene callbacks skip destroyed objects, and one that throws does not stop the others.
+- Editor: tools follow Scene Set includes, are guarded in Play Mode, follow undo, find inactive cross-scene targets,
+  remember what editor streaming opened, fit rotated zones, keep the active scene when the list changes, refresh
+  Stackr Studio, and can close a partly open set.
+
+## [0.5.1] - 2026-12-04
+
+### Fixed
+
+- Loading or switching to a preloaded set now consumes the preload: its scenes no longer stay in memory after the set
+  is unloaded.
+- A load that ends without its scene (a failed Addressables handle) is reported as a failure instead of a success,
+  and a failed preload no longer waits for ever.
+- An exception thrown by an event handler, a `Completed` handler or a transition's request is logged and no longer
+  blocks Stackr.
+- A transition whose request is already over no longer waits for ever for the Loading Screen.
+- Cross-scene reference events no longer keep subscribers from a previous play session when domain reload is off.
+- Quick Setup moves a scene to the top of the build only when there is a boot set, no longer saves a boot scene whose
+  changes you chose not to save, and says when it could not do everything.
+- The new identifier of a second prefab instance with a Scene Object Id is saved as an override, and prefab assets
+  and Prefab Mode no longer compete with the instances for identifiers.
+- The Scene view overlay stays filled after being collapsed or moved.
+
+### Changed
+
+- `package.json` declares `unityRelease`, and the third party notices and documentation links match the shipped files.
+
 ## [0.5.0] - 2026-12-01
 
 ### Changed
 
-- Adder now supports **Unity 6000.0** (Unity 6) and newer, instead of 6000.3. Tested on 6000.0.78f1 and 6000.3.13f1.
+- Stackr now supports **Unity 6000.0** (Unity 6) and newer, instead of 6000.3. Tested on 6000.0.78f1 and 6000.3.13f1.
 - The editor glyphs are PNG textures instead of SVG files, so the package no longer depends on the Vector Graphics
   module, which only exists from Unity 6000.3.
 
@@ -2536,7 +2960,7 @@ All notable changes to this package are documented here. The format follows
 
 ### Added
 
-- **Create > Adder > One Scene Set Per Selected Scene**: a set for each selected scene, for the chunks of a world.
+- **Create > Stackr > One Scene Set Per Selected Scene**: a set for each selected scene, for the chunks of a world.
 - Documentation: a complete [API reference](Documentation~/api.md) generated from the code, an
   [open world tutorial](Documentation~/tutorial-open-world.md), a [troubleshooting](Documentation~/troubleshooting.md)
   page, and a new index and getting started.
@@ -2544,16 +2968,16 @@ All notable changes to this package are documented here. The format follows
 
 ### Fixed
 
-- Leaving Play Mode could leave an `[Adder]` object behind ("Some objects were not cleaned up when closing the
-  scene"): a component shutting down after Adder's runner recreated it. Adder now stops at the very start of leaving
+- Leaving Play Mode could leave an `[Stackr]` object behind ("Some objects were not cleaned up when closing the
+  scene"): a component shutting down after Stackr's runner recreated it. Stackr now stops at the very start of leaving
   Play Mode.
-- The Streaming tab of Adder Studio no longer starts Adder's runtime to read a setting.
+- The Streaming tab of Stackr Studio no longer starts Stackr's runtime to read a setting.
 
 ### Changed
 
 - The code has no comments any more: the public API keeps a short summary for IntelliSense, everything else reads on
   its own.
-- README with a banner, GIFs of the demo and of Adder Studio, and new screenshots; a social preview image.
+- README with a banner, GIFs of the demo and of Stackr Studio, and new screenshots; a social preview image.
 
 ## [0.4.2] - 2026-11-30
 
@@ -2566,8 +2990,8 @@ All notable changes to this package are documented here. The format follows
 
 - `BenchmarkTests`: a 1000-zone world with proxies and four players costs about 16 µs per frame for streaming and
   4 µs for the scheduler, with or without a budget; streaming with proxies and a budget allocates nothing once stable.
-  The limits fail the tests if Adder gets several times slower.
-- `Tools/Smoke.ps1` reports the `Adder.Tick` and `Adder.Streaming` Profiler markers of the built demo at 60 fps:
+  The limits fail the tests if Stackr gets several times slower.
+- `Tools/Smoke.ps1` reports the `Stackr.Tick` and `Stackr.Streaming` Profiler markers of the built demo at 60 fps:
   5 µs and 10 µs on average, under 0.5 ms on every frame after start-up.
 - 113 EditMode and 17 PlayMode tests.
 
@@ -2584,7 +3008,7 @@ All notable changes to this package are documented here. The format follows
   finishing out of order, with and without a zone budget, five seeds. Every frame checks the holds, the budget, double
   loads and that no zone ever shows neither its set nor its proxy. Planted bugs in the proxy swap and the budget make
   it fail.
-- The same with real scenes in Play Mode, Adder's state compared with SceneManager every frame.
+- The same with real scenes in Play Mode, Stackr's state compared with SceneManager every frame.
 - The demo built as a Windows player (development and release) and run for 40 seconds: no error, every chunk and
   proxy streamed, the debug overlay present in development builds only (`Tools/Smoke.ps1`).
 - 109 EditMode and 17 PlayMode tests.
@@ -2597,22 +3021,22 @@ All notable changes to this package are documented here. The format follows
   within that distance and the zone is out of range; walking in or out, each side stays until the other is fully
   loaded, so no frame shows neither. `StreamingZone.HoldsSet` and `HoldsProxy`. Shown in purple on the Map and in the
   Scene view, "Proxy" in the Streaming tab.
-- **Zone budget**: `Adder.Settings.m_maxStreamedZones` bounds the zones holding their set at once; the closest win.
+- **Zone budget**: `Stackr.Settings.m_maxStreamedZones` bounds the zones holding their set at once; the closest win.
 - **Light probe merging**: the probes of additive scenes are merged (`LightProbes.TetrahedralizeAsync`) once per batch
   of loads and unloads, on by default (`m_mergeLightProbes`). Logged in the Live tab and counted in
-  `AdderStats.LightProbeMerges`.
-- **Adder Debug Overlay** component: scenes, zones, proxies, counters and memory over the game, toggled with a key
+  `StackrStats.LightProbeMerges`.
+- **Stackr Debug Overlay** component: scenes, zones, proxies, counters and memory over the game, toggled with a key
   (Input System or the Input Manager), removed from release builds by default.
 - **Hierarchy labels**: each scene row shows the Scene Sets containing it, and its state in Play Mode. Project
-  Settings > Adder > Show Sets In Hierarchy.
-- `Adder.IsReady(set)`: true once every scene of the set and its includes is loaded.
+  Settings > Stackr > Show Sets In Hierarchy.
+- `Stackr.IsReady(set)`: true once every scene of the set and its includes is loaded.
 - The demo shows every chunk from afar through a proxy and uses the Debug Overlay (F3).
 
 ### Changed
 
 - Streaming Zone events: On Unloaded fires when the zone actually releases its set (after its proxy is in, if it has
   one).
-- The demo's own overlay script is replaced by the Adder Debug Overlay.
+- The demo's own overlay script is replaced by the Stackr Debug Overlay.
 
 ## [0.3.1] - 2026-11-30
 
@@ -2624,7 +3048,7 @@ Found by looking at every window in a real editor.
 - Scene Set panel (inspector and Studio): the Scenes and Behaviour titles were drawn twice and the scene list started
   folded; list elements were labelled with the scene's GUID.
 - A stylesheet warning on every domain reload (`:last-child` does not exist in USS).
-- Adder Studio in a narrow window: the tabs keep their icons and drop their names, the set's name ends with an
+- Stackr Studio in a narrow window: the tabs keep their icons and drop their names, the set's name ends with an
   ellipsis instead of going under the Open buttons.
 - The Map drew every zone's rings into a grid: only the zones in range and the selected one show them.
 - The Streaming tab lists zones by name in Play Mode, and the Live progress bar is empty when idle.
@@ -2636,42 +3060,42 @@ Found by looking at every window in a real editor.
 
 - **Includes**: a Scene Set can include other sets (shared terrain, audio, lighting), loaded before its own scenes and
   reference counted like them. Cycles are ignored. Releasing a set gives back exactly what its load took.
-- **Priorities**: `LoadPriority` on sets and requests (`Adder.Load(set, LoadPriority.High)`); high priority scenes
+- **Priorities**: `LoadPriority` on sets and requests (`Stackr.Load(set, LoadPriority.High)`); high priority scenes
   load first.
-- **Preloading**: `Adder.Preload`, `Activate`, `CancelPreload`, `IsPreloaded`, and the new `SceneState.Ready`. Backends
+- **Preloading**: `Stackr.Preload`, `Activate`, `CancelPreload`, `IsPreloaded`, and the new `SceneState.Ready`. Backends
   opt in with `IPreloadSceneBackend`.
-- **Transitions**: `AdderTransition` assets (fade colour and durations, Loading Screen between the fades, minimum
-  duration, pause), `Adder.SwitchTo(set, transition)`, `Adder.Load(set, transition)`, `Adder.Transition(...)`, and a
+- **Transitions**: `StackrTransition` assets (fade colour and durations, Loading Screen between the fades, minimum
+  duration, pause), `Stackr.SwitchTo(set, transition)`, `Stackr.Load(set, transition)`, `Stackr.Transition(...)`, and a
   Transition field on Scene Set Loaders. `TransitionOperation` can be yielded or awaited.
-- **await** on `AdderOperation` and `TransitionOperation`.
-- **Events**: `Adder.SetLoaded`, `SetUnloaded`, `SceneUnloading` (before an unload), and the **Scene Events** component.
+- **await** on `StackrOperation` and `TransitionOperation`.
+- **Events**: `Stackr.SetLoaded`, `SetUnloaded`, `SceneUnloading` (before an unload), and the **Scene Events** component.
 - **Cross-scene references**: `CrossSceneReference<T>`, the **Scene Object Id** component, `SceneObjects` lookups,
   and an inspector field that accepts objects from any open scene.
-- **Project Settings > Adder**: scheduling defaults, a **boot set** loaded at start (press Play from any scene), the
+- **Project Settings > Stackr**: scheduling defaults, a **boot set** loaded at start (press Play from any scene), the
   panel transitions draw on, a default transition, and a catalog of every set kept up to date.
-- **Saves**: `Adder.CaptureState`, `RestoreState`, `AdderState` JSON, `Adder.Find` by id or name, `SceneSet.Id`.
+- **Saves**: `Stackr.CaptureState`, `RestoreState`, `StackrState` JSON, `Stackr.Find` by id or name, `SceneSet.Id`.
 - **Streaming**: velocity lookahead on Streaming Sources, a minimum loaded time on zones, high priority for the zone a
   source stands in.
 - **Addressables**: `AddressablesSceneBackend`, compiled when the Addressables package is installed.
-- **Editor**: a Map tab (zones from above, with distances and sources), the Adder overlay of the Scene view (open,
+- **Editor**: a Map tab (zones from above, with distances and sources), the Stackr overlay of the Scene view (open,
   add and close sets, show all zones, editor streaming), editor streaming around the Scene view camera, Quick Setup,
   Create Streaming Zones For Selected Sets, Scene Set From Selected Scenes, inspectors and icons for the new
   components, Preload / Activate / Fade To buttons in Play Mode.
-- Profiler markers `Adder.Tick` and `Adder.Streaming`.
+- Profiler markers `Stackr.Tick` and `Stackr.Streaming`.
 
 ### Changed
 
 - `SceneState` gained `Ready` (between `Loading` and `Loaded`): code that compared states by number must be updated.
 - Streaming zones keep their set at least 3 s by default and sources predict 1 s ahead; set Minimum Loaded Time and
   Lookahead to 0 for the old behaviour.
-- `AdderOperation` constructors and `ISceneBackend` gained preload support through new interfaces; custom backends
+- `StackrOperation` constructors and `ISceneBackend` gained preload support through new interfaces; custom backends
   keep working without it (preloads then load fully).
 
 ## [0.2.0] - 2026-11-30
 
 ### Added
 
-- Adder Studio (Tools > Adder > Adder Studio, `Ctrl+Alt+S`), in UI Toolkit, replacing the Adder window:
+- Stackr Studio (Tools > Stackr > Stackr Studio, `Ctrl+Alt+S`), in UI Toolkit, replacing the Stackr window:
   - **Scene Sets**: every set with search, persistent and problem markers, open or loaded chips; the selected set with
     its scenes, active scene menu, checks with one-click fixes, shared scenes, and Open / Load buttons.
   - **Live**: tracked, loaded and moving scenes, loads and unloads, average load time, last request and last asset
@@ -2683,7 +3107,7 @@ Found by looking at every window in a real editor.
   fades and a minimum duration. It only shows for requests given to `LoadingScreen.Track` or loaded by a Scene Set
   Loader with the new Show Loading Screen option, so streaming never brings it up. The bar always reaches 100%
   before the screen hides. Ships with its own Panel Settings, assigned when the component is added.
-- `Adder.Stats`: counters, durations and an allocation-free log of the last 64 events. `AdderOperation.Duration`.
+- `Stackr.Stats`: counters, durations and an allocation-free log of the last 64 events. `StackrOperation.Duration`.
 - Icons for every component and the Scene Set asset, and UI Toolkit inspectors with a card, a live status in Play
   Mode and fixes (Scene Set Loader: Add Trigger). Scene fields show the scene's state in Play Mode.
 - The demo comes up behind the Loading Screen.
@@ -2698,19 +3122,19 @@ Found by looking at every window in a real editor.
 
 - Scene Sets: assets listing scenes loaded together, with an active scene and a persistent flag. Scene references
   store the scene's GUID and follow renames and moves.
-- `Adder.Load`, `Unload`, `Switch`, `SwitchTo`, `UnloadAll`, `LoadScene` and `UnloadScene`, reference counted across
-  sets and single scenes. Requests return a `AdderOperation` to yield, await through `Completed`, or poll for
+- `Stackr.Load`, `Unload`, `Switch`, `SwitchTo`, `UnloadAll`, `LoadScene` and `UnloadScene`, reference counted across
+  sets and single scenes. Requests return a `StackrOperation` to yield, await through `Completed`, or poll for
   `Progress`.
 - Scheduling for memory: unloads before loads, one `Resources.UnloadUnusedAssets` per batch between them, a limit on
   loads in flight, a loading priority applied only while busy, and the last scene kept until its replacement is in.
 - Streaming Zones and Streaming Sources: box distances with hysteresis, several sources, a fixed number of zones
   checked per frame.
 - Components: Scene Set Loader, Streaming Zone, Streaming Source, Loading Progress.
-- Editor: the Adder window, the Scene Set inspector with problems in plain words, scene fields with a Build button,
+- Editor: the Stackr window, the Scene Set inspector with problems in plain words, scene fields with a Build button,
   a box handle and Fit To Open Set for zones, Play Mode loading of scenes missing from the build, a build check, and
   menu items to create a set from the open scenes and to add every set to the build.
 - `ISceneBackend` to load scenes from Addressables or asset bundles.
-- The Adder Demo sample.
+- The Stackr Demo sample.
 
 ### Verified
 

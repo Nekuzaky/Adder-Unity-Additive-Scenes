@@ -1,13 +1,13 @@
 using System.IO;
 using System.Reflection;
-using Nekuzaky.Adder.Editor;
+using Nekuzaky.Stackr.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     [InitializeOnLoad]
     internal static class MediaCapture
@@ -29,9 +29,9 @@ namespace Nekuzaky.Adder.Dev
             Quit,
         }
 
-        private const string StageKey = "Adder.Capture.Stage";
-        private const string OutputKey = "Adder.Capture.Output";
-        private const string DueKey = "Adder.Capture.Due";
+        private const string StageKey = "Stackr.Capture.Stage";
+        private const string OutputKey = "Stackr.Capture.Output";
+        private const string DueKey = "Stackr.Capture.Due";
         private const string Boot = "Assets/Demo/Scenes/SC_Boot.unity";
         private static readonly Rect _studioRect = new(40f, 60f, 1320f, 760f);
 
@@ -60,7 +60,7 @@ namespace Nekuzaky.Adder.Dev
 
         public static void Run()
         {
-            _output = System.Environment.GetEnvironmentVariable("ADDER_CAPTURE_DIR");
+            _output = System.Environment.GetEnvironmentVariable("STACKR_CAPTURE_DIR");
             if (string.IsNullOrEmpty(_output)) _output = Path.GetFullPath("Captures");
             Directory.CreateDirectory(_output);
             SessionState.SetString(OutputKey, _output);
@@ -176,7 +176,7 @@ namespace Nekuzaky.Adder.Dev
         private static void ShowInspectors(Rect position, params Component[] components)
         {
             var window = ScriptableObject.CreateInstance<InspectorPreview>();
-            window.titleContent = new GUIContent("Adder Components");
+            window.titleContent = new GUIContent("Stackr Components");
             window.ShowUtility();
             window.position = position;
             var root = window.rootVisualElement;
@@ -200,12 +200,12 @@ namespace Nekuzaky.Adder.Dev
             var texture = GrabView(window);
             if (texture == null)
             {
-                Debug.LogWarning($"[Adder] Could not capture {name}");
+                Debug.LogWarning($"[Stackr] Could not capture {name}");
                 return;
             }
             File.WriteAllBytes(Path.Combine(_output, name + ".png"), texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
-            Debug.Log($"[Adder] Captured {name}");
+            Debug.Log($"[Stackr] Captured {name}");
         }
 
         private static Texture2D GrabView(EditorWindow window)

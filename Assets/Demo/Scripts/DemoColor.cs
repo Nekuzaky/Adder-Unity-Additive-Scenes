@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Nekuzaky.Adder.Demo
+namespace Nekuzaky.Stackr.Demo
 {
     [ExecuteAlways, RequireComponent(typeof(Renderer))]
     public sealed class DemoColor : MonoBehaviour
@@ -69,7 +69,7 @@ namespace Nekuzaky.Adder.Demo
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (shader == null) shader = Shader.Find("HDRP/Lit");
             if (shader == null) return null;
-            _pipelineMaterial = new Material(shader) { name = "Adder Demo", hideFlags = HideFlags.DontSave };
+            _pipelineMaterial = new Material(shader) { name = "Stackr Demo", hideFlags = HideFlags.DontSave };
             return _pipelineMaterial;
         }
 

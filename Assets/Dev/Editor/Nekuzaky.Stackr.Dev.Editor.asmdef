@@ -1,0 +1,20 @@
+{
+    "name": "Nekuzaky.Stackr.Dev.Editor",
+    "rootNamespace": "Nekuzaky.Stackr.Dev",
+    "references": [
+        "Nekuzaky.Stackr",
+        "Nekuzaky.Stackr.Editor",
+        "Nekuzaky.Stackr.Demo"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

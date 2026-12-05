@@ -1,11 +1,11 @@
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Nekuzaky.Adder.Editor;
+using Nekuzaky.Stackr.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     internal static class MediaRecorder
     {
@@ -27,15 +27,15 @@ namespace Nekuzaky.Adder.Dev
 
         #region Main API
 
-        [MenuItem("Tools/Adder/Dev/Record Media (Play Mode)")]
+        [MenuItem("Tools/Stackr/Dev/Record Media (Play Mode)")]
         public static void Record()
         {
             if (!Application.isPlaying)
             {
-                Debug.LogWarning("[Adder] Enter Play Mode with SC_Boot first.");
+                Debug.LogWarning("[Stackr] Enter Play Mode with SC_Boot first.");
                 return;
             }
-            _output = Path.GetFullPath("Temp/AdderMedia");
+            _output = Path.GetFullPath("Temp/StackrMedia");
             if (Directory.Exists(_output)) Directory.Delete(_output, recursive: true);
             Directory.CreateDirectory(Path.Combine(_output, "game"));
             Directory.CreateDirectory(Path.Combine(_output, "map"));
@@ -46,7 +46,7 @@ namespace Nekuzaky.Adder.Dev
             _start = _next = EditorApplication.timeSinceStartup + 0.5;
             EditorApplication.update -= Update;
             EditorApplication.update += Update;
-            Debug.Log("[Adder] Recording media...");
+            Debug.Log("[Stackr] Recording media...");
         }
 
         #endregion
@@ -71,7 +71,7 @@ namespace Nekuzaky.Adder.Dev
             if (_live && now - _start >= LiveSeconds)
             {
                 EditorApplication.update -= Update;
-                Debug.Log($"[Adder] Media recorded in {_output}");
+                Debug.Log($"[Stackr] Media recorded in {_output}");
                 return;
             }
 

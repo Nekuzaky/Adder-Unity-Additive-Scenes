@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.nekuzaky.adder": {
-      "version": "file:com.nekuzaky.adder",
+    "com.nekuzaky.stackr": {
+      "version": "file:com.nekuzaky.stackr",
       "depth": 0,
       "source": "embedded",
       "dependencies": {

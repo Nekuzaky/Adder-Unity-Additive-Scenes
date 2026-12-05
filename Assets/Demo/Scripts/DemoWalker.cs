@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Demo
+namespace Nekuzaky.Stackr.Demo
 {
     public sealed class DemoWalker : MonoBehaviour
     {

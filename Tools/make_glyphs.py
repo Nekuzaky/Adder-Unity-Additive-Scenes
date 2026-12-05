@@ -13,7 +13,7 @@ import resvg_py
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SOURCE = os.path.join(ROOT, "Tools", "glyphs")
-TARGET = os.path.join(ROOT, "Packages", "com.nekuzaky.adder", "Editor", "UI", "Icons")
+TARGET = os.path.join(ROOT, "Packages", "com.nekuzaky.stackr", "Editor", "UI", "Icons")
 SIZE = 64
 
 META = """fileFormatVersion: 2

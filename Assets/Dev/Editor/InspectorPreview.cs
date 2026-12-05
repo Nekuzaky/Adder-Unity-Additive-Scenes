@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     internal sealed class InspectorPreview : EditorWindow
     {

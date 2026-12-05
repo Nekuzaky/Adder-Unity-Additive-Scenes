@@ -1,0 +1,2990 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 1
+  m_FogColor: {r: 0.72, g: 0.79, b: 0.86, a: 1}
+  m_FogMode: 1
+  m_FogDensity: 0.01
+  m_LinearFogStart: 250
+  m_LinearFogEnd: 1100
+  m_AmbientSkyColor: {r: 0.62, g: 0.7, b: 0.82, a: 1}
+  m_AmbientEquatorColor: {r: 0.55, g: 0.58, b: 0.55, a: 1}
+  m_AmbientGroundColor: {r: 0.3, g: 0.28, b: 0.24, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 1
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 582958910}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &38932612
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 38932613}
+  - component: {fileID: 38932614}
+  m_Layer: 0
+  m_Name: Zone 2_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &38932613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38932612}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 304.5297, y: 26.903028, z: 327.12216}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &38932614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38932612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 88105b89ced89f245ab61e2c0a9320ab, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 158.94061, y: 16.581524, z: 142.24432}
+  m_loadDistance: 110
+  m_unloadDistance: 150
+  m_minimumLoadedTime: 4
+  m_layer: {fileID: 11400000, guid: f194621d3e66e5249840684115900be2, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: a54ce6ffc61f1b846af9926e8a63f2b9, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &68404815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 68404816}
+  - component: {fileID: 68404817}
+  m_Layer: 0
+  m_Name: Zone 4_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &68404816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68404815}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 578.07, y: 95.8457, z: 703.5345}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &68404817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68404815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: ee4bf71e7ececf843b9c4fa3613e3cb6, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 132.14001, y: 107.80972, z: 128.93103}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 39c2c42d5f50ff34986a5b4a35b024af, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &135201055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 135201056}
+  - component: {fileID: 135201057}
+  m_Layer: 0
+  m_Name: Zone 1_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &135201056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135201055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 192.9896, y: 91.53605, z: 703.04663}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &135201057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135201055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 893131b691b0b5648afa9b33750452e9, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 133.29315, y: 100.98543, z: 129.90674}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 358c4acca05e44b41a3a249393b9f926, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &160576898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 160576899}
+  - component: {fileID: 160576901}
+  - component: {fileID: 160576900}
+  m_Layer: 0
+  m_Name: Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &160576899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160576898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1478094, y: 0, z: 0, w: 0.9890159}
+  m_LocalPosition: {x: 0, y: 9, z: -19}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 571200511}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &160576900
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160576898}
+  m_Enabled: 1
+--- !u!20 &160576901
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160576898}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1600
+  field of view: 55
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!1 &183999283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183999284}
+  - component: {fileID: 183999285}
+  m_Layer: 0
+  m_Name: Zone 5_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &183999284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183999283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 704, y: 24.214771, z: 318.7862}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &183999285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183999283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 12fe7be0a5fce6041b1fdf09a970d86f, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 56.819695, z: 133.01196}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 7705947fa0be7df42a16be6abe440941, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &283110728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 283110729}
+  - component: {fileID: 283110730}
+  m_Layer: 0
+  m_Name: Zone 0_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &283110729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283110728}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 64, y: 96.42636, z: 702.7627}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &283110730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283110728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 160ff7bd3dc59e74eb5ccfc03b8de2d7, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 96.40796, z: 130.47461}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 7a958027b5f76f44da55c34ed3c017b1, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &289865149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 289865150}
+  - component: {fileID: 289865151}
+  m_Layer: 0
+  m_Name: Zone 5_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &289865150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289865149}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 704.18475, y: 37.61685, z: 448.79092}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &289865151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289865149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: f9edf91a4b34fca4a8961aa50f8890d1, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 132.3883, y: 38.78769, z: 134.29889}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 1204e85528bd2d64ca9ca3ae1d2417fc, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &327408870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 327408872}
+  - component: {fileID: 327408871}
+  m_Layer: 0
+  m_Name: Loading Screen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &327408871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327408870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30df6881ee242ce93350c9a69e66fdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.LoadingScreen
+  m_panelSettings: {fileID: 11400000, guid: 65bf931909ac8a04bb2c83a5098bf8ef, type: 2}
+  m_title: Open World
+  m_tips:
+  - 'The land is cut into 36 cells of 128 m. Only the cells around you are loaded:
+    the others are light far proxies.'
+  - WASD or the arrows take the controls, Q and E go down and up, R puts you back
+    on the road.
+  - 'Fly high with E: the cells under you unload and their proxies take over.'
+  - Village cells sit on their own Streaming Layer and load from farther away than
+    the wilds.
+  - Press F3 for the debug overlay, or open Tools > Stackr > Stackr Studio to watch
+    every scene.
+  m_tipInterval: 0
+  m_background: {r: 0.07, g: 0.08, b: 0.1, a: 1}
+  m_backgroundImage: {fileID: 0}
+  m_accent: {r: 0.45, g: 0.72, b: 0.36, a: 1}
+  m_trigger: 0
+  m_minimumDuration: 1
+  m_fadeDuration: 0.25
+  m_waitForInput: 0
+  m_continueText: Press any key to continue
+  m_dontDestroyOnLoad: 1
+--- !u!4 &327408872
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327408870}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &413117585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 413117586}
+  - component: {fileID: 413117587}
+  m_Layer: 0
+  m_Name: Zone 1_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &413117586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413117585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 209.93907, y: 26.303278, z: 446.89795}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &413117587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413117585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 917ab6d4a62a3a546ac406b465933e4a, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 163.87814, y: 16.43179, z: 131.11377}
+  m_loadDistance: 110
+  m_unloadDistance: 150
+  m_minimumLoadedTime: 4
+  m_layer: {fileID: 11400000, guid: f194621d3e66e5249840684115900be2, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 03cac2c3eb16ec647803d06f33b9e77f, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &449570474
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 449570475}
+  - component: {fileID: 449570476}
+  m_Layer: 0
+  m_Name: Zone 1_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &449570475
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449570474}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 192, y: 45.46723, z: 577.4464}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &449570476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449570474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 87ac719380980ba49aa0d407c33e742a, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 52.44763, z: 130.89282}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 91719911d4f03d14296cf60cbee50b71, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &571200506
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 571200511}
+  - component: {fileID: 571200510}
+  - component: {fileID: 571200509}
+  - component: {fileID: 571200508}
+  - component: {fileID: 571200507}
+  m_Layer: 0
+  m_Name: Player
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &571200507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571200506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348028e3fe51a93499bbaf85f2e00d4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr.OpenWorld::Nekuzaky.Stackr.OpenWorld.OpenWorldRider
+  m_path:
+  - {x: 120, y: 19.112387, z: 140}
+  - {x: 130.70105, y: 19.398851, z: 134.57295}
+  - {x: 141.62503, y: 19.625284, z: 129.6079}
+  - {x: 152.69246, y: 19.9041, z: 124.97075}
+  - {x: 163.86847, y: 20.20514, z: 120.601494}
+  - {x: 175.13354, y: 20.484703, z: 116.46719}
+  - {x: 186.47836, y: 20.965216, z: 112.55694}
+  - {x: 197.8955, y: 21.590391, z: 108.86314}
+  - {x: 209.38348, y: 22.231539, z: 105.39603}
+  - {x: 220.93929, y: 22.794836, z: 102.16224}
+  - {x: 232.56458, y: 23.184359, z: 99.1881}
+  - {x: 244.25995, y: 23.43223, z: 96.50318}
+  - {x: 256.02716, y: 23.439959, z: 94.153755}
+  - {x: 267.86746, y: 23.348532, z: 92.207054}
+  - {x: 279.78006, y: 23.225513, z: 90.77113}
+  - {x: 291.7532, y: 23.085587, z: 90.002075}
+  - {x: 303.74832, y: 22.988472, z: 90.16323}
+  - {x: 315.7041, y: 22.817142, z: 91.16784}
+  - {x: 327.5737, y: 22.610987, z: 92.918724}
+  - {x: 339.3146, y: 22.3623, z: 95.38921}
+  - {x: 350.88507, y: 22.037127, z: 98.56384}
+  - {x: 362.23816, y: 21.781834, z: 102.44474}
+  - {x: 373.32626, y: 21.704805, z: 107.02751}
+  - {x: 384.09348, y: 21.658293, z: 112.31992}
+  - {x: 394.472, y: 21.52016, z: 118.33842}
+  - {x: 404.37854, y: 21.424774, z: 125.10488}
+  - {x: 413.70947, y: 21.478323, z: 132.64432}
+  - {x: 422.33548, y: 21.472523, z: 140.97983}
+  - {x: 430.09253, y: 21.33099, z: 150.12793}
+  - {x: 436.05453, y: 21.271475, z: 160.50836}
+  - {x: 439.83447, y: 21.365232, z: 171.88217}
+  - {x: 442.06955, y: 21.39135, z: 183.66603}
+  - {x: 443.30792, y: 21.235775, z: 195.59973}
+  - {x: 443.945, y: 21.074602, z: 207.58212}
+  - {x: 444.28244, y: 20.875692, z: 219.57727}
+  - {x: 444.56384, y: 20.379002, z: 231.57396}
+  - {x: 445.01553, y: 19.739594, z: 243.56516}
+  - {x: 445.88748, y: 19.27709, z: 255.53232}
+  - {x: 447.46127, y: 19.003315, z: 267.42578}
+  - {x: 450.1149, y: 18.930647, z: 279.12195}
+  - {x: 454.29813, y: 19.248213, z: 290.35474}
+  - {x: 460.47388, y: 19.879694, z: 300.61612}
+  - {x: 468.53906, y: 20.479696, z: 309.4805}
+  - {x: 477.8416, y: 20.902128, z: 317.04733}
+  - {x: 487.9253, y: 21.161821, z: 323.54465}
+  - {x: 498.48022, y: 21.200047, z: 329.24918}
+  - {x: 509.32425, y: 21.084293, z: 334.3858}
+  - {x: 520.33374, y: 20.905607, z: 339.1588}
+  - {x: 531.42615, y: 20.59045, z: 343.7365}
+  - {x: 542.53564, y: 20.028328, z: 348.2729}
+  - {x: 553.5998, y: 19.42609, z: 352.91846}
+  - {x: 564.5459, y: 18.994337, z: 357.83484}
+  - {x: 575.2781, y: 18.779428, z: 363.2001}
+  - {x: 585.65704, y: 18.740555, z: 369.2175}
+  - {x: 595.44714, y: 18.900755, z: 376.1468}
+  - {x: 604.44855, y: 19.329279, z: 384.07706}
+  - {x: 613.19556, y: 19.900473, z: 392.292}
+  - {x: 621.78613, y: 20.370508, z: 400.67032}
+  - {x: 630.1945, y: 20.56166, z: 409.23145}
+  - {x: 638.3846, y: 20.534412, z: 418.00146}
+  - {x: 646.305, y: 20.450281, z: 427.0156}
+  - {x: 653.88983, y: 20.32734, z: 436.31335}
+  - {x: 661.04456, y: 20.08513, z: 445.94543}
+  - {x: 667.6126, y: 19.896408, z: 455.98557}
+  - {x: 673.3585, y: 19.812487, z: 466.51517}
+  - {x: 677.86743, y: 19.690825, z: 477.6252}
+  - {x: 680.3947, y: 19.47335, z: 489.3322}
+  - {x: 679.723, y: 19.2319, z: 501.25867}
+  - {x: 675.2275, y: 19.064983, z: 512.3391}
+  - {x: 668.33856, y: 19.074333, z: 522.1465}
+  - {x: 660.1613, y: 19.45757, z: 530.9199}
+  - {x: 651.2051, y: 20.324823, z: 538.9017}
+  - {x: 641.7289, y: 21.616375, z: 546.261}
+  - {x: 631.8845, y: 23.238752, z: 553.1211}
+  - {x: 621.75867, y: 25.288797, z: 559.55914}
+  - {x: 611.4073, y: 27.948292, z: 565.62836}
+  - {x: 600.86633, y: 31.192493, z: 571.3623}
+  - {x: 590.16034, y: 34.636333, z: 576.78174}
+  - {x: 579.303, y: 37.754223, z: 581.8913}
+  - {x: 568.2979, y: 40.320812, z: 586.67413}
+  - {x: 557.1382, y: 42.10328, z: 591.0835}
+  - {x: 545.82294, y: 43.160797, z: 595.077}
+  - {x: 534.3636, y: 43.77683, z: 598.6357}
+  - {x: 522.7699, y: 44.908165, z: 601.72833}
+  - {x: 511.05313, y: 46.994686, z: 604.3149}
+  - {x: 499.22745, y: 49.08904, z: 606.34546}
+  - {x: 487.31256, y: 50.516365, z: 607.75934}
+  - {x: 475.33633, y: 51.433422, z: 608.4844}
+  - {x: 463.33875, y: 51.654964, z: 608.43726}
+  - {x: 451.3765, y: 50.814083, z: 607.5244}
+  - {x: 439.5281, y: 48.919872, z: 605.64703}
+  - {x: 427.8983, y: 46.832836, z: 602.70905}
+  - {x: 416.6137, y: 44.443485, z: 598.6429}
+  - {x: 405.70193, y: 41.542126, z: 593.65607}
+  - {x: 395.12558, y: 38.101276, z: 587.9904}
+  - {x: 384.872, y: 33.8816, z: 581.7588}
+  - {x: 374.92636, y: 29.31743, z: 575.0464}
+  - {x: 365.28952, y: 25.206177, z: 567.8975}
+  - {x: 355.97006, y: 21.900232, z: 560.3395}
+  - {x: 346.98535, y: 19.396967, z: 552.3864}
+  - {x: 338.3629, y: 18.096598, z: 544.042}
+  - {x: 330.14392, y: 18.223854, z: 535.3001}
+  - {x: 322.38358, y: 19.303316, z: 526.1492}
+  - {x: 315.1588, y: 20.738514, z: 516.5703}
+  - {x: 308.57474, y: 22.213205, z: 506.54105}
+  - {x: 302.79276, y: 23.441605, z: 496.03024}
+  - {x: 298.13773, y: 24.238482, z: 484.98267}
+  - {x: 295.50192, y: 24.627657, z: 473.29007}
+  - {x: 294.4769, y: 24.728771, z: 461.34085}
+  - {x: 294.57263, y: 24.735893, z: 449.34445}
+  - {x: 295.43106, y: 24.735893, z: 437.3767}
+  - {x: 296.79846, y: 24.735893, z: 425.45554}
+  - {x: 298.49, y: 24.735893, z: 413.57556}
+  - {x: 300.34964, y: 24.735893, z: 401.72055}
+  - {x: 302.23422, y: 24.735893, z: 389.86945}
+  - {x: 303.99356, y: 24.735893, z: 377.99927}
+  - {x: 305.4419, y: 24.735893, z: 366.08765}
+  - {x: 306.32523, y: 24.735893, z: 354.1221}
+  - {x: 306.2142, y: 24.735893, z: 342.12854}
+  - {x: 304.38522, y: 24.730242, z: 330.2885}
+  - {x: 299.56204, y: 24.704834, z: 319.36862}
+  - {x: 291.16064, y: 24.625511, z: 310.89377}
+  - {x: 280.52826, y: 24.461617, z: 305.40842}
+  - {x: 268.97235, y: 24.129087, z: 302.22363}
+  - {x: 257.103, y: 23.466177, z: 300.48788}
+  - {x: 245.13824, y: 22.34057, z: 299.58664}
+  - {x: 233.14792, y: 20.881836, z: 299.11105}
+  - {x: 221.15347, y: 19.43751, z: 298.7462}
+  - {x: 209.16614, y: 18.232851, z: 298.20383}
+  - {x: 197.21284, y: 17.434847, z: 297.16617}
+  - {x: 185.37827, y: 17.15028, z: 295.2128}
+  - {x: 173.903, y: 17.300674, z: 291.75076}
+  - {x: 163.15982, y: 17.672235, z: 286.41888}
+  - {x: 152.76947, y: 18.027384, z: 280.41782}
+  - {x: 142.65631, y: 18.215084, z: 273.9601}
+  - {x: 132.81429, y: 18.251114, z: 267.09616}
+  - {x: 123.25611, y: 18.300976, z: 259.8422}
+  - {x: 114.01621, y: 18.395031, z: 252.18715}
+  - {x: 105.155, y: 18.453606, z: 244.09735}
+  - {x: 96.78567, y: 18.623674, z: 235.50095}
+  - {x: 89.1242, y: 18.93325, z: 226.27103}
+  - {x: 82.666245, y: 19.194393, z: 216.1724}
+  - {x: 78.585495, y: 19.339615, z: 204.9262}
+  - {x: 77.48018, y: 19.388443, z: 193.01202}
+  - {x: 79.611824, y: 19.305689, z: 181.24193}
+  - {x: 84.71011, y: 19.147705, z: 170.4115}
+  - {x: 92.008896, y: 18.949783, z: 160.90932}
+  - {x: 100.766205, y: 18.837803, z: 152.72011}
+  - {x: 110.471596, y: 18.881815, z: 145.67287}
+  m_speed: 22
+  m_flightSpeed: 30
+  m_boost: 3
+  m_turnSpeed: 90
+  m_climbSpeed: 25
+  m_maximumAltitude: 300
+  m_height: 1
+  m_ground:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_waitForStreaming: 1
+  m_showHelp: 1
+--- !u!114 &571200508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571200506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17c05ffeb11b4cb3ae3fb71caa3f7b94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingSource
+  m_lookahead: 1
+  m_maximumSpeed: 200
+--- !u!23 &571200509
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571200506}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: cfdba161b0a42c94d9731f86335b5545, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &571200510
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571200506}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &571200511
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 571200506}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.8501053, z: 0, w: 0.52661276}
+  m_LocalPosition: {x: 120, y: 20.112387, z: 140}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 160576899}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &572423332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 572423333}
+  - component: {fileID: 572423334}
+  m_Layer: 0
+  m_Name: Zone 5_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &572423333
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572423332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 702.93335, y: 27.772263, z: 63.274326}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &572423334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572423332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 9ab3ebdc4a6540b429da8cab0208d083, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 130.1333, y: 65.544525, z: 129.45135}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 7a153f7d77f012b40bebddc50cf58e80, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &582958909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 582958911}
+  - component: {fileID: 582958910}
+  m_Layer: 0
+  m_Name: Sun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &582958910
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582958909}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.95, b: 0.86, a: 1}
+  m_Intensity: 1.15
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &582958911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582958909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.34178162, y: -0.28073305, z: 0.10776333, w: 0.8903715}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &590529307
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 590529308}
+  - component: {fileID: 590529309}
+  m_Layer: 0
+  m_Name: Zone 4_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &590529308
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590529307}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 620, y: 8.307491, z: 170}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &590529309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590529307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 07ee1023fc4d0cd4890c66c64d2762bd, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 230, y: 26.614983, z: 230}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 6ac9dc45237c6cd4c9582f65b5efcc2c, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &596630090
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 596630091}
+  - component: {fileID: 596630092}
+  m_Layer: 0
+  m_Name: Zone 0_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &596630091
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596630090}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.09034, y: 38.083996, z: 321.46576}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &596630092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596630090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 7c74920173a53af478455ee0db48a61d, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 129.8193, y: 43.408394, z: 130.93152}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 6bfec70ee7ee55845b3cbd03b1aeffc4, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &775118865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 775118866}
+  - component: {fileID: 775118867}
+  m_Layer: 0
+  m_Name: Zone 0_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &775118866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775118865}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 66.409744, y: 38.230965, z: 65.25614}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &775118867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775118865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 3e87a0794162ed04da152afab338dccd, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 132.81949, y: 38.285934, z: 130.70572}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: d272de3b88e130043967f5501d1bc952, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &795346708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 795346709}
+  - component: {fileID: 795346710}
+  m_Layer: 0
+  m_Name: Zone 2_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &795346709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795346708}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 319.2874, y: 96.60447, z: 703.53076}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &795346710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795346708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: ff75ae94ccd53f246a0e3cfafdf0bfd4, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 131.57056, y: 127.766464, z: 128.93848}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 5734a0f6dd156164d8cb678c89ed182e, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &813331030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 813331031}
+  - component: {fileID: 813331032}
+  m_Layer: 0
+  m_Name: Zone 1_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &813331031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813331030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 193.02844, y: 23.119942, z: 192.63162}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &813331032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813331030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 2c518800e7541644c91ae032d7fc1811, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 130.05688, y: 13.338516, z: 129.26324}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: e5b6413462bb66a41af3b7cf7e9a7809, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &829255720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 829255721}
+  - component: {fileID: 829255722}
+  m_Layer: 0
+  m_Name: Zone 5_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &829255721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829255720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 702.5868, y: 98.13925, z: 702.4613}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &829255722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829255720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 21ea2ba8127fac74a9739bc75297336b, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 130.82642, y: 97.16226, z: 131.0774}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 3ad18c2a06472b94dbcf70ff4ffb88b6, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &839646205
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 839646206}
+  - component: {fileID: 839646207}
+  m_Layer: 0
+  m_Name: Zone 4_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &839646206
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839646205}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 559.5907, y: 43.022827, z: 575.82416}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &839646207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839646205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: ca649e68d70fbb142b5b9f4c70b72164, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 160.8186, y: 56.99147, z: 133.31067}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: a504ef0fbcfbd4547aac357a1204dc08, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &941514758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 941514759}
+  - component: {fileID: 941514760}
+  m_Layer: 0
+  m_Name: Zone 3_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &941514759
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941514758}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 431.00146, y: 33.885223, z: 70.11677}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &941514760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941514758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 9f2e5a746f80c03438a5e6278833a2f8, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 161.99707, y: 50.24437, z: 140.23354}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: abba6e7bfb83dfd458e83481345e1497, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &956910539
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 956910540}
+  - component: {fileID: 956910541}
+  m_Layer: 0
+  m_Name: Zone 4_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &956910540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956910539}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 575.85706, y: 15.441305, z: 320}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &956910541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956910539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: a972b0d6918e5ef4fb162fc038440bcd, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128.28589, y: 40.30622, z: 128}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 9aa29f6adcb36e643a24f06e5f342b02, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &961964604
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 961964605}
+  - component: {fileID: 961964606}
+  m_Layer: 0
+  m_Name: Zone 3_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &961964605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961964604}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 449.793, y: 100.13715, z: 704}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &961964606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961964604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: c67939dc6b5e6af4b8df31208eddc4cf, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 131.586, y: 99.22682, z: 128}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 52dc4e6418f5ea84985cdd4b97709faf, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1021041646
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1021041647}
+  - component: {fileID: 1021041648}
+  m_Layer: 0
+  m_Name: Zone 0_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1021041647
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021041646}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.413757, y: 53.396687, z: 577.5291}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1021041648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021041646}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: e9ebb4767335d96488f811cf385aef5f, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 129.17249, y: 64.986305, z: 131.05823}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 7af45b18576eceb4c9c61ef294a4d490, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1074627761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1074627762}
+  - component: {fileID: 1074627763}
+  m_Layer: 0
+  m_Name: Zone 1_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1074627762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074627761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 191.69473, y: 25.032549, z: 320.63452}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1074627763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074627761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: e7bfebc280c58564b8229d799293ab24, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128.61053, y: 18.242397, z: 135.15381}
+  m_loadDistance: 110
+  m_unloadDistance: 150
+  m_minimumLoadedTime: 4
+  m_layer: {fileID: 11400000, guid: f194621d3e66e5249840684115900be2, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: c5424f37a0604cb4ea3318169cdcbc6f, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1233606626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1233606627}
+  - component: {fileID: 1233606628}
+  m_Layer: 0
+  m_Name: Zone 2_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1233606627
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233606626}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 321.9144, y: 37.037773, z: 464.29526}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1233606628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1233606626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: cfd8779be3863764c99e35a4037d0903, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 131.8288, y: 39.40515, z: 163.70758}
+  m_loadDistance: 110
+  m_unloadDistance: 150
+  m_minimumLoadedTime: 4
+  m_layer: {fileID: 11400000, guid: f194621d3e66e5249840684115900be2, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: eab8c4f9361bf3242977ca667cdaed43, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1257384398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1257384399}
+  - component: {fileID: 1257384400}
+  m_Layer: 0
+  m_Name: Zone 3_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1257384399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257384398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 448, y: 44.734978, z: 575.41064}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1257384400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257384398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: d2adc15b35bb9ad4aaf22ee3b4a46320, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 60.905212, z: 129.17871}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 16380f58e9940e34ba9a0e96d3b32271, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1280689886
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1280689887}
+  - component: {fileID: 1280689888}
+  m_Layer: 0
+  m_Name: Zone 0_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1280689887
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280689886}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 74.555534, y: 41.75448, z: 202.42355}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1280689888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280689886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: e70cd1c24520fd34ba408032802f0b00, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 152.81802, y: 48.046387, z: 156.8595}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: f3998db57c544324f8f0605c3961ccc8, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1309347987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1309347988}
+  - component: {fileID: 1309347989}
+  m_Layer: 0
+  m_Name: Zone 4_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1309347988
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309347987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 576, y: 26.665476, z: 63.423096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1309347989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309347987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 5ff5825cdbaa30c4baad25ea2c9b4c36, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 63.33095, z: 129.15381}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 60b1734171c6b9b44aad433ab4a972e1, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1330101572
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1330101573}
+  - component: {fileID: 1330101574}
+  m_Layer: 0
+  m_Name: Zone 5_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1330101573
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330101572}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 698.1432, y: 57.992176, z: 568.49493}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1330101574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330101572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: c143557a93b95ae48beb1028b1cfe9e5, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 142.46216, y: 83.753784, z: 143.01013}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: ef92019f82cd1db4d911eb3b77a809ea, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1346459253
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1346459254}
+  - component: {fileID: 1346459255}
+  m_Layer: 0
+  m_Name: Zone 5_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1346459254
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346459253}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 704.87476, y: 25.871508, z: 193.47685}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1346459255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346459253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 031bad954f3cae94d90f4452c3b26f5f, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 129.74951, y: 61.743015, z: 130.9537}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 71c1e536fec0cbb4ebe52833df87a29b, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1398349432
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1398349433}
+  m_Layer: 0
+  m_Name: Streaming Zones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1398349433
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398349432}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 775118866}
+  - {fileID: 1280689887}
+  - {fileID: 596630091}
+  - {fileID: 1607526114}
+  - {fileID: 1021041647}
+  - {fileID: 283110729}
+  - {fileID: 1975598150}
+  - {fileID: 813331031}
+  - {fileID: 1074627762}
+  - {fileID: 413117586}
+  - {fileID: 449570475}
+  - {fileID: 135201056}
+  - {fileID: 2068083155}
+  - {fileID: 1844311934}
+  - {fileID: 38932613}
+  - {fileID: 1233606627}
+  - {fileID: 1721631783}
+  - {fileID: 795346709}
+  - {fileID: 941514759}
+  - {fileID: 1677298159}
+  - {fileID: 1769216375}
+  - {fileID: 2146238865}
+  - {fileID: 1257384399}
+  - {fileID: 961964605}
+  - {fileID: 1309347988}
+  - {fileID: 590529308}
+  - {fileID: 956910540}
+  - {fileID: 1747181880}
+  - {fileID: 839646206}
+  - {fileID: 68404816}
+  - {fileID: 572423333}
+  - {fileID: 1346459254}
+  - {fileID: 183999284}
+  - {fileID: 289865150}
+  - {fileID: 1330101573}
+  - {fileID: 829255721}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1401419847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1401419849}
+  - component: {fileID: 1401419848}
+  m_Layer: 0
+  m_Name: Debug Overlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1401419848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401419847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4283d8f8c14a4337ac038c1d6db8b7c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StackrDebugOverlay
+  m_panelSettings: {fileID: 11400000, guid: 65bf931909ac8a04bb2c83a5098bf8ef, type: 2}
+  m_visible: 1
+  m_corner: 0
+  m_toggleKey: 3
+  m_maxScenes: 12
+  m_refreshInterval: 0.25
+  m_developmentBuildsOnly: 1
+  m_dontDestroyOnLoad: 1
+--- !u!4 &1401419849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401419847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1607526113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1607526114}
+  - component: {fileID: 1607526115}
+  m_Layer: 0
+  m_Name: Zone 0_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1607526114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607526113}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.606983, y: 34.863026, z: 448}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1607526115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607526113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 17827a78b2bccc24e84261a96545bce8, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128.78604, y: 34.107903, z: 128}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 38963bfff8bb707438b721cf234bda93, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1677298158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1677298159}
+  - component: {fileID: 1677298160}
+  m_Layer: 0
+  m_Name: Zone 3_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1677298159
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677298158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 449.5892, y: 16.635975, z: 209.81657}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1677298160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677298158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: ce3577401be13a442999756ea137b412, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 131.1784, y: 27.863274, z: 163.63315}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: ff4484fa959ab074789133ebf03fb585, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1721631782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1721631783}
+  - component: {fileID: 1721631784}
+  m_Layer: 0
+  m_Name: Zone 2_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1721631783
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721631782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 328.3133, y: 37.88916, z: 577.5249}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1721631784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721631782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: f3f87f8c221b21d4e8d4e306dcea0966, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 150.43616, y: 45.814682, z: 131.0498}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: ee4ebfa158d26a84f95dca51e43e8055, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1747181879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1747181880}
+  - component: {fileID: 1747181881}
+  m_Layer: 0
+  m_Name: Zone 4_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1747181880
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747181879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 580.29614, y: 23.764164, z: 440.4685}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1747181881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747181879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 1d0a1d15b714bb24e87020a276a778fc, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 136.59229, y: 17.56781, z: 143.06299}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: cfa508087ae212e4e817e8615a138efd, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1769216374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1769216375}
+  - component: {fileID: 1769216376}
+  m_Layer: 0
+  m_Name: Zone 3_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1769216375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769216374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 450.91595, y: 27.00889, z: 320.6377}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1769216376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769216374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: c606514c0fba7f64ca2b7b6693ec6664, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 133.83191, y: 21.360134, z: 129.96704}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 9b6e4bb48c1b6ea44a7d0c50fb30dba4, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1844311933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1844311934}
+  - component: {fileID: 1844311935}
+  m_Layer: 0
+  m_Name: Zone 2_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1844311934
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844311933}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 320, y: 23.611502, z: 191.0686}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1844311935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844311933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 7ec5cfe670b9d1c4a9f97979a0c1bb43, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 128, y: 16.18734, z: 129.8628}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: a5deaf11fae6ddb4b899a332e735c593, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1888387401
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1888387403}
+  - component: {fileID: 1888387402}
+  m_Layer: 0
+  m_Name: World Materials
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1888387402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888387401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f5ff5758cf8ec6489263c67f5163de2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr.OpenWorld::Nekuzaky.Stackr.OpenWorld.OpenWorldMaterials
+--- !u!4 &1888387403
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1888387401}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1975598149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1975598150}
+  - component: {fileID: 1975598151}
+  m_Layer: 0
+  m_Name: Zone 1_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1975598150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975598149}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 195.39076, y: 36.429337, z: 70.93666}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1975598151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1975598149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 69520215992df5e4c8046b341a6c894a, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 153.64487, y: 35.090897, z: 143.39935}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 42c782e0dd02dfd4d910b388a41b32d8, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &2068083154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2068083155}
+  - component: {fileID: 2068083156}
+  m_Layer: 0
+  m_Name: Zone 2_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2068083155
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2068083154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 318.40884, y: 36.97027, z: 63.559204}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2068083156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2068083154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 2bf5e488db885e642b5d4beaaf5d6c78, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 131.18231, y: 35.4517, z: 128.88158}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: 94d6f7a78c040254786842268f404c52, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &2146238864
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2146238865}
+  - component: {fileID: 2146238866}
+  m_Layer: 0
+  m_Name: Zone 3_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2146238865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146238864}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 447.04852, y: 23.644482, z: 448.75967}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1398349433}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2146238866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146238864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a4d46a9ff2949b182ece8ddb0c5842d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.StreamingZone
+  m_sceneSet: {fileID: 11400000, guid: 9575e1dde05d24443aedce8786b63df3, type: 2}
+  m_center: {x: 0, y: 0, z: 0}
+  m_size: {x: 130.60388, y: 20.386917, z: 129.51935}
+  m_loadDistance: 40
+  m_unloadDistance: 72
+  m_minimumLoadedTime: 2
+  m_layer: {fileID: 11400000, guid: fa58c289c988a2443b03d1ed607528c5, type: 2}
+  m_retryDelay: 5
+  m_proxySet: {fileID: 11400000, guid: bf7dac554c49bed41855603e030fdf4e, type: 2}
+  m_proxyDistance: 900
+  m_onLoaded:
+    m_PersistentCalls:
+      m_Calls: []
+  m_onUnloaded:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 582958911}
+  - {fileID: 1888387403}
+  - {fileID: 571200511}
+  - {fileID: 327408872}
+  - {fileID: 1401419849}
+  - {fileID: 1398349433}

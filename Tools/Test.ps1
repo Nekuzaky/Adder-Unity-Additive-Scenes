@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Runs the Adder tests in a throwaway Unity project, so it works while the repository is open in the editor.
+    Runs the Stackr tests in a throwaway Unity project, so it works while the repository is open in the editor.
 
 .DESCRIPTION
-    Creates Temp/AdderTestProject with the package (file: reference, testable), the demo and the development
+    Creates Temp/StackrTestProject with the package (file: reference, testable), the demo and the development
     tools, then runs the EditMode and PlayMode suites in batch mode and prints a summary.
 
 .PARAMETER Unity
@@ -28,7 +28,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$project = Join-Path $root "Temp/AdderTestProject"
+$project = Join-Path $root "Temp/StackrTestProject"
 
 if (-not $Unity) {
     $version = (Get-Content (Join-Path $root "ProjectSettings/ProjectVersion.txt") | Select-String "m_EditorVersion:").ToString().Split(":")[1].Trim()
@@ -43,21 +43,22 @@ if (-not $Unity -or -not (Test-Path $Unity)) { throw "Unity.exe not found. Pass 
 # Another editor version gets its own project, so testing on it never upgrades or downgrades the main one.
 $projectVersion = (Get-Content (Join-Path $root "ProjectSettings/ProjectVersion.txt") | Select-String "m_EditorVersion:").ToString().Split(":")[1].Trim()
 $unityVersion = (Split-Path (Split-Path (Split-Path $Unity -Parent) -Parent) -Leaf)
-if ($unityVersion -match "^\d{4}\." -and $unityVersion -ne $projectVersion) { $project = Join-Path $root "Temp/AdderTestProject-$unityVersion" }
+if ($unityVersion -match "^\d{4}\." -and $unityVersion -ne $projectVersion) { $project = Join-Path $root "Temp/StackrTestProject-$unityVersion" }
 
 New-Item -ItemType Directory -Force (Join-Path $project "Packages") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $project "Assets") | Out-Null
-$package = (Join-Path $root "Packages/com.nekuzaky.adder").Replace("\", "/")
+$package = (Join-Path $root "Packages/com.nekuzaky.stackr").Replace("\", "/")
 @"
 {
   "dependencies": {
-    "com.nekuzaky.adder": "file:$package",
+    "com.nekuzaky.stackr": "file:$package",
     "com.unity.test-framework": "1.6.0",
     "com.unity.modules.physics": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0"
   },
-  "testables": [ "com.nekuzaky.adder" ]
+  "testables": [ "com.nekuzaky.stackr" ]
 }
 "@ | ForEach-Object { [System.IO.File]::WriteAllText((Join-Path $project "Packages/manifest.json"), $_) } # No BOM: Unity rejects it.
 
@@ -71,9 +72,9 @@ foreach ($folder in "Demo", "Dev") {
 # The script examples of the documentation compile with the tests.
 $examples = Join-Path $project "Assets/ScriptExamples"
 if (Test-Path $examples) { Remove-Item -Recurse -Force $examples }
-Copy-Item -Recurse (Join-Path $root "Packages/com.nekuzaky.adder/Samples~/ScriptExamples") $examples
+Copy-Item -Recurse (Join-Path $root "Packages/com.nekuzaky.stackr/Samples~/ScriptExamples") $examples
 
-if ($Capture) { $env:ADDER_CAPTURE = (Join-Path $root "docs/images/demo.png") }
+if ($Capture) { $env:STACKR_CAPTURE = (Join-Path $root "docs/images/demo.png") }
 
 $platforms = if ($Platform -eq "All") { @("EditMode", "PlayMode") } else { @($Platform) }
 $failed = 0

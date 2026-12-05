@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.Build.Player;
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     public static class PlayerCompileCheck
     {
@@ -12,10 +12,10 @@ namespace Nekuzaky.Adder.Dev
         public static void Run()
         {
             var settings = new ScriptCompilationSettings { target = BuildTarget.StandaloneWindows64, group = BuildTargetGroup.Standalone };
-            var result = PlayerBuildInterface.CompilePlayerScripts(settings, "Temp/AdderPlayerCompile");
+            var result = PlayerBuildInterface.CompilePlayerScripts(settings, "Temp/StackrPlayerCompile");
             var assemblies = result.assemblies?.ToArray() ?? new string[0];
-            var ok = assemblies.Contains("Nekuzaky.Adder.dll") && !assemblies.Contains("Nekuzaky.Adder.Editor.dll");
-            Debug.Log($"[Adder] Player compile: {(ok ? "OK" : "FAILED")} ({string.Join(", ", assemblies.Where(a => a.StartsWith("Nekuzaky")))})");
+            var ok = assemblies.Contains("Nekuzaky.Stackr.dll") && !assemblies.Contains("Nekuzaky.Stackr.Editor.dll");
+            Debug.Log($"[Stackr] Player compile: {(ok ? "OK" : "FAILED")} ({string.Join(", ", assemblies.Where(a => a.StartsWith("Nekuzaky")))})");
             EditorApplication.Exit(ok ? 0 : 1);
         }
 

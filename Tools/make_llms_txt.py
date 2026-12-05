@@ -9,7 +9,7 @@ import os
 import re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-DOCS = "Packages/com.nekuzaky.adder/Documentation~"
+DOCS = "Packages/com.nekuzaky.stackr/Documentation~"
 REPOSITORY = "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes/blob/main/"
 
 SECTIONS = [
@@ -25,26 +25,26 @@ SECTIONS = [
         ("streaming", "Streaming Zones and Sources, load and unload distances, prediction, far proxies, the zone budget, cost"),
         ("transitions", "fade transitions, the Loading Screen between fades, preloading and activation"),
         ("cross-scene-references", "CrossSceneReference<T>, Scene Object Id, finding objects in other scenes"),
-        ("settings", "Project Settings > Adder, the boot set, light probe merging, Quick Setup, saves"),
-        ("scripting", "the Adder API: requests, operations, await and coroutines, state, events, settings, Addressables, custom backends"),
-        ("editor", "Adder Studio tabs, the Scene view overlay, Hierarchy labels, inspectors, menus, build checks"),
-        ("performance", "what Adder does for memory and frame time, and measured costs"),
-        ("migration", "replacing SceneManager calls with Adder, step by step"),
+        ("settings", "Project Settings > Stackr, the boot set, light probe merging, Quick Setup, saves"),
+        ("scripting", "the Stackr API: requests, operations, await and coroutines, state, events, settings, Addressables, custom backends"),
+        ("editor", "Stackr Studio tabs, the Scene view overlay, Hierarchy labels, inspectors, menus, build checks"),
+        ("performance", "what Stackr does for memory and frame time, and measured costs"),
+        ("migration", "replacing SceneManager calls with Stackr, step by step"),
     ]),
     ("Reference", [
         ("components", "every component and asset, every field with its default"),
-        ("api", "every public type and member of the Nekuzaky.Adder namespace"),
+        ("api", "every public type and member of the Nekuzaky.Stackr namespace"),
         ("faq", "short answers: simple games, Addressables, multiplayer, platforms, licence, cost"),
         ("troubleshooting", "scenes not loading in builds, streaming not working, loading screen, lighting, references"),
     ]),
 ]
 
-SUMMARY = ("Adder is a Unity package (Unity 6000.3+, namespace Nekuzaky.Adder) that loads scenes additively in groups "
+SUMMARY = ("Stackr is a Unity package (Unity 6000.3+, namespace Nekuzaky.Stackr) that loads scenes additively in groups "
            "called Scene Sets, with reference counting: shared scenes load once, a switch only touches the scenes that "
            "differ, unloads run before loads. It streams open worlds with Streaming Zones, Streaming Sources and far "
            "proxies, plays fade transitions with a loading screen, preloads levels, references objects across scenes, "
-           "saves what is loaded, and has an editor window, Adder Studio. Install from "
-           "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder")
+           "saves what is loaded, and has an editor window, Stackr Studio. Install from "
+           "https://github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.stackr")
 
 
 def page(name):
@@ -57,8 +57,8 @@ def absolute(link):
 
 
 def main():
-    index = ["# Adder", "", f"> {SUMMARY}", ""]
-    full = ["# Adder: the complete documentation", "", SUMMARY, ""]
+    index = ["# Stackr", "", f"> {SUMMARY}", ""]
+    full = ["# Stackr: the complete documentation", "", SUMMARY, ""]
     for title, names in SECTIONS:
         index += [f"## {title}", ""]
         for name, summary in names:
@@ -69,9 +69,9 @@ def main():
             body = re.sub(r"\]\((?!http|#)([^)#]+)(#[^)]*)?\)", lambda m: f"]({absolute(m.group(1))}{m.group(2) or ''})", body)
             full += ["", "---", "", f"<!-- {DOCS}/{name}.md -->", "", body.strip(), ""]
         index.append("")
-    changelog = open(os.path.join(ROOT, "Packages/com.nekuzaky.adder/CHANGELOG.md"), encoding="utf-8").read()
-    full += ["", "---", "", "<!-- Packages/com.nekuzaky.adder/CHANGELOG.md -->", "", changelog.strip(), ""]
-    index += ["## Optional", "", f"- [Changelog]({REPOSITORY}Packages/com.nekuzaky.adder/CHANGELOG.md): what changed in each version",
+    changelog = open(os.path.join(ROOT, "Packages/com.nekuzaky.stackr/CHANGELOG.md"), encoding="utf-8").read()
+    full += ["", "---", "", "<!-- Packages/com.nekuzaky.stackr/CHANGELOG.md -->", "", changelog.strip(), ""]
+    index += ["## Optional", "", f"- [Changelog]({REPOSITORY}Packages/com.nekuzaky.stackr/CHANGELOG.md): what changed in each version",
               f"- [README]({REPOSITORY}README.md): overview, features, screenshots", ""]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(index))
     open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(full).rstrip() + "\n")

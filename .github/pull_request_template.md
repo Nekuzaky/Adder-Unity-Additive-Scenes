@@ -6,5 +6,5 @@
 
 - [ ] `./Tools/Test.ps1` passes
 - [ ] 0 compiler warnings
-- [ ] Checked the Adder window in Play Mode with the demo scene (for editor changes)
+- [ ] Checked the Stackr window in Play Mode with the demo scene (for editor changes)
 - [ ] `CHANGELOG.md` updated

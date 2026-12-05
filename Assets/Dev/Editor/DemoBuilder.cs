@@ -1,10 +1,10 @@
 using System.IO;
-using Nekuzaky.Adder.Demo;
+using Nekuzaky.Stackr.Demo;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     public static class DemoBuilder
     {
@@ -24,7 +24,7 @@ namespace Nekuzaky.Adder.Dev
 
         #region Main API
 
-        [MenuItem("Tools/Adder/Dev/Build Demo")]
+        [MenuItem("Tools/Stackr/Dev/Build Demo")]
         public static void Build()
         {
             Directory.CreateDirectory($"{Root}/Scenes");
@@ -52,7 +52,7 @@ namespace Nekuzaky.Adder.Dev
 
             SaveScene("SC_Boot", () => BuildBoot(coreSet, chunkSets, farSets));
             AssetDatabase.SaveAssets();
-            Debug.Log("[Adder] Demo built in " + Root);
+            Debug.Log("[Stackr] Demo built in " + Root);
         }
 
         #endregion
@@ -147,13 +147,13 @@ namespace Nekuzaky.Adder.Dev
             loader.m_showLoadingScreen = true;
 
             var screen = new GameObject("Loading Screen").AddComponent<LoadingScreen>();
-            screen.m_panelSettings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>("Packages/com.nekuzaky.adder/Runtime/UI/AdderPanelSettings.asset");
-            screen.m_title = "Adder Demo";
+            screen.m_panelSettings = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>("Packages/com.nekuzaky.stackr/Runtime/UI/StackrPanelSettings.asset");
+            screen.m_title = "Stackr Demo";
             screen.m_tips = new[]
             {
                 "Chunks along the road stream in as you get close and unload behind you.",
                 "The road and the light live in a persistent Core set that never unloads.",
-                "Open Tools > Adder > Adder Studio in Play Mode to watch every scene.",
+                "Open Tools > Stackr > Stackr Studio in Play Mode to watch every scene.",
             };
             screen.m_minimumDuration = 1f;
 
@@ -171,7 +171,7 @@ namespace Nekuzaky.Adder.Dev
                 zone.m_proxyDistance = 70f;
             }
 
-            var overlay = new GameObject("Debug Overlay").AddComponent<AdderDebugOverlay>();
+            var overlay = new GameObject("Debug Overlay").AddComponent<StackrDebugOverlay>();
             overlay.m_panelSettings = screen.m_panelSettings;
         }
 

@@ -1,11 +1,11 @@
-"""Edits the Adder trailer from footage filmed by the TrailerCapture test.
+"""Edits the Stackr trailer from footage filmed by the TrailerCapture test.
 
     pip install pillow numpy imageio-ffmpeg resvg-py
-    $env:ADDER_TRAILER_DIR = "<folder>"; ./Tools/Test.ps1 -Platform PlayMode -Filter TrailerCapture
+    $env:STACKR_TRAILER_DIR = "<folder>"; ./Tools/Test.ps1 -Platform PlayMode -Filter TrailerCapture
     python Tools/make_trailer.py <folder> docs/media
 
-Writes adder-trailer.mp4 (1280x720, 30 fps, with a synthesized soundtrack) and adder-trailer.gif (a short loop for
-the README). Every frame of game footage is real: the demo filmed in Unity, the map drawn from Adder's state.
+Writes stackr-trailer.mp4 (1280x720, 30 fps, with a synthesized soundtrack) and stackr-trailer.gif (a short loop for
+the README). Every frame of game footage is real: the demo filmed in Unity, the map drawn from Stackr's state.
 """
 import io
 import json
@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1280, 720, 30
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-GLYPHS = os.path.join(ROOT, "Packages", "com.nekuzaky.adder", "Editor", "UI", "Icons")
+GLYPHS = os.path.join(ROOT, "Packages", "com.nekuzaky.stackr", "Editor", "UI", "Icons")
 FONTS = "C:/Windows/Fonts/"
 
 BG = (23, 24, 27)
@@ -113,8 +113,8 @@ def caption(frame, tag, line, t, code=None):
 
 TOKEN_COLORS = {
     "await": (197, 134, 192), "public": (86, 156, 214), "var": (86, 156, 214), "new": (86, 156, 214),
-    "Adder": (78, 201, 176), "CrossSceneReference": (78, 201, 176), "Door": (78, 201, 176), "string": (86, 156, 214),
-    "AdderState": (78, 201, 176),
+    "Stackr": (78, 201, 176), "CrossSceneReference": (78, 201, 176), "Door": (78, 201, 176), "string": (86, 156, 214),
+    "StackrState": (78, 201, 176),
 }
 
 
@@ -182,7 +182,7 @@ def intro(t):
     logo.putalpha(logo.getchannel("A").point(lambda a: int(a * appear)))
     frame.alpha_composite(logo, (W // 2 - size // 2, 150 + (150 - size) // 2))
     title_alpha = ease((t - 0.4) / 0.6)
-    text(draw, (W // 2, 390), "Adder", F_TITLE, TEXT, "mm", title_alpha)
+    text(draw, (W // 2, 390), "Stackr", F_TITLE, TEXT, "mm", title_alpha)
     text(draw, (W // 2, 470), "The additive scene manager for Unity", F_H2, DIM, "mm", ease((t - 0.8) / 0.6))
     text(draw, (W // 2, 540), "Scene Sets  ·  Streaming  ·  Transitions  ·  Zero GC", F_BODY, ACCENT, "mm", ease((t - 1.3) / 0.6))
     frame.alpha_composite(layer)
@@ -195,7 +195,7 @@ def hook(t):
     text(draw, (W // 2, 170), "Load a level in one line.", F_H1, TEXT, "mm", ease(t / 0.5))
     text(draw, (W // 2, 228), "Shared scenes load once. Unloads go first. Nothing to babysit.", F_BODY, DIM, "mm", ease((t - 0.3) / 0.5))
     frame.alpha_composite(layer)
-    code_panel(frame, (190, 300, 1090, 520), ["await Adder.Load(forest);", "Adder.Switch(forest, cave);"], max(0.0, t - 0.5), typing=2.0)
+    code_panel(frame, (190, 300, 1090, 520), ["await Stackr.Load(forest);", "Stackr.Switch(forest, cave);"], max(0.0, t - 0.5), typing=2.0)
     return frame
 
 
@@ -289,7 +289,7 @@ def transition(folder):
         index = min(420 + int(t * FPS), 569)
         frame = footage(folder, "game", index)
         frame.alpha_composite(footage(folder, "ui", index))
-        caption(frame, "TRANSITIONS", "Fade out, load behind the Loading Screen, fade back in.", t, "await Adder.SwitchTo(cave, fade);")
+        caption(frame, "TRANSITIONS", "Fade out, load behind the Loading Screen, fade back in.", t, "await Stackr.SwitchTo(cave, fade);")
         return frame
     return render
 
@@ -302,7 +302,7 @@ FEATURES = [
     ("link-45deg", (52, 160, 170), "Cross-scene refs", "Drag objects across scenes"),
     ("clock-history", (150, 110, 214), "Saves", "Capture and restore"),
     ("box-seam" if os.path.exists(os.path.join(GLYPHS, "box-seam.svg")) else "stack", (214, 96, 120), "Addressables", "Ready when installed"),
-    ("activity", ACCENT, "Adder Studio", "Live, map, audit, setup"),
+    ("activity", ACCENT, "Stackr Studio", "Live, map, audit, setup"),
 ]
 
 
@@ -328,10 +328,10 @@ def features(t):
 
 
 STEPS = [
-    ("Install", "Package Manager > Add from git URL", "github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.adder"),
-    ("Quick Setup", "Tools > Adder > Quick Setup: boot set, loading screen, build", None),
+    ("Install", "Package Manager > Add from git URL", "github.com/Nekuzaky/Adder-Unity-Additive-Scenes.git?path=Packages/com.nekuzaky.stackr"),
+    ("Quick Setup", "Tools > Stackr > Quick Setup: boot set, loading screen, build", None),
     ("Scene Sets", "Open a level's scenes > Create Scene Set From Open Scenes", None),
-    ("Load it", "A Scene Set Loader, a Streaming Zone, or one line of code", "await Adder.Load(level);"),
+    ("Load it", "A Scene Set Loader, a Streaming Zone, or one line of code", "await Stackr.Load(level);"),
 ]
 
 
@@ -363,7 +363,7 @@ def outro(t):
     logo = icon("layers-fill", 120)
     logo.putalpha(logo.getchannel("A").point(lambda a: int(a * appear)))
     frame.alpha_composite(logo, (W // 2 - 60, 150))
-    text(draw, (W // 2, 330), "Adder", F_TITLE.font_variant(size=80), TEXT, "mm", appear)
+    text(draw, (W // 2, 330), "Stackr", F_TITLE.font_variant(size=80), TEXT, "mm", appear)
     text(draw, (W // 2, 410), "github.com/Nekuzaky/Adder-Unity-Additive-Scenes", F_H2.font_variant(size=28), ACCENT, "mm", ease((t - 0.4) / 0.6))
     text(draw, (W // 2, 465), "Free  ·  MIT  ·  Unity 6000.0+  ·  Built-in, URP, HDRP", F_BODY, DIM, "mm", ease((t - 0.7) / 0.6))
     text(draw, (W // 2, 600), "by Nekuzaky", F_SMALL, DIM, "mm", ease((t - 1.0) / 0.6))
@@ -433,8 +433,8 @@ def main():
     duration = sum(scene.duration for scene in scenes)
     music = os.path.join(output, "soundtrack.wav")
     soundtrack(duration, music)
-    video = os.path.join(output, "adder-trailer.mp4")
-    silent = os.path.join(output, "adder-trailer-silent.mp4")
+    video = os.path.join(output, "stackr-trailer.mp4")
+    silent = os.path.join(output, "stackr-trailer-silent.mp4")
 
     writer = imageio_ffmpeg.write_frames(silent, (W, H), fps=FPS, codec="libx264", pix_fmt_out="yuv420p", quality=8, macro_block_size=1)
     writer.send(None)
@@ -461,7 +461,7 @@ def main():
     os.remove(silent)
     os.remove(music)
 
-    gif = os.path.join(output, "adder-trailer.gif")
+    gif = os.path.join(output, "stackr-trailer.gif")
     gif_frames[0].save(gif, save_all=True, append_images=gif_frames[1:], duration=int(1000 / 15), loop=0, optimize=True)
     print("wrote", video, "and", gif)
 

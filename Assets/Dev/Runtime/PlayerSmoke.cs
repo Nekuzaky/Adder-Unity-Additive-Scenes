@@ -4,7 +4,7 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     internal sealed class PlayerSmoke : MonoBehaviour
     {
@@ -32,10 +32,10 @@ namespace Nekuzaky.Adder.Dev
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Begin()
         {
-            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-adderSmoke") < 0) return;
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-stackrSmoke") < 0) return;
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = 60;
-            var host = new GameObject("[Adder Smoke]");
+            var host = new GameObject("[Stackr Smoke]");
             DontDestroyOnLoad(host);
             host.AddComponent<PlayerSmoke>();
         }
@@ -43,8 +43,8 @@ namespace Nekuzaky.Adder.Dev
         private void OnEnable()
         {
             Application.logMessageReceived += OnLog;
-            _tick = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Tick");
-            _streaming = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Adder.Streaming");
+            _tick = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Stackr.Tick");
+            _streaming = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, "Stackr.Streaming");
         }
 
         private void OnDisable()
@@ -56,8 +56,8 @@ namespace Nekuzaky.Adder.Dev
 
         private IEnumerator Start()
         {
-            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-adderNoCleanup") >= 0) Adder.Settings.m_unloadUnusedAssets = false;
-            Debug.Log($"[Smoke] Started: {Application.unityVersion}, {SystemInfo.graphicsDeviceType}, development build {Debug.isDebugBuild}, asset cleanup {Adder.Settings.m_unloadUnusedAssets}.");
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-stackrNoCleanup") >= 0) Stackr.Settings.m_unloadUnusedAssets = false;
+            Debug.Log($"[Smoke] Started: {Application.unityVersion}, {SystemInfo.graphicsDeviceType}, development build {Debug.isDebugBuild}, asset cleanup {Stackr.Settings.m_unloadUnusedAssets}.");
             var nextReport = 0f;
             for (var time = 0f; time < Duration; time += Time.unscaledDeltaTime)
             {
@@ -72,15 +72,15 @@ namespace Nekuzaky.Adder.Dev
 
             if (_chunks.Count != ChunkCount) _failures.Add($"{_chunks.Count} of {ChunkCount} chunks were loaded.");
             if (_proxies.Count == 0) _failures.Add("No proxy was loaded.");
-            var overlay = FindAnyObjectByType<AdderDebugOverlay>();
+            var overlay = FindAnyObjectByType<StackrDebugOverlay>();
             if (Debug.isDebugBuild && overlay == null) _failures.Add("The debug overlay is missing from a development build.");
             if (!Debug.isDebugBuild && overlay != null) _failures.Add("The debug overlay is still there in a release build.");
 
             ReportCost("Frame time", _frameTimes, slowNanoseconds: 25_000_000);
-            ReportCost("Adder.Tick", _tickTimes, slowNanoseconds: 500_000);
-            ReportCost("Adder.Streaming", _streamingTimes, slowNanoseconds: 500_000);
+            ReportCost("Stackr.Tick", _tickTimes, slowNanoseconds: 500_000);
+            ReportCost("Stackr.Streaming", _streamingTimes, slowNanoseconds: 500_000);
             var verdict = _failures.Count == 0 ? "PASS" : "FAIL";
-            Debug.Log($"[Smoke] {verdict}: {_frames} frames, {_chunks.Count} chunks and {_proxies.Count} proxies loaded, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads, {_failures.Count} failure(s).");
+            Debug.Log($"[Smoke] {verdict}: {_frames} frames, {_chunks.Count} chunks and {_proxies.Count} proxies loaded, {Stackr.Stats?.Loads ?? 0} loads, {Stackr.Stats?.Unloads ?? 0} unloads, {_failures.Count} failure(s).");
             foreach (var failure in _failures) Debug.Log("[Smoke] " + failure);
             Application.Quit(_failures.Count == 0 ? 0 : 1);
         }
@@ -96,11 +96,11 @@ namespace Nekuzaky.Adder.Dev
             if (_frames > 60 && _frameTimes.Count < _frameTimes.Capacity) _frameTimes.Add((long)(Time.unscaledDeltaTime * 1e9));
             if (_tick.Valid && _tickTimes.Count < _tickTimes.Capacity) _tickTimes.Add(_tick.LastValue);
             if (_streaming.Valid && _streamingTimes.Count < _streamingTimes.Capacity) _streamingTimes.Add(_streaming.LastValue);
-            Adder.GetScenes(_scenes);
+            Stackr.GetScenes(_scenes);
             foreach (var (path, state, references) in _scenes)
             {
                 if (state != SceneState.Loaded) continue;
-                if (!SceneManager.GetSceneByPath(path).isLoaded) Fail($"Adder says {path} is loaded, SceneManager does not.");
+                if (!SceneManager.GetSceneByPath(path).isLoaded) Fail($"Stackr says {path} is loaded, SceneManager does not.");
                 if (references <= 0) Fail($"{path} is loaded with no holder.");
                 if (!path.Contains("Chunk")) continue;
                 if (path.EndsWith("_Far.unity")) _proxies.Add(path);
@@ -116,7 +116,7 @@ namespace Nekuzaky.Adder.Dev
         {
             var loaded = 0;
             foreach (var (_, state, _) in _scenes) loaded += state == SceneState.Loaded ? 1 : 0;
-            Debug.Log($"[Smoke] {time:0}s: {loaded} scenes loaded, busy {Adder.IsBusy}, {Adder.Stats?.Loads ?? 0} loads, {Adder.Stats?.Unloads ?? 0} unloads.");
+            Debug.Log($"[Smoke] {time:0}s: {loaded} scenes loaded, busy {Stackr.IsBusy}, {Stackr.Stats?.Loads ?? 0} loads, {Stackr.Stats?.Unloads ?? 0} unloads.");
         }
 
         private static void ReportCost(string marker, List<long> nanoseconds, long slowNanoseconds)

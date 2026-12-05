@@ -2,25 +2,25 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     public static class PackageAssetsBuilder
     {
         #region Private and Protected
 
-        private const string Folder = "Packages/com.nekuzaky.adder/Runtime/UI";
+        private const string Folder = "Packages/com.nekuzaky.stackr/Runtime/UI";
 
         #endregion
 
 
         #region Main API
 
-        [MenuItem("Tools/Adder/Dev/Build Package Assets")]
+        [MenuItem("Tools/Stackr/Dev/Build Package Assets")]
         public static void Build()
         {
             AssetDatabase.Refresh();
-            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>($"{Folder}/AdderRuntimeTheme.tss");
-            var path = $"{Folder}/AdderPanelSettings.asset";
+            var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>($"{Folder}/StackrRuntimeTheme.tss");
+            var path = $"{Folder}/StackrPanelSettings.asset";
             var settings = AssetDatabase.LoadAssetAtPath<PanelSettings>(path);
             if (settings == null)
             {
@@ -35,7 +35,7 @@ namespace Nekuzaky.Adder.Dev
             settings.sortingOrder = 1000f;
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Adder] Panel settings saved to {path}, theme {(theme != null ? "found" : "MISSING")}.");
+            Debug.Log($"[Stackr] Panel settings saved to {path}, theme {(theme != null ? "found" : "MISSING")}.");
         }
 
         #endregion

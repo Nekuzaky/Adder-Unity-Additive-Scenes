@@ -1,4 +1,4 @@
-"""Checks the code conventions of the Adder package and the demo.
+"""Checks the code conventions of the Stackr package and the demo.
 
     python Tools/check_rules.py
 
@@ -12,7 +12,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FOLDERS = ["Packages/com.nekuzaky.adder/Runtime", "Packages/com.nekuzaky.adder/Editor", "Assets/Demo/Scripts", "Packages/com.nekuzaky.adder/Samples~/ScriptExamples"]
+FOLDERS = ["Packages/com.nekuzaky.stackr/Runtime", "Packages/com.nekuzaky.stackr/Editor", "Assets/Demo/Scripts", "Packages/com.nekuzaky.stackr/Samples~/ScriptExamples", "Packages/com.nekuzaky.stackr/Samples~/OpenWorld/Scripts"]
 ORDER = ["Public", "Private and Protected", "Unity API", "Main API", "Tools and Utilities"]
 PUBLIC_FIELD = re.compile(r"^\s*public\s+(?!const|static|readonly static|static readonly|override|event|enum|sealed|abstract|interface|class|struct|delegate|bool\s+\w+\s*=>)([\w<>\[\],\s.?()]+?)\s+(\w+)\s*(=[^>].*)?;\s*$")
 PRIVATE_FIELD = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*private\s+(?!const|static readonly|readonly static|static)(?:readonly\s+)?[\w<>\[\],\s.?()]+?\s+(\w+)\s*(=.*)?;\s*$")

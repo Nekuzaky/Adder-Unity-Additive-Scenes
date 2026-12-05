@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &55181912
 MeshRenderer:
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &552148528
 MeshRenderer:
@@ -417,7 +417,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &603654798
 MeshRenderer:
@@ -543,7 +543,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.2475, g: 0.46750003, b: 0.275, a: 0.55}
 --- !u!23 &1324363329
 MeshRenderer:
@@ -707,7 +707,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &1807383658
 MeshRenderer:
@@ -833,7 +833,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &2015293586
 MeshRenderer:
@@ -959,7 +959,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7b6216e73789b344a82314cc07d7358, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nekuzaky.Adder.Demo::Nekuzaky.Adder.Demo.DemoColor
+  m_EditorClassIdentifier: Nekuzaky.Stackr.Demo::Nekuzaky.Stackr.Demo.DemoColor
   m_color: {r: 0.45, g: 0.85, b: 0.5, a: 1}
 --- !u!23 &2146123937
 MeshRenderer:

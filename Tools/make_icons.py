@@ -11,9 +11,9 @@ import os
 import resvg_py
 from PIL import Image, ImageDraw
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.adder", "Editor")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Packages", "com.nekuzaky.stackr", "Editor")
 ICONS = {
-    "Adder": ("layers-fill", (56, 168, 112)),
+    "Stackr": ("layers-fill", (56, 168, 112)),
     "SceneSet": ("layers-fill", (56, 168, 112)),
     "SceneSetLoader": ("box-arrow-in-down", (66, 135, 205)),
     "StreamingZone": ("bounding-box", (224, 140, 60)),
@@ -22,8 +22,9 @@ ICONS = {
     "LoadingScreen": ("display", (214, 96, 120)),
     "SceneEvents": ("lightning-fill", (206, 168, 44)),
     "SceneObjectId": ("link-45deg", (52, 160, 170)),
-    "AdderTransition": ("circle-half", (110, 120, 140)),
-    "AdderDebugOverlay": ("bug-fill", (200, 84, 84)),
+    "PersistentObject": ("pin-angle-fill", (60, 150, 120)),
+    "StackrTransition": ("circle-half", (110, 120, 140)),
+    "StackrDebugOverlay": ("bug-fill", (200, 84, 84)),
 }
 SIZE, GLYPH = 256, 136
 

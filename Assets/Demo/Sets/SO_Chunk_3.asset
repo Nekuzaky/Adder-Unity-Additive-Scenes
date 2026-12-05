@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e58de2483d13461b9cd763b8e15a5aaf, type: 3}
   m_Name: SO_Chunk_3
-  m_EditorClassIdentifier: Nekuzaky.Adder::Nekuzaky.Adder.SceneSet
+  m_EditorClassIdentifier: Nekuzaky.Stackr::Nekuzaky.Stackr.SceneSet
   m_scenes:
   - _guid: 7e8f74373fc30334ab8d105cb11e7a58
     _path: Assets/Demo/Scenes/SC_Chunk_3.unity

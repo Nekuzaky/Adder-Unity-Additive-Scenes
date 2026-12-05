@@ -1,0 +1,17 @@
+{
+    "name": "Nekuzaky.Stackr.Dev.Runtime",
+    "rootNamespace": "Nekuzaky.Stackr.Dev",
+    "references": [
+        "Nekuzaky.Stackr",
+        "Nekuzaky.Stackr.Demo"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

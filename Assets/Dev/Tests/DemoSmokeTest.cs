@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Nekuzaky.Adder.Demo;
+using Nekuzaky.Stackr.Demo;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-namespace Nekuzaky.Adder.Dev
+namespace Nekuzaky.Stackr.Dev
 {
     public sealed class DemoSmokeTest
     {
@@ -53,7 +53,7 @@ namespace Nekuzaky.Adder.Dev
             Assert.AreEqual(ChunkCount, unloaded.Count, "Every chunk was unloaded once the player left.");
             Assert.LessOrEqual(peak, 3, "At most three chunks are in memory at once.");
             Assert.Greater(proxies.Count, 0, "Chunks were shown from afar through their proxy.");
-            Assert.IsTrue(Adder.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
+            Assert.IsTrue(Stackr.IsLoaded(Object.FindAnyObjectByType<SceneSetLoader>().m_sceneSet), "The persistent core stayed loaded.");
         }
 
         [UnityTearDown]
@@ -61,7 +61,7 @@ namespace Nekuzaky.Adder.Dev
         {
             var boot = SceneManager.GetSceneByPath(Boot);
             if (boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
-            yield return Adder.UnloadAll(includePersistent: true);
+            yield return Stackr.UnloadAll(includePersistent: true);
         }
 
         #endregion
@@ -71,7 +71,7 @@ namespace Nekuzaky.Adder.Dev
 
         private static int Observe(List<(string path, SceneState state, int references)> scenes, HashSet<string> loaded, HashSet<string> unloaded, HashSet<string> proxies)
         {
-            Adder.GetScenes(scenes);
+            Stackr.GetScenes(scenes);
             var inMemory = 0;
             foreach (var chunk in loaded)
             {
@@ -93,7 +93,7 @@ namespace Nekuzaky.Adder.Dev
 
         private static bool Capture(DemoWalker walker)
         {
-            var path = System.Environment.GetEnvironmentVariable("ADDER_CAPTURE");
+            var path = System.Environment.GetEnvironmentVariable("STACKR_CAPTURE");
             if (string.IsNullOrEmpty(path)) return true;
 
             var camera = walker.GetComponentInChildren<Camera>();

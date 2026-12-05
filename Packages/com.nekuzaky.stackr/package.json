@@ -1,0 +1,53 @@
+{
+  "name": "com.nekuzaky.stackr",
+  "version": "1.0.0-pre.2",
+  "displayName": "Stackr",
+  "description": "The additive scene manager for Unity. Group scenes into Scene Sets with includes, load, unload and switch them with reference counting so shared scenes never reload, preload the next level and activate it instantly, hide changes behind transitions and a loading screen, stream open worlds with prediction, reference objects across scenes, save what is loaded, and watch it all in Stackr Studio. Allocation free per frame, no code required.",
+  "unity": "6000.0",
+  "unityRelease": "0f1",
+  "keywords": [
+    "additive",
+    "addressables",
+    "cross-scene",
+    "hlod",
+    "level-streaming",
+    "light-probes",
+    "loading",
+    "loading-screen",
+    "multi-scene",
+    "open-world",
+    "preload",
+    "save",
+    "scene",
+    "scene-management",
+    "streaming",
+    "tools",
+    "transition",
+    "world-partition"
+  ],
+  "author": {
+    "name": "Nekuzaky",
+    "url": "https://github.com/Nekuzaky"
+  },
+  "dependencies": {
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Stackr Demo",
+      "description": "A persistent core and five chunks along a road that stream in and out as the player walks, each shown from afar by a light proxy, behind a Loading Screen, with the debug overlay (F3). Open SC_Boot and press Play.",
+      "path": "Samples~/Demo"
+    },
+    {
+      "displayName": "Open World",
+      "description": "A generated 768 m landscape (hills, a lake, mountains, a village, farms, forests and a looping road) split into 36 cells of 128 m with Split Scene Into Cells, each with a far proxy, on two Streaming Layers. Ride the road on autopilot or fly with WASD, Q and E, and watch cells swap with their proxies (F3). Open Scenes/SC_OW_Core and press Play. In URP or HDRP the materials are converted in Play Mode; run the Render Pipeline Converter to see them in the editor too.",
+      "path": "Samples~/OpenWorld"
+    },
+    {
+      "displayName": "Script Examples",
+      "description": "Small, complete scripts for the most common tasks: a level button with a fade, loading on start, room triggers, preloading behind a door, a loading bar, save slots, spawning at a level's spawn point, listening to events, streaming zones from code.",
+      "path": "Samples~/ScriptExamples"
+    }
+  ]
+}
